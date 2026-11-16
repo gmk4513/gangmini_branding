@@ -26,6 +26,16 @@ const CATS = [
 const NOTES = [
 
   {
+    slug: "pov-tag",
+    title: "POV 술래잡기 — 3층 건물에 숨은 셋을 잡는 3D 술래잡기",
+    desc: "라프산두가 3층 건물에 숨은 제프리화이트·메이슨홈·키드밀리를 잡는다. 글자 설계도 하나로 만든 건물, Blender 로 구운 조명, 방에 들어와야 도망가는 AI, Mixamo 동작 옮겨 붙이기, 지지직 순간이동 버그, 34%에서 멈추던 로딩, 프레임 단위로 찍은 릴스까지.",
+    date: "2026-11-16",
+    cat: "stack",
+    tags: ["Three.js", "WebGL", "Blender", "조명 굽기", "Tripo", "Mixamo", "glTF", "Draco", "길찾기", "jsDelivr", "ffmpeg", "Node.js", "Fly.io", "Cloudflare Pages", "리틀리"],
+    mine: true,
+  },
+
+  {
     slug: "viceversa-chase",
     title: "바이스벌사의 보이스발사 — 경찰차를 피해 몇 초 버티나, 3D 추격 게임",
     desc: "페라리 탄 바이스벌사가 경찰차 7대를 피해 달린다. 그림 좌표를 그대로 옮긴 1km 동네, 경찰 길찾기와 각도별 돌진, '갇혔다'를 정의하기, 다섯 번 바꾼 경찰 속도, 분수를 넘는 원형 점프대, 폰 화면까지.",

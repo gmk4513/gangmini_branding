@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>POV 술래잡기 — 3층 건물에 숨은 셋을 잡는 3D 술래잡기 · gangmin</title>
+<meta name="description" content="라프산두가 3층 건물에 숨은 제프리화이트·메이슨홈·키드밀리를 잡는다. 글자 설계도 하나로 만든 건물, Blender 로 구운 조명, 들키면 도망가는 AI, Mixamo 동작 옮겨 붙이기, 지지직 순간이동 버그, 34%에서 멈추던 로딩, 프레임 단위로 찍은 릴스까지.">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gangmin">
+<meta property="og:title" content="POV 술래잡기 — 3층 건물에 숨은 셋을 잡는 3D 술래잡기">
+<meta property="og:description" content="글자 설계도로 만든 건물, 구운 조명, 도망가는 AI, 동작 옮겨 붙이기, 34%에서 멈추던 로딩을 고친 기록.">
+<meta property="og:url" content="https://gangmini.com/notes/pov-tag/">
+<meta property="og:image" content="https://gangmini.com/notes/pov-tag/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E0452B'/></svg>">
+<!-- ?v= 는 캐시 깨기용이다. Cloudflare Pages 는 js·css 에 max-age=14400(4시간) 을
+     붙인다. 고쳐서 배포했으면 이 숫자를 함께 올려야 새 파일을 받아 간다. -->
+<link rel="stylesheet" href="../../style.css?v=20261002b">
+<link rel="stylesheet" href="../note.css?v=20261028">
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="back" href="/notes/">← 기록</a>
+    <p class="eyebrow">STACK</p>
+    <h2 class="masthead__title">POV 술래잡기<br>— 3층 건물에 숨은 셋을 잡는 3D 술래잡기</h2>
+    <div class="doc__meta">
+      <span class="badge-mine">내 프로젝트</span>
+      <span class="tag">스택</span>
+      <span class="tag">Three.js</span>
+      <span class="tag">WebGL</span>
+      <span class="tag">Blender</span>
+      <span class="tag">조명 굽기</span>
+      <span class="tag">Tripo</span>
+      <span class="tag">Mixamo</span>
+      <span class="tag">glTF · Draco</span>
+      <span class="tag">길찾기</span>
+      <span class="tag">jsDelivr</span>
+      <span class="tag">ffmpeg</span>
+      <span class="tag">Fly.io</span>
+      <span class="tag">Cloudflare Pages</span>
+      <span class="tag">리틀리</span>
+      <time class="note__date">2026.11.16</time>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <p>
+      술래는 라프산두. 밤거리를 걸어와 POV 간판이 걸린 유리문을 열고 들어가면 게임이 시작된다.
+      3층짜리 건물 어딘가에 <strong>제프리화이트 · 메이슨홈 · 키드밀리</strong>가 한 층에 한 명씩 숨어 있다. 셋 다 잡는 데 걸린 시간이 기록이고, 짧을수록 순위가 위다.
+      들킨 메이슨홈은 둘로 갈라지고(하나는 가짜 풀업보이), 제프리화이트는 도망가다 미끄러지고, 키드밀리는 "나는 키드밀리~"를 부르는 바람에 어디 있는지 들킨다. 3층 DJ 룸에는 잡을 수 없는 매튜가 디제잉 중이다.
+    </p>
+    <p>
+      비공식 팬 게임이다. 나흘 동안 커밋 60개를 쌓았다. <a href="/notes/viceversa-chase/">바이스벌사</a>까지는 탁 트인 동네를 달리는 게임이었고,
+      이번엔 처음으로 <strong>벽과 문과 계단이 있는 실내</strong>를 만들었다. 건물을 어떻게 짓고, 그 안에서 숨은 사람이 어떻게 도망가고, 왜 로딩이 34%에서 멈췄는지를 적는다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="screens.jpg" width="1764" height="540"
+           alt="세로 화면 네 장. 첫 장은 밤거리 벽돌 건물 앞을 걸어오는 라프산두와 'POV 술래잡기' 제목, 머리 위 가사 말풍선. 둘째는 POV 간판 아래 유리문을 열고 들어가는 뒷모습. 셋째는 로비에서 등을 보인 라프산두 머리 위로 '예아 브뤄 암마 고 할ㄷ 허! 대체 너 어디야!!!!!' 말풍선, 뒷부분은 빨간 글씨. 넷째는 넓은 방에서 '다 잡았다! 1:43.0' 글자 아래 담배를 피우는 라프산두">
+      <figcaption>
+        인트로와 세레모니. 노래에 맞춰 걸어와 문을 열고 "대체 너 어디야!!!!!" — 다 잡으면 담배 한 대. 릴스용으로 프레임 단위로 찍은 영상에서 뽑았다.
+      </figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h3>한눈에 보는 구조</h3>
+
+    <p>
+      게임은 전부 방문자 브라우저에서 돈다. 건물, 충돌, 숨는 사람 AI, 소리, 연출까지. 서버가 하는 일은 셋이다.
+      페이지를 건네주는 것(Cloudflare Pages), <strong>무거운 게임 파일 14MB 를 건네주는 것(jsDelivr)</strong>, 순위표를 받아 적는 것(bamti-bomb).
+      두 번째가 이번에 새로 생긴 칸인데, 이유는 아래 "34%에서 멈추던 로딩"에 적었다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 470" role="img" aria-label="위 줄: 인스타 릴스에 댓글 pov 를 달면 리틀리 DM 자동화가 버튼 DM 을 보내고, 버튼을 누르면 브라우저가 열린다. 폰이면 PC 전용 안내만 보여 주고 끝. PC 브라우저는 gangmini.com 에서 페이지와 코드를, jsDelivr 에서 모델·동작·소리 14MB 를 받고, bamti-bomb 순위표에 기록을 쓴다. 아래 줄: 내 PC 의 게임 폴더를 export_site.py --publish 가 사이트 저장소로 복사해 push 하면 Pages 가 배포하고, 같은 커밋을 jsDelivr 가 내보낸다">
+          <defs><marker id="pa1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <!-- 위 줄 -->
+          <rect class="d-box" x="16" y="20" width="120" height="64" rx="4"/>
+          <text class="d-t" x="76" y="46" text-anchor="middle">인스타 릴스</text>
+          <text class="d-t-s" x="76" y="66" text-anchor="middle">인트로 + 세레모니</text>
+          <rect class="d-box" x="160" y="20" width="120" height="64" rx="4"/>
+          <text class="d-t" x="220" y="46" text-anchor="middle">댓글 "pov"</text>
+          <text class="d-t-s" x="220" y="66" text-anchor="middle">POV · Pov 도</text>
+          <rect class="d-box" x="304" y="20" width="144" height="64" rx="4"/>
+          <text class="d-t" x="376" y="46" text-anchor="middle">리틀리 DM 자동화</text>
+          <text class="d-t-s" x="376" y="66" text-anchor="middle">버튼 DM · 팔로우 요청</text>
+          <path class="d-line" d="M136,52 H158" marker-end="url(#pa1)"/>
+          <path class="d-line" d="M280,52 H302" marker-end="url(#pa1)"/>
+          <path class="d-line" d="M448,52 H478" marker-end="url(#pa1)"/>
+
+          <!-- 브라우저 -->
+          <rect class="d-box-m" x="480" y="20" width="144" height="250" rx="4"/>
+          <text class="d-t" x="552" y="46" text-anchor="middle">PC 브라우저</text>
+          <text class="d-t-s" x="552" y="64" text-anchor="middle">폰이면 'PC 전용' 안내만</text>
+          <text class="d-t-m" x="552" y="98" text-anchor="middle">Three.js · WebGL</text>
+          <text class="d-t-s" x="552" y="116" text-anchor="middle">건물 · 충돌 · 길찾기</text>
+          <text class="d-t-s" x="552" y="132" text-anchor="middle">숨는 사람 AI · 잡기</text>
+          <text class="d-t-m" x="552" y="162" text-anchor="middle">Web Audio</text>
+          <text class="d-t-s" x="552" y="180" text-anchor="middle">노래 · 대사 · 발소리</text>
+          <text class="d-t-s" x="552" y="232" text-anchor="middle">게임은 전부 여기서</text>
+          <text class="d-t-s" x="552" y="248" text-anchor="middle">(게임 서버 없음)</text>
+
+          <!-- Pages -->
+          <rect class="d-box" x="16" y="110" width="412" height="70" rx="4"/>
+          <text class="d-t" x="30" y="132">Cloudflare Pages · gangmini.com/p/&lt;무작위&gt;/</text>
+          <text class="d-t-s" x="30" y="152">index.html · js 15개 · css · 미리보기 그림</text>
+          <text class="d-t-s" x="30" y="168">noindex · 빌드 없음 · 1MB 남짓</text>
+          <path class="d-line" d="M428,146 H478" marker-end="url(#pa1)"/>
+          <text class="d-t-s" x="436" y="138">페이지</text>
+
+          <!-- jsDelivr -->
+          <rect class="d-box-m" x="16" y="196" width="412" height="74" rx="4"/>
+          <text class="d-t" x="30" y="218">jsDelivr · 사이트 저장소의 같은 파일을 커밋 고정으로</text>
+          <text class="d-t-s" x="30" y="238">건물 2.7 · 캐릭터 5명 8.5 · Mixamo 동작 2.4 · 소리 0.5MB</text>
+          <text class="d-t-s" x="30" y="256">국내에서 Pages 보다 수십 배 빨랐다</text>
+          <path class="d-line" d="M428,232 H478" marker-end="url(#pa1)"/>
+          <text class="d-t-s" x="436" y="224">14MB</text>
+
+          <!-- 순위표 -->
+          <rect class="d-box" x="464" y="300" width="160" height="64" rx="4"/>
+          <text class="d-t" x="544" y="322" text-anchor="middle">순위표 · bamti-bomb</text>
+          <text class="d-t-s" x="544" y="340" text-anchor="middle">Fly.io · Node.js</text>
+          <text class="d-t-s" x="544" y="356" text-anchor="middle">칸 pov · 짧을수록 위</text>
+          <path class="d-line" d="M552,272 V298" marker-start="url(#pa1)" marker-end="url(#pa1)"/>
+
+          <!-- 아래 줄: 배포 -->
+          <rect class="d-box" x="16" y="396" width="160" height="60" rx="4"/>
+          <text class="d-t" x="96" y="420" text-anchor="middle">내 PC · 게임 폴더</text>
+          <text class="d-t-s" x="96" y="438" text-anchor="middle">GitHub 비공개 저장소</text>
+          <rect class="d-box" x="200" y="396" width="190" height="60" rx="4"/>
+          <text class="d-t-m" x="295" y="420" text-anchor="middle">export_site.py --publish</text>
+          <text class="d-t-s" x="295" y="438" text-anchor="middle">받는 파일만 · 매번 새 ?v=</text>
+          <rect class="d-box" x="414" y="396" width="210" height="60" rx="4"/>
+          <text class="d-t" x="519" y="420" text-anchor="middle">사이트 저장소 · git push</text>
+          <text class="d-t-s" x="519" y="438" text-anchor="middle">Pages 자동 배포 1~2분</text>
+          <path class="d-line" d="M176,426 H198" marker-end="url(#pa1)"/>
+          <path class="d-line" d="M390,426 H412" marker-end="url(#pa1)"/>
+          <path class="d-dash" d="M430,396 V274" marker-end="url(#pa1)"/>
+          <text class="d-t-s" x="422" y="330" text-anchor="end">같은 커밋을</text>
+          <text class="d-t-s" x="422" y="346" text-anchor="end">두 곳이 내보낸다</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        위 줄은 링크가 사람에게 가는 길, 가운데는 게임 파일이 오는 두 갈래, 아래 줄은 내가 고친 게 올라가는 길이다. 순위표는 늘 쓰던 bamti-bomb 서버에 칸 하나를 더했다.
+      </figcaption>
+    </figure>
+
+    <h4>무엇을 왜 골랐나</h4>
+
+    <table>
+      <tr><th>자리</th><th>고른 것</th><th>이유</th></tr>
+      <tr><td>그리기</td><td>Three.js 0.170 + 순수 JS, 빌드 없음</td><td>지난 게임들과 같은 구조. 고치고 새로고침이면 끝</td></tr>
+      <tr><td>건물 배치</td><td>글자로 그린 설계도 한 장 (<code>map.js</code>)</td><td>충돌 · 길찾기 · 보이는 건물이 전부 여기서 나온다. 방 하나 옮기면 셋이 같이 따라온다</td></tr>
+      <tr><td>보이는 건물</td><td>Blender 를 스크립트로 돌려 짓고 조명을 굽는다</td><td>실내는 조명이 분위기의 전부인데, 브라우저에서 실시간 조명 수십 개는 못 돌린다</td></tr>
+      <tr><td>캐릭터 · 소품</td><td>Tripo (AI 3D 생성 + 자동 리깅)</td><td>"그 사람"으로 보여야 하는 건 얼굴이다. 3면도 한 장이면 뼈까지 들어간 모델이 나온다</td></tr>
+      <tr><td>동작</td><td>Tripo 프리셋 + Mixamo, 브라우저에서 옮겨 붙이기</td><td>프리셋에 없는 동작(쭈그려 앉기, 담배)은 Mixamo 에 있다. 뼈 이름이 같아서 옮길 수 있다</td></tr>
+      <tr><td>숨는 사람 길찾기</td><td>칸 격자 + 술래로부터의 거리</td><td>"술래에게서 멀어지는 쪽"을 칸마다 매겨 두면 셋 다 같은 지도로 도망간다</td></tr>
+      <tr><td>게임 파일 배포</td><td>jsDelivr (공개 저장소 커밋 고정)</td><td>Pages 가 우리 집 통신사에서 20KB/s 였다. 같은 파일을 다른 길로 받게 했다</td></tr>
+      <tr><td>순위표</td><td>bamti-bomb 일반 순위표에 "짧을수록 위" 칸</td><td>지금까지는 점수가 클수록 위였다. 서버에 칸 하나와 정렬 한 줄을 더했다</td></tr>
+      <tr><td>릴스</td><td>게임을 1/30초씩 넘기며 찍기 + ffmpeg</td><td>화면 녹화는 끊긴다. 게임 시간을 직접 넘기면 노트북 성능과 상관없이 매끈하다</td></tr>
+    </table>
+
+    <p class="gloss">
+      <b>조명 굽기(bake)</b> — 빛이 벽에 닿아 생기는 밝기와 그림자를 미리 계산해 그림(조명 지도)으로 저장해 두는 것. 게임은 계산 없이 그 그림을 덧칠만 한다.<br>
+      <b>리타기팅</b> — 한 뼈대에 만든 동작을 다른 뼈대에 옮겨 붙이는 일. 뼈 이름이 같아도 기본 자세가 다르면 그대로는 몸이 꼬인다.<br>
+      <b>jsDelivr</b> — GitHub 공개 저장소나 npm 의 파일을 전 세계 캐시로 내보내 주는 무료 CDN. 주소에 커밋을 박으면 그 시점 파일만 나온다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>코드는 열다섯 파일</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 300" role="img" aria-label="main.js 가 가운데에서 map.js(설계도), world.js·collide.js·nav.js(건물·충돌·길찾기), player.js·ai.js(술래·숨는 사람), chars.js·retarget.js·pose.js(모델·동작), intro.js·sound.js·ui.js·ranking.js·assets.js(연출·소리·화면·순위·파일)를 쓴다">
+          <rect class="d-box-m" x="190" y="16" width="260" height="62" rx="4"/>
+          <text class="d-t-m" x="320" y="40" text-anchor="middle">main.js · 676줄</text>
+          <text class="d-t-s" x="320" y="58" text-anchor="middle">상태(시작 · 인트로 · 판 · 결과) · 잡기 · 세레모니</text>
+          <path class="d-line" d="M320,78 V96 M80,96 H560 M80,96 V112 M240,96 V112 M400,96 V112 M560,96 V112"/>
+          <polygon points="80,118 76,111 84,111" fill="#1A1D18"/>
+          <polygon points="240,118 236,111 244,111" fill="#1A1D18"/>
+          <polygon points="400,118 396,111 404,111" fill="#1A1D18"/>
+          <polygon points="560,118 556,111 564,111" fill="#1A1D18"/>
+
+          <rect class="d-box" x="10" y="118" width="140" height="150" rx="4"/>
+          <text class="d-t" x="80" y="140" text-anchor="middle">건물</text>
+          <text class="d-t-m" x="80" y="164" text-anchor="middle">map.js 185</text>
+          <text class="d-t-s" x="80" y="180" text-anchor="middle">글자 설계도 · 방 · 문</text>
+          <text class="d-t-m" x="80" y="204" text-anchor="middle">world.js 256</text>
+          <text class="d-t-m" x="80" y="224" text-anchor="middle">collide.js 141</text>
+          <text class="d-t-m" x="80" y="244" text-anchor="middle">nav.js 233</text>
+          <text class="d-t-s" x="80" y="260" text-anchor="middle">칸 격자 · 도망 거리</text>
+
+          <rect class="d-box" x="170" y="118" width="140" height="150" rx="4"/>
+          <text class="d-t" x="240" y="140" text-anchor="middle">사람</text>
+          <text class="d-t-m" x="240" y="164" text-anchor="middle">player.js 359</text>
+          <text class="d-t-s" x="240" y="180" text-anchor="middle">3인칭 · 벽 미끄러짐 · 앉기</text>
+          <text class="d-t-m" x="240" y="208" text-anchor="middle">ai.js 371</text>
+          <text class="d-t-s" x="240" y="224" text-anchor="middle">숨기 · 들킴 · 도망</text>
+          <text class="d-t-s" x="240" y="240" text-anchor="middle">분신 · 미끄러짐 · 노래</text>
+
+          <rect class="d-box" x="330" y="118" width="140" height="150" rx="4"/>
+          <text class="d-t" x="400" y="140" text-anchor="middle">모델 · 동작</text>
+          <text class="d-t-m" x="400" y="164" text-anchor="middle">chars.js 626</text>
+          <text class="d-t-s" x="400" y="180" text-anchor="middle">덧씌우는 자세 · IK · 소품</text>
+          <text class="d-t-m" x="400" y="208" text-anchor="middle">retarget.js 101</text>
+          <text class="d-t-s" x="400" y="224" text-anchor="middle">Mixamo → Tripo 뼈대</text>
+          <text class="d-t-m" x="400" y="248" text-anchor="middle">pose.js 122</text>
+
+          <rect class="d-box" x="490" y="118" width="140" height="150" rx="4"/>
+          <text class="d-t" x="560" y="140" text-anchor="middle">연출 · 화면</text>
+          <text class="d-t-m" x="560" y="164" text-anchor="middle">intro.js 123</text>
+          <text class="d-t-m" x="560" y="184" text-anchor="middle">sound.js 94</text>
+          <text class="d-t-m" x="560" y="204" text-anchor="middle">ui.js 112</text>
+          <text class="d-t-m" x="560" y="224" text-anchor="middle">ranking.js 39</text>
+          <text class="d-t-m" x="560" y="244" text-anchor="middle">assets.js 98</text>
+          <text class="d-t-s" x="560" y="260" text-anchor="middle">말풍선 · 순위 · 파일</text>
+          <text class="d-t-s" x="320" y="292" text-anchor="middle">게임 코드 3,536줄 · 도구(Blender · 모델 손질 · 배포 · 릴스) 1,870줄</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        모델 · 동작(chars.js)이 가장 길다. Tripo 동작 위에 "라프산두다운 걸음"을 손으로 덧씌우는 코드가 대부분이다.
+      </figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h3>건물 — 글자 설계도 한 장에서 세 갈래</h3>
+
+    <figure class="fig">
+      <img class="shot" src="building.jpg" width="2046" height="400"
+           alt="세 장. 왼쪽은 이미지 AI 로 뽑은 3층 건물 단면 키아트로, 1층 로비와 라운지, 2층 사무실과 안무실, 3층 녹음실과 DJ 룸, 왼쪽 벽돌 계단실이 보인다. 가운데는 Blender 에서 회색 벽만 세운 한 층을 비스듬히 내려다본 모습. 오른쪽은 조명을 구운 뒤 같은 층을 위에서 본 모습으로, 따뜻한 천장 등 아래 나무 바닥과 가구가 보인다">
+      <figcaption>
+        키아트 → 설계도로 세운 회색 벽 → 조명을 구운 층. 방 이름과 배치는 키아트를 보고 정했다.
+      </figcaption>
+    </figure>
+
+    <p>
+      처음엔 이미지 AI 로 장면 그림 14장(건물 단면, 외관, 로비, 복도, 계단실, 녹음실, DJ 룸…)과 소품 · 재질 시트를 뽑았다. "이 건물 같은 느낌"을 정하는 그림이다.
+      그다음 건물 배치를 <strong>글자로 그린 설계도</strong> 한 장으로 적었다. 한 칸이 1.5m, 층 높이 3.4m. 방은 사각형으로, 문과 계단은 글자로 찍는다.
+    </p>
+
+<pre><code>// map.js — 방은 사각형으로 적고, 글자 지도는 코드가 만든다
+const ROOMS = [
+  { k: 0, name: "로비", x0: 6, y0: 12, x1: 17, y1: 18, type: "lobby" },
+  { k: 2, name: "DJ 룸", x0: 20, y0: 1, x1: 27, y1: 6, type: "dj" },  ...
+];
+// #  벽   .  바닥   D  문   S  계단   H  숨는 자리   P  시작 자리</code></pre>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 220" role="img" aria-label="map.js 글자 설계도에서 세 갈래로 나간다. 첫째 check-map 으로 검사, 둘째 게임 안에서 회색 상자 충돌과 칸 격자 길찾기, 셋째 export-layout 으로 layout.json 을 만들어 Blender 스크립트가 건물을 짓고 조명을 구워 building.glb 와 조명 지도 세 장을 만든다">
+          <defs><marker id="pa2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box-m" x="16" y="78" width="130" height="64" rx="4"/>
+          <text class="d-t-m" x="81" y="104" text-anchor="middle">map.js</text>
+          <text class="d-t-s" x="81" y="122" text-anchor="middle">글자 설계도</text>
+
+          <rect class="d-box" x="190" y="14" width="200" height="50" rx="4"/>
+          <text class="d-t-m" x="290" y="36" text-anchor="middle">check-map.mjs</text>
+          <text class="d-t-s" x="290" y="54" text-anchor="middle">줄 길이 · 계단 짝 · 못 가는 칸</text>
+
+          <rect class="d-box" x="190" y="85" width="200" height="50" rx="4"/>
+          <text class="d-t" x="290" y="107" text-anchor="middle">게임 안에서 바로</text>
+          <text class="d-t-s" x="290" y="125" text-anchor="middle">회색 상자 충돌 · 칸 격자 길찾기</text>
+
+          <rect class="d-box" x="190" y="156" width="200" height="50" rx="4"/>
+          <text class="d-t-m" x="290" y="178" text-anchor="middle">layout.json</text>
+          <text class="d-t-s" x="290" y="196" text-anchor="middle">export-layout.mjs</text>
+
+          <rect class="d-box-m" x="430" y="156" width="194" height="50" rx="4"/>
+          <text class="d-t" x="527" y="178" text-anchor="middle">Blender (스크립트)</text>
+          <text class="d-t-s" x="527" y="196" text-anchor="middle">짓기 · 소품 배치 · 조명 굽기</text>
+          <rect class="d-box" x="430" y="85" width="194" height="50" rx="4"/>
+          <text class="d-t-m" x="527" y="107" text-anchor="middle">building.glb</text>
+          <text class="d-t-s" x="527" y="125" text-anchor="middle">+ 층마다 조명 지도 1장</text>
+          <path class="d-line" d="M527,156 V137" marker-end="url(#pa2)"/>
+
+          <path class="d-line" d="M146,96 L188,42" marker-end="url(#pa2)"/>
+          <path class="d-line" d="M146,110 H188" marker-end="url(#pa2)"/>
+          <path class="d-line" d="M146,124 L188,178" marker-end="url(#pa2)"/>
+          <path class="d-line" d="M390,181 H428" marker-end="url(#pa2)"/>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        보이는 건물(Blender)과 부딪히는 건물(게임 안 상자)이 따로 만들어지지만 출처가 같아서 어긋나지 않는다. 방을 옮기면 검사 → 내보내기 → Blender 순서로 다시 돌린다.
+      </figcaption>
+    </figure>
+
+    <h4>조명은 굽는다</h4>
+    <p>
+      실내 장면은 조명이 거의 전부다. 방마다 천장 등이 몇 개씩 있는데, 브라우저에서 실시간 조명을 수십 개 켜면 노트북이 못 버틴다.
+      그래서 Blender 의 Cycles 로 빛이 벽에 튕기는 것까지(직접 + 간접) 계산해 층마다 조명 지도 한 장(1024px)으로 구웠다.
+      게임은 그 건물을 <strong>조명 계산을 안 하는 재질</strong>로 바꾸고 조명 지도를 곱해서 그린다. 실시간 조명은 캐릭터를 비추는 등 4개만 남겼다.
+    </p>
+    <ul>
+      <li><strong>굽는 데 7~15분.</strong> 내 노트북 그래픽(Intel Iris Xe)은 Cycles 의 GPU 계산을 못 써서 CPU 로 구웠다. 그동안은 다른 걸 못 한다. 그래서 건물 · 가구 고칠 거리를 모아 두었다가 한 번에 다시 구웠다.</li>
+      <li><strong>문 위 작은 등, 계단실 비상구 표지판</strong>을 더했다. 복도가 너무 깜깜해서 숨은 사람을 찾을 수가 없었다.</li>
+      <li><strong>남은 흠:</strong> 바깥벽 층 경계에 어두운 줄이 진다. 굽는 데 15분이 걸려서 다음으로 미뤘다.</li>
+    </ul>
+
+    <h4>충돌 — 보이는 삼각형을 25cm 상자로</h4>
+    <p>
+      벽과 바닥은 설계도에서 바로 회색 상자를 만든다. 문제는 가구였다. Blender 가 배치한 소파 · 책상의 삼각형 1만 6천 개를 그대로 충돌에 쓰면 걷다가 자잘한 모서리마다 걸린다.
+      그래서 가구 삼각형을 25cm 격자에 떨어뜨려 상자 200여 개로 바꿨다. 이걸 깊이 7단계 옥트리에 넣고, 몸은 캡슐(반지름 0.42m)로 부딪힌다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>캐릭터 — 3면도 · 4면도에서 Tripo 로</h3>
+
+    <figure class="fig">
+      <img class="shot" src="sheets.jpg" width="2386" height="300"
+           alt="다섯 장의 캐릭터 시트. 왼쪽부터 라프산두 4면도(흰 후드와 검은 캡, 빨간 바지, 정면·옆·옆·뒤), 제프리화이트 3면도(아이보리 트레이닝복), 메이슨홈 3면도(분홍 티셔츠와 청바지, 선글라스), 키드밀리 3면도(줄무늬 비니와 흰 티), 매튜 3면도(줄무늬 두건과 흰 티)">
+      <figcaption>
+        Tripo 에 넣은 시트. 라프산두만 4면도다. 모자 챙 방향을 네 장 모두 똑같이 맞춰야 했다(아래).
+      </figcaption>
+    </figure>
+
+    <p>
+      다섯 명 모두 Tripo 멀티뷰(앞 · 왼쪽 · 오른쪽 · 뒤 칸)로 만들고, 자동 리깅을 Mixamo 뼈대로 넣었다. 다섯 명이 같은 뼈대라 동작 한 벌을 다 같이 쓴다.
+      메이슨홈과 풀업보이는 모델 하나를 같이 쓴다. 원래 쌍둥이 설정이다.
+    </p>
+    <h4>라프산두는 세 번 뽑았다</h4>
+    <ul>
+      <li><strong>칸을 반대로 넣었다.</strong> Tripo 의 "왼쪽" 칸은 캐릭터의 왼쪽 옆모습이 아니라 <strong>왼쪽을 보고 있는 그림</strong>이었다. 반대로 넣었더니 뒤통수에 얼굴, 등에 앞 글씨가 생겼다. 뼈대를 넣기 전에 뒷면부터 돌려 보는 습관이 생겼다.</li>
+      <li><strong>모자 챙이 링이 됐다.</strong> 두 번째는 시트끼리 챙 방향이 달랐다(앞에선 옆, 옆 · 뒤에선 뒤). Tripo 가 둘을 합치려다 챙이 머리를 빙 두른 링이 됐다. 네 장 모두 챙이 캐릭터 왼쪽을 향한 4면도를 새로 그려서 세 번째에 됐다.</li>
+    </ul>
+
+    <h4>동작 — 프리셋 39개 중 11개만</h4>
+    <p>
+      Tripo 의 동작 프리셋은 무료라서 39개를 라프산두에게 한 번에 입혀 받았다. 써 보니 실제로 쓰는 건 11개(서 있기 · 걷기 · 달리기 · 점프 · 앉기 · 겁먹기 · 노래 · 넘어지기…)였다.
+      나머지를 GLB 에서 빼는 작은 도구를 짜서 9.9MB → 4.4MB 로 줄였다.
+    </p>
+    <p>
+      걸음걸이는 프리셋 그대로면 라프산두 같지 않았다. 오른손은 바지춤을 잡고, 상체는 웅크리고, 왼팔은 축 늘어뜨린 걸음.
+      동작 위에 <strong>뼈를 직접 돌려 덧씌웠다.</strong> 팔은 손이 갈 자리를 정하면 팔꿈치를 계산하는 두 마디 IK 로. 좌클릭을 누르고 있으면 오른팔을 보는 쪽으로 쭉 뻗고, 손이 닿으면 잡힌다.
+    </p>
+
+    <h4>Mixamo 동작 옮겨 붙이기</h4>
+    <p>
+      프리셋에 없는 동작이 셋 필요했다. 쭈그려 앉기, 앉아서 걷기(C 키), 그리고 다 잡은 뒤의 세레모니. Mixamo 에 다 있었다.
+      뼈 이름(<code>mixamorigHips</code>…)이 Tripo 뼈대와 똑같아서 그대로 붙을 줄 알았는데, 붙이자마자 몸이 꼬였다. 두 뼈대의 <strong>기본 자세와 뼈의 축 방향</strong>이 달랐다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 200" role="img" aria-label="왼쪽 Mixamo 뼈대(기본 자세 T자)와 오른쪽 Tripo 뼈대(기본 자세가 다름). 뼈마다 '월드에서 가리키는 방향'이 같아지게 옮긴다. 대상 월드 회전 = 원본 월드 회전 곱하기 K, K 는 원본 기본 회전을 대상 뼈 방향으로 돌린 것의 역에 대상 기본 회전을 곱한 것. 엉덩이 높이는 두 캐릭터 엉덩이 높이 비율로 줄인다">
+          <defs><marker id="pa3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box" x="16" y="20" width="170" height="120" rx="4"/>
+          <text class="d-t" x="101" y="44" text-anchor="middle">Mixamo 동작 (FBX)</text>
+          <text class="d-t-s" x="101" y="64" text-anchor="middle">뼈만 · 기본 자세 T자</text>
+          <text class="d-t-s" x="101" y="80" text-anchor="middle">단위 cm</text>
+          <text class="d-t-s" x="101" y="104" text-anchor="middle">Crouch Idle · Crouched</text>
+          <text class="d-t-s" x="101" y="120" text-anchor="middle">Walking · Smoking</text>
+          <rect class="d-box-m" x="226" y="20" width="200" height="120" rx="4"/>
+          <text class="d-t" x="326" y="44" text-anchor="middle">retarget.js · 뼈마다</text>
+          <text class="d-t-m" x="326" y="72" text-anchor="middle">대상(t) = 원본(t) · K</text>
+          <text class="d-t-s" x="326" y="94" text-anchor="middle">K = (S · 원본 기본)⁻¹ · 대상 기본</text>
+          <text class="d-t-s" x="326" y="112" text-anchor="middle">S: 원본 뼈 방향 → 대상 뼈 방향</text>
+          <text class="d-t-s" x="326" y="128" text-anchor="middle">30fps 로 다시 샘플링</text>
+          <rect class="d-box" x="466" y="20" width="158" height="120" rx="4"/>
+          <text class="d-t" x="545" y="44" text-anchor="middle">Tripo 뼈대 동작</text>
+          <text class="d-t-s" x="545" y="64" text-anchor="middle">다른 동작과 똑같이</text>
+          <text class="d-t-s" x="545" y="80" text-anchor="middle">섞어 쓴다</text>
+          <text class="d-t-s" x="545" y="104" text-anchor="middle">엉덩이 높이는</text>
+          <text class="d-t-s" x="545" y="120" text-anchor="middle">키 비율로 줄임</text>
+          <path class="d-line" d="M186,80 H224" marker-end="url(#pa3)"/>
+          <path class="d-line" d="M426,80 H464" marker-end="url(#pa3)"/>
+          <text class="d-t-s" x="320" y="176" text-anchor="middle">회전값을 그대로 복사하지 않고, "그 뼈가 세상에서 어느 쪽을 가리키나"를 맞춘다</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        옮기는 건 페이지를 열 때 한 번. 뼈 수십 개 × 프레임 수백 개라도 1초가 안 걸린다. 앉아서 걷기는 발이 바닥에서 미끄러지지 않게 동작 빠르기를 이동 속도(1.6m/s)에 맞춰 1.42배로 틀었다.
+      </figcaption>
+    </figure>
+
+    <p>
+      세레모니는 처음에 "마이크 들고 랩"이었다. 왼손에 핸드마이크를 쥐여 주고, 동작은 귀 옆에 손을 대는 거라 팔을 IK 로 입 앞까지 끌어왔다. 그러다 Mixamo 를 뒤지다 본 <strong>담배 피우기</strong>가 더 라프산두 같아서 바꿨다.
+      오른손 검지 · 중지 사이에 8cm 담배를 매 프레임 끼워 넣는다. 작아서 안 보인다는 말을 듣고 1.6배 키웠다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>숨는 사람 — 들키면 도망, 술래는 방에 들어와야</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 230" role="img" aria-label="숨기 상태에서 술래가 같은 방에 들어와 8m 안에서 보이거나 1.6m 안으로 오면 들킴. 들키면 도망: 술래로부터 먼 칸, 막다른 길 피하기, 들킨 방을 떠나기. 지치면 느려지고 다시 숨는다. 잡히면 앉는다. 메이슨홈은 처음 들킬 때 둘로 갈라지고, 제프리화이트는 4초쯤마다 미끄러지고, 키드밀리는 들킨 뒤 노래를 계속 부른다">
+          <defs><marker id="pa4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box" x="16" y="30" width="120" height="56" rx="4"/>
+          <text class="d-t" x="76" y="54" text-anchor="middle">숨기</text>
+          <text class="d-t-s" x="76" y="72" text-anchor="middle">앉아서 기다림</text>
+          <rect class="d-box-m" x="214" y="30" width="190" height="56" rx="4"/>
+          <text class="d-t" x="309" y="54" text-anchor="middle">도망 · 7.0m/s</text>
+          <text class="d-t-s" x="309" y="72" text-anchor="middle">술래 달리기와 같은 빠르기</text>
+          <rect class="d-box" x="482" y="30" width="142" height="56" rx="4"/>
+          <text class="d-t" x="553" y="54" text-anchor="middle">잡힘</text>
+          <text class="d-t-s" x="553" y="72" text-anchor="middle">그 자리에 앉는다</text>
+          <path class="d-line" d="M136,58 H212" marker-end="url(#pa4)"/>
+          <text class="d-t-s" x="174" y="50" text-anchor="middle">들킴</text>
+          <path class="d-line" d="M404,58 H480" marker-end="url(#pa4)"/>
+          <text class="d-t-s" x="442" y="50" text-anchor="middle">손이 닿음</text>
+          <text class="d-t-s" x="16" y="112">들킴 = 술래가 <tspan class="d-t-m">같은 방</tspan>에 들어와</text>
+          <text class="d-t-s" x="16" y="128">8m 안에서 보이거나, 1.6m 안으로 붙음</text>
+          <text class="d-t-s" x="214" y="112">도망 칸 고르기 = 술래에게서 먼 칸</text>
+          <text class="d-t-s" x="214" y="128">+ 막다른 길 피하기 + 들킨 방 떠나기</text>
+          <rect class="d-box" x="16" y="152" width="196" height="62" rx="4"/>
+          <text class="d-t" x="30" y="174">메이슨홈 · 분신술</text>
+          <text class="d-t-s" x="30" y="194">처음 들키면 둘로. 먼저 잡힌 쪽이</text>
+          <text class="d-t-s" x="30" y="208">늘 풀업보이(펑!)</text>
+          <rect class="d-box" x="222" y="152" width="196" height="62" rx="4"/>
+          <text class="d-t" x="236" y="174">제프리화이트 · 미끄러짐</text>
+          <text class="d-t-s" x="236" y="194">도망가다 4초쯤마다 넘어진다</text>
+          <text class="d-t-s" x="236" y="208">그 틈에 잡는다</text>
+          <rect class="d-box" x="428" y="152" width="196" height="62" rx="4"/>
+          <text class="d-t" x="442" y="174">키드밀리 · 노래</text>
+          <text class="d-t-s" x="442" y="194">들킨 뒤 "나는 키드밀리~"를 반복</text>
+          <text class="d-t-s" x="442" y="208">다른 층에서도 들려서 위치가 샌다</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        한 층에 한 명씩, 정문에서 충분히 먼 숨는 자리에 무작위로 놓는다. 판마다 층과 자리가 바뀐다.
+      </figcaption>
+    </figure>
+
+    <p>
+      도망 빠르기를 정하는 데 오래 걸렸다. 6.4 → 8.4 → 7.35 → <strong>7.0m/s</strong>. 술래보다 빠르면 영영 못 잡고, 느리면 술래잡기가 아니다. 결국 술래 달리기와 똑같이 두고,
+      대신 숨는 사람이 막다른 방으로 들어가면 끝이 나게 했다. 그래서 "막다른 길 피하기"를 넣었다가, 그러면 영원히 원을 그리며 도는 일이 생겨서 지치면 느려지게 했다.
+    </p>
+    <p>
+      처음엔 문 앞을 지나가기만 해도 방 안의 사람이 튀어나왔다. 술래 입장에선 "어디 숨었지"를 찾는 재미가 없어진다. 지금은 <strong>술래가 그 방에 들어와야</strong> 알아챈다.
+    </p>
+
+    <h4>멈춘 듯 끊기던 길찾기</h4>
+    <p>
+      도망가던 사람이 가끔 제자리에서 덜덜 떨었다. 칸마다 "도망갈 만한 정도"를 적는 배열을 <code>Float32Array</code> 로 잡은 게 원인이었다. 정밀도가 모자라 값이 뭉개지면서 갈 길을 제대로 못 골랐다.
+      <code>Float64Array</code> 로 바꾸자 사라졌다. 한 줄짜리 원인을 찾는 데 한참 걸렸다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>술래 — 문틀에 걸리고, 벽에 밀리고</h3>
+    <p>
+      실내 게임이라 문을 수없이 지나간다. 해 보니 <strong>문틀에 걸리는 느낌</strong>이 났다. 문틀이 튀어나온 건 아니었다.
+      문으로 살짝 비스듬히 들어가면 몸(캡슐) 가장자리가 문 옆 벽 모서리에 1cm 쯤 스치는데, 그 순간 벽 쪽 속도를 지우면서 전체 속도가 확 줄었다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 200" role="img" aria-label="1차: 벽에 스치면 가던 방향으로 속도를 채워 줬다 → 문 통과 시험 240번 중 느려짐 74번에서 1번. 그런데 벽에 붙어 반대로 가려 해도 가던 방향으로 밀려가는 버그. 2차: 누르고 있는 방향을 벽면에 눕힌 쪽으로만 채운다 → 느려짐 0번, 반대로 바로 돌아섬">
+          <rect class="d-box" x="16" y="20" width="190" height="150" rx="4"/>
+          <text class="d-t" x="111" y="44" text-anchor="middle">처음</text>
+          <text class="d-t-s" x="111" y="68" text-anchor="middle">모서리에 스치면</text>
+          <text class="d-t-s" x="111" y="84" text-anchor="middle">벽 쪽 속도를 지움</text>
+          <text class="d-t-m" x="111" y="120" text-anchor="middle">240번 중 74번 느려짐</text>
+          <text class="d-t-s" x="111" y="144" text-anchor="middle">"문틀에 걸린다"</text>
+          <rect class="d-box" x="225" y="20" width="190" height="150" rx="4"/>
+          <text class="d-t" x="320" y="44" text-anchor="middle">1차 고침</text>
+          <text class="d-t-s" x="320" y="68" text-anchor="middle">스치면 <tspan class="d-t-m">가던 방향</tspan>으로</text>
+          <text class="d-t-s" x="320" y="84" text-anchor="middle">속도를 다시 채움</text>
+          <text class="d-t-m" x="320" y="120" text-anchor="middle">74번 → 1번</text>
+          <text class="d-t-s" x="320" y="144" text-anchor="middle">대신 벽에 붙어 반대로</text>
+          <text class="d-t-s" x="320" y="160" text-anchor="middle">못 돌아섬 (밀려감)</text>
+          <rect class="d-box-m" x="434" y="20" width="190" height="150" rx="4"/>
+          <text class="d-t" x="529" y="44" text-anchor="middle">2차 고침 (지금)</text>
+          <text class="d-t-s" x="529" y="68" text-anchor="middle"><tspan class="d-t-m">누르는 방향</tspan>을 벽면에</text>
+          <text class="d-t-s" x="529" y="84" text-anchor="middle">눕힌 쪽으로만 채움</text>
+          <text class="d-t-m" x="529" y="120" text-anchor="middle">240번 중 0번</text>
+          <text class="d-t-s" x="529" y="144" text-anchor="middle">벽에 붙어 W+D → W+A</text>
+          <text class="d-t-s" x="529" y="160" text-anchor="middle">0.25초 안에 반대로</text>
+          <text class="d-t-s" x="320" y="192" text-anchor="middle">시험: 모든 문을 앞뒤 · 가운데 · 양옆 비스듬히 · 걷기 · 달리기로 240번 통과</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        1차 고침이 다른 버그를 낳았다. "가던 방향"은 벽에 닿은 순간의 과거고, "누르는 방향"이 지금 내가 원하는 것이다. 그 차이였다.
+      </figcaption>
+    </figure>
+
+    <p>
+      카메라는 오른쪽 어깨 너머 3인칭이다(1인칭도 만들었다가 뺐다). 벽에 막히면 앞으로 당기는데, 앞뒤(벽)와 위아래(천장)를 따로 막아야 소품 위에 올라섰을 때 카메라가 머리 속으로 빨려 들지 않는다.
+      C 를 누르는 동안은 쭈그려 앉는다. 몸(캡슐)이 1.96m → 1.3m 로 줄고, 머리 위가 막혀 있으면 C 를 떼도 일어나지 않는다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>지지직 — 30cm 순간이동하던 앉은 자세</h3>
+    <p>
+      잡혀서 앉아 있는 사람과 세레모니 관객이 가끔 <strong>위아래로 지지직 순간이동</strong>했다. 처음엔 동작 파일이 깨진 줄 알고 튀는 키 두 개를 지웠는데, 그대로였다.
+      동작 데이터를 1/240초 간격으로 다 훑어 봐도 매끈했다. 원인은 내 코드와 three.js 의 약속 하나였다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 210" role="img" aria-label="매 프레임: 1 뼈를 기본(서 있는) 자세로 되돌림, 2 동작을 입힘, 3 덧씌우기. 그런데 three.js 는 값이 지난 프레임과 같으면 뼈에 다시 쓰지 않는다. 앉은 자세의 엉덩이 높이처럼 거의 안 변하는 값이 가끔 안 써져서, 그 프레임만 엉덩이가 서 있는 높이로 남았다. 고침: 기본 자세가 아니라 바로 전 프레임의 동작 자세로 되돌린다. 머리 이동 최대 30cm 에서 2cm">
+          <defs><marker id="pa5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box" x="16" y="20" width="180" height="58" rx="4"/>
+          <text class="d-t" x="106" y="44" text-anchor="middle">① 기본 자세로 되돌림</text>
+          <text class="d-t-s" x="106" y="64" text-anchor="middle">덧씌운 게 쌓이지 않게</text>
+          <rect class="d-box" x="230" y="20" width="180" height="58" rx="4"/>
+          <text class="d-t" x="320" y="44" text-anchor="middle">② 동작 입히기</text>
+          <text class="d-t-s" x="320" y="64" text-anchor="middle">값이 같으면 <tspan class="d-t-m">안 씀</tspan></text>
+          <rect class="d-box" x="444" y="20" width="180" height="58" rx="4"/>
+          <text class="d-t" x="534" y="44" text-anchor="middle">③ 덧씌우기</text>
+          <text class="d-t-s" x="534" y="64" text-anchor="middle">걸음 · IK · 소품</text>
+          <path class="d-line" d="M196,49 H228" marker-end="url(#pa5)"/>
+          <path class="d-line" d="M410,49 H442" marker-end="url(#pa5)"/>
+          <rect x="16" y="100" width="608" height="44" rx="4" style="fill:#FDE7E1; stroke:#DC4327"/>
+          <text class="d-t" x="30" y="120">앉은 엉덩이 높이는 거의 안 변한다 → 가끔 ②가 안 씀 → ①의 "서 있는 높이"가 남음</text>
+          <text class="d-t-s" x="30" y="136">그 한 프레임만 몸이 30cm 위로 → 지지직</text>
+          <rect class="d-box-m" x="16" y="156" width="608" height="44" rx="4"/>
+          <text class="d-t" x="30" y="176">고침: ①을 "바로 전 프레임의 동작 자세"로 되돌리기 (덧씌우기 전 값을 저장)</text>
+          <text class="d-t-s" x="30" y="192">20초 동안 머리 이동 최대 30cm → 2cm (자연스러운 움직임)</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        three.js 의 동작 믹서는 계산한 값이 지난번과 같으면 뼈에 다시 쓰지 않는다(아끼려고). 나는 매 프레임 뼈를 기본 자세로 지워 놓고 있었으니, 안 쓴 프레임엔 지워진 값이 그대로 화면에 나갔다.
+      </figcaption>
+    </figure>
+
+    <p>
+      처음 의심한 데(동작 파일)가 틀렸고, 지운 키도 되돌렸다. "그럴 것 같다"로 고치지 말고 재 보고 고치자는 걸 이번에 또 배웠다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>소리 · 인트로 · 세레모니</h3>
+    <ul>
+      <li><strong>노래와 대사는 영상에서 잘랐다.</strong> 인트로 노래(Baadboy - 키드밀리 &amp; 오카시)와 "대체 너 어디야", "나는 키드밀리~"는 받은 영상에서 ffmpeg 로 뽑았다. 가사 말풍선 시간은 소리 크기 그래프를 보고 맞췄다.</li>
+      <li><strong>발소리는 발이 땅에 닿을 때.</strong> 일정 간격으로 틀면 걸음과 어긋난다. 동작에서 발 뼈 높이가 최근 최저점 근처로 내려오는 순간을 잡아서 그때 한 번씩 튼다. 소리는 Freesound 의 CC0 자갈 발소리에서 또렷한 걸음 6개를 잘라 매번 다르게.</li>
+      <li><strong>인트로 19.2초.</strong> 노래에 맞춰 밤거리를 걸어와 12.8초에 유리문이 열린다. 문 여는 소리는 합성.</li>
+      <li><strong>마지막 사람을 잡으면 1.2초 기다린다.</strong> 바로 결과로 넘어가니 잡은 장면이 안 보였다. 시간은 잡은 순간에 멈추고, 앉는 모습을 보여 준 뒤 세레모니로.</li>
+      <li><strong>세레모니가 안 나오던 버그.</strong> 그 1.2초를 넣은 뒤로, 넘어가는 바로 그 프레임에 이동 처리가 한 번 더 돌아서 걷던 동작이 담배 동작을 덮어썼다. 넘어간 프레임부터는 이동 처리를 멈췄다.</li>
+      <li><strong>세레모니가 어두웠다.</strong> 조명을 하나 더 달았는데 방은 그대로였다. 건물 밝기는 조명 지도에 구워져 있어서 조명을 더해도 안 바뀐다. 대신 결과 연출 동안만 화면의 <strong>어두운 쪽만</strong> 끌어올리는 감마 보정을 걸고, 흰 옷이 뿌옇게 번지던 빛 번짐(bloom)을 줄였다.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>순위표 — "짧을수록 위" 칸 하나</h3>
+    <p>
+      지금까지 bamti-bomb 순위표는 전부 "클수록 위"였다(버틴 시간, 층수). 이번엔 걸린 시간이라 반대다. 서버에 <code>pov</code> 칸을 오름차순으로 두고, 15초보다 짧거나 1시간보다 긴 기록은 받지 않게 했다.
+      결과 화면에서 닉네임을 적고 올리면 "전체 N등"이 뜨고, 시작 · 결과 화면 오른쪽에서 "전체 순위 / 이 컴퓨터" 탭을 오간다.
+    </p>
+    <p>
+      올리고 나서 <strong>닉네임 칸이 안 보인다</strong>는 말을 들었다. 결과 화면 코드에서 "이 컴퓨터 기록 중 N등"을 담는 지역 변수 이름이 <code>rank</code> 였는데, 온라인 순위 모듈 이름도 <code>rank</code> 였다.
+      지역 변수가 모듈을 가려서 <code>rank.MIN_MS</code> 가 <code>undefined</code>, "15초 넘었나" 비교가 늘 거짓이 되어 칸이 숨었다.
+      시험은 늘 <code>?test</code> 판으로 했는데, 그 판은 일부러 등록 칸을 숨기게 해 둬서 못 잡았다. 그 뒤로 "진짜 판처럼" 결과 화면을 띄우는 시험 손잡이를 더했다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>34%에서 멈추던 로딩</h3>
+    <p>
+      비공개 주소에 올리고 열어 봤더니 불러오기가 <strong>34% 에서 멈춘 채</strong> 안 넘어갔다. 원인은 셋이 겹쳐 있었다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 250" role="img" aria-label="전: gangmini.com 에서 약 28MB 를 받는데 우리 집에서 초당 20KB, 막대는 파일이 끝날 때만 움직였다. 후: 건물 Draco 압축 8.3에서 2.7MB, 캐릭터 텍스처 2K에서 1K 로 14.7에서 8.5MB, 쓰지 않는 파일 빼서 14.4MB, jsDelivr 에서 초당 약 1MB, 막대는 받은 MB 로 움직인다">
+          <text class="d-t" x="16" y="28">전</text>
+          <rect class="d-box" x="60" y="12" width="564" height="26" rx="3"/>
+          <rect x="60" y="12" width="420" height="26" rx="3" style="fill:#F4D6CE"/>
+          <text class="d-t-s" x="70" y="30">gangmini.com 에서 약 28MB · 20KB/s · 막대는 파일이 끝나야 움직임 → "34% 멈춤"</text>
+          <text class="d-t" x="16" y="78">후</text>
+          <rect class="d-box" x="60" y="62" width="564" height="26" rx="3"/>
+          <rect x="60" y="62" width="210" height="26" rx="3" style="fill:#FFD23F"/>
+          <text class="d-t-s" x="70" y="80">jsDelivr 에서 14.4MB · 약 1MB/s · "43% · 2.3 / 14.4MB" 처럼 MB 로</text>
+
+          <rect class="d-box" x="16" y="112" width="196" height="122" rx="4"/>
+          <text class="d-t" x="30" y="134">① 느린 길</text>
+          <text class="d-t-s" x="30" y="156">같은 순간 Pages 20KB/s,</text>
+          <text class="d-t-s" x="30" y="172">jsDelivr 약 1MB/s</text>
+          <text class="d-t-s" x="30" y="196">페이지는 Pages, 게임 파일은</text>
+          <text class="d-t-s" x="30" y="212">jsDelivr 커밋 고정 주소로</text>
+
+          <rect class="d-box" x="222" y="112" width="196" height="122" rx="4"/>
+          <text class="d-t" x="236" y="134">② 무거운 파일</text>
+          <text class="d-t-s" x="236" y="156">건물 Draco 압축 8.3 → 2.7MB</text>
+          <text class="d-t-s" x="236" y="172">캐릭터 텍스처 2K → 1K</text>
+          <text class="d-t-s" x="236" y="188">14.7 → 8.5MB</text>
+          <text class="d-t-s" x="236" y="212">안 쓰는 소품 · 옛 모델 뺌</text>
+
+          <rect class="d-box" x="428" y="112" width="196" height="122" rx="4"/>
+          <text class="d-t" x="442" y="134">③ 섞이는 옛 코드</text>
+          <text class="d-t-s" x="442" y="156">gangmini.com 은 JS 를</text>
+          <text class="d-t-s" x="442" y="172">4시간 맡겨 둔다</text>
+          <text class="d-t-s" x="442" y="196">올릴 때마다 모든 import 에</text>
+          <text class="d-t-s" x="442" y="212">새 ?v= 를 붙여 내보냄</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        같은 순간 다른 CDN 은 멀쩡히 빨랐으니, 우리 집 회선과 Cloudflare 사이 길이 느렸던 것 같다. 내 PC 에서 처음 방문 기준 15초 남짓이면 시작 화면이 뜬다. 두 번째부터는 브라우저에 1주일 맡겨 둬서 바로 열린다.
+      </figcaption>
+    </figure>
+
+    <ul>
+      <li><strong>왜 jsDelivr 인가.</strong> 사이트 저장소가 공개 GitHub 라서, 같은 파일을 jsDelivr 가 <code>@커밋</code> 주소로 그대로 내보낸다. 서버를 새로 띄우거나 돈을 낼 필요가 없다. 배포 스크립트가 파일을 먼저 올리고, 그 커밋을 페이지의 <code>&lt;meta name="asset-base"&gt;</code> 에 적는다. 파일이 안 바뀌었으면 예전 커밋을 그대로 쓴다.</li>
+      <li><strong>Draco 는 Blender 로.</strong> 처음엔 glTF 압축 도구를 받아 쓰려 했는데 막혔다. 건물은 원래 Blender 에서 나오니 Blender 로 Draco 를 켜고 다시 내보냈다. 그런데 이번엔 그림을 고화질로 다시 저장해서 1.6MB 가 9.4MB 로 불었다. 압축된 파일에 원래 그림을 다시 끼워 넣는 작은 도구를 짰다.</li>
+      <li><strong>막대가 진짜로 움직이게.</strong> 사이트가 파일 크기를 안 알려 줘서, 받을 파일 크기 합을 미리 적어 두고 <code>fetch</code> 를 감싸 받은 바이트를 센다.</li>
+      <li><strong>옛 코드가 섞이던 것.</strong> <code>main.js?v=…</code> 만 버전이 붙어 있어서, 새로 올려도 main.js 가 부르는 다른 파일은 4시간짜리 옛것이 나왔다. 실제로 한 번 "새 페이지 + 옛 모듈"이 섞여서 소리가 엉뚱한 곳에서 받아졌다.</li>
+      <li><strong>헛걸음 하나.</strong> 처음엔 별도 Cloudflare 프로젝트를 새로 만들어 올렸다. 그런데 나는 늘 <code>gangmini.com/p/&lt;무작위&gt;/</code> 에 숨겨 두고 나중에 공개로 돌린다. 만든 걸 지우고 원래 길로 다시 올렸다.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>폰으로 열면</h3>
+
+    <figure class="fig">
+      <img class="shot" src="mobile.jpg" width="1767" height="620"
+           alt="왼쪽은 휴대폰으로 열었을 때 나오는 안내 화면으로, POV 술래잡기 로고 아래 'PC 전용 게임이에요, 링크를 PC 로 보내서 열어 주세요' 상자와 링크 복사 · 공유하기 버튼. 오른쪽은 링크 미리보기 그림으로, 벽돌 건물 POV 간판 앞에 서 있는 라프산두와 문 앞에서 겁먹은 키드밀리 · 제프리화이트 · 메이슨홈, 왼쪽에 'POV 술래잡기, 셋 다 잡는 데 몇 초?' 글자">
+      <figcaption>
+        폰 안내 화면(아래에 전체 순위 5등까지 나온다)과 DM · 카톡에 뜨는 링크 미리보기 그림. 미리보기 그림은 게임 장면을 그대로 찍고 글자만 얹었다.
+      </figcaption>
+    </figure>
+
+    <p>
+      이 게임은 키보드와 마우스가 있어야 한다. 그런데 링크는 인스타 DM 으로 나가니 거의 다 폰으로 열린다.
+      터치 조작을 만들까 하다가 접었다. 마우스로 시점을 돌리고 좌클릭을 누른 채 잡는 게 이 게임의 손맛인데, 폰 버튼으로 옮기면 다른 게임이 된다.
+      대신 폰으로 열면 <strong>게임 파일(14MB)을 아예 받지 않고</strong> 안내만 보여 준다. 링크 복사 · 공유 버튼이 있어서 PC 로 보내기 쉽다. "그래도 열어 보기"를 누르면 그때 게임을 불러온다.
+    </p>
+    <p>
+      링크 미리보기 그림은 헤드리스 크롬으로 찍으려 했는데, 건물 텍스처와 조명이 빠진 회색 벽으로 나왔다. 실제 크롬 탭에서 그리는 크기만 1200×630 으로 바꿔 한 장 그리고, 제목 글자는 캔버스에 직접 얹었다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>릴스 — 게임 시간을 직접 넘기며 찍기</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 170" role="img" aria-label="게임 반복을 멈추고 1/30초씩 직접 넘긴다. 1080x1350 으로 그리고, 말풍선 · 제목 · '다 잡았다!' 를 캔버스에 같은 모양으로 그려 넣는다. 원본 픽셀을 로컬 파이썬 서버로 보내면 바로 ffmpeg 에 흘려 넣어 소리 없는 영상을 만든다. 마지막에 인트로 노래를 두 번 붙인다">
+          <defs><marker id="pa6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box-m" x="16" y="30" width="138" height="70" rx="4"/>
+          <text class="d-t" x="85" y="54" text-anchor="middle">게임을 1/30초씩</text>
+          <text class="d-t-s" x="85" y="72" text-anchor="middle">평소 반복은 멈춤</text>
+          <text class="d-t-s" x="85" y="88" text-anchor="middle">1080×1350 (4:5)</text>
+          <rect class="d-box" x="172" y="30" width="138" height="70" rx="4"/>
+          <text class="d-t" x="241" y="54" text-anchor="middle">글자 얹기</text>
+          <text class="d-t-s" x="241" y="72" text-anchor="middle">말풍선 · 제목</text>
+          <text class="d-t-s" x="241" y="88" text-anchor="middle">"다 잡았다!"</text>
+          <rect class="d-box" x="328" y="30" width="138" height="70" rx="4"/>
+          <text class="d-t" x="397" y="54" text-anchor="middle">원본 픽셀 전송</text>
+          <text class="d-t-s" x="397" y="72" text-anchor="middle">한 장 5.8MB</text>
+          <text class="d-t-s" x="397" y="88" text-anchor="middle">로컬 파이썬 서버</text>
+          <rect class="d-box" x="484" y="30" width="140" height="70" rx="4"/>
+          <text class="d-t" x="554" y="54" text-anchor="middle">ffmpeg</text>
+          <text class="d-t-s" x="554" y="72" text-anchor="middle">받는 대로 굽기</text>
+          <text class="d-t-s" x="554" y="88" text-anchor="middle">+ 노래 두 번</text>
+          <path class="d-line" d="M154,65 H170" marker-end="url(#pa6)"/>
+          <path class="d-line" d="M310,65 H326" marker-end="url(#pa6)"/>
+          <path class="d-line" d="M466,65 H482" marker-end="url(#pa6)"/>
+          <text class="d-t-s" x="320" y="134" text-anchor="middle">810장(27초) 약 3분. 처음엔 JPEG 로 압축해 보냈는데 한 장에 3~5초 → 원본 픽셀로 바꿔 0.1초</text>
+          <text class="d-t-s" x="320" y="152" text-anchor="middle">첫 장면은 가로 화면용이라 세로로 자르면 라프산두가 밖에 있어서 카메라를 그쪽으로 돌렸다</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        화면 녹화로 찍으면 노트북이 버거워서 끊긴다. 게임 시간을 내가 넘기면 한 장에 몇 초가 걸려도 결과는 매끈한 30fps 다. 말풍선은 HTML 이라 캔버스에 안 찍혀서 같은 모양으로 다시 그렸다.
+      </figcaption>
+    </figure>
+
+    <p>
+      인트로 + 세레모니 27초짜리 4:5 영상이다. 말풍선이 크다는 말에 20% 줄여서 인트로만 다시 찍고, 세레모니는 앞 영상에서 잘라 이어 붙였다.
+      찍는 동안 소리를 끄는 데 게임의 "소리 끔(M)" 설정을 썼다가, 찍다 멈춘 탓에 그 설정이 저장된 채 남아 게임 소리가 안 나는 일도 있었다. 저장되지 않는 끄기로 바꿨다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>확인은 시험 손잡이로</h3>
+    <p>
+      주소에 <code>?test</code> 를 붙이면 마우스 잠금 없이 시작하고, 기록을 남기지 않고, 콘솔에 <code>window.__pov</code> 손잡이가 생긴다. 자동화 브라우저는 화면을 초당 4~5번밖에 안 그려서,
+      움직임 시험은 <code>player.update(1/60, keys)</code> 를 직접 수백 번 돌렸다. 문 240번 통과, 앉아서 걸을 때 발이 미끄러지는 빠르기, 20초 동안 머리가 튀는 거리 같은 것들.
+      다만 손맛, 소리, 실제 폰은 이걸로 못 본다. 그건 매번 내가 직접 해 보고 고쳤다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>저작권</h3>
+    <p>
+      실존 아티스트가 나오는 비공식 팬 게임이다. 비영리, 수익화는 안 한다. 시작 · 결과 화면에 "비공식 팬 게임"을 늘 띄우고,
+      노래 출처(Baadboy - 키드밀리 &amp; 오카시)와 발소리 출처(CC0)는 게임 화면 대신 크레딧 파일과 페이지 소스에 적어 두었다. 권리자가 요청하면 바로 내린다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>남은 일</h3>
+    <ul>
+      <li>릴스 올리고 댓글 "pov" 로 DM 이 실제로 가는지 확인 (리틀리 5번 자동화, 다음 게시물)</li>
+      <li>바깥벽 층 경계의 어두운 줄 — 조명 다시 굽기</li>
+      <li>크레딧의 대사 원곡 이름 채우기</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>정리</h3>
+
+    <table>
+      <tr><th>고른 것</th><th>한 줄 이유</th></tr>
+      <tr><td>글자 설계도 한 장</td><td>보이는 건물 · 충돌 · 길찾기가 어긋나지 않는다</td></tr>
+      <tr><td>조명은 굽기</td><td>실내 분위기는 조명인데, 실시간으로는 못 돌린다</td></tr>
+      <tr><td>가구는 25cm 상자로</td><td>보이는 삼각형 그대로면 자잘한 모서리에 걸린다</td></tr>
+      <tr><td>방에 들어와야 들킨다</td><td>문 앞만 지나도 튀어나오면 찾는 재미가 없다</td></tr>
+      <tr><td>누르는 방향으로 미끄러지기</td><td>가던 방향은 과거, 누르는 방향이 지금</td></tr>
+      <tr><td>뼈 방향을 맞추는 리타기팅</td><td>이름이 같아도 기본 자세가 다르면 꼬인다</td></tr>
+      <tr><td>전 프레임 자세로 되돌리기</td><td>"같으면 안 쓴다"는 믹서와 싸우지 않는다</td></tr>
+      <tr><td>게임 파일은 jsDelivr</td><td>같은 파일, 빠른 길</td></tr>
+      <tr><td>폰은 안내만</td><td>마우스 손맛을 버리느니 PC 로 보낸다</td></tr>
+      <tr><td>게임 시간을 넘기며 찍기</td><td>노트북이 느려도 영상은 매끈하다</td></tr>
+    </table>
+
+    <p>
+      지금까지는 탁 트인 곳을 달리는 게임만 만들었다. 실내는 달랐다. 벽이 있으니 문틀에 걸리고, 카메라가 벽에 끼고, 조명이 없으면 아무것도 안 보인다.
+      그리고 이번에 가장 오래 붙잡은 건 게임 안이 아니라 밖이었다. 34%에서 멈춘 막대, 섞여 나온 옛 코드, 안 보이던 닉네임 칸. 내 PC 에서는 다 멀쩡했다.
+      <strong>"내 화면에서 된다"와 "남의 화면에서 된다" 사이</strong>에 이번 프로젝트의 절반이 있었다.
+    </p>
+
+    <aside class="rel">
+      <p class="rel__head">이어서 적을 것</p>
+      <ul>
+        <li><a href="/notes/viceversa-chase/">바이스벌사의 보이스발사</a> — 같은 순위표 · 같은 배포 길로 만든 직전 게임, 쫓는 쪽 AI</li>
+        <li><a href="/notes/gamst-scooter/">감스트의 전동 스쿠터 라이딩</a> — Tripo 모델 손질과 DM 으로 나눠 주는 링크</li>
+        <li><a href="/notes/bumpercar-2026/">범퍼카 2026</a> — Tripo 를 처음 쓴 게임</li>
+        <li>조명 굽기 · 조명 지도 따로 정리 — Blender Cycles 로 굽고 three.js 에서 곱하기</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> gangmin</p>
+  </footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
