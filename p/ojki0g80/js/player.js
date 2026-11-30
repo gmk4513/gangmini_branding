@@ -1,10 +1,10 @@
 // 정상수 — 캡슐 충돌(three.js FPS 예제 방식) + GTA 식 3인칭 카메라 + 주먹 · 카포에라 연속기 + 이모션
 import * as THREE from "three";
 import { Capsule } from "three/addons/math/Capsule.js";
-import { Rig } from "./rig.js?v=20261130132324";
-import { ACT_RATE } from "./avatar.js?v=20261130132324";
-import * as sfx from "./sound.js?v=20261130132324";
-import { PUSH_HIT_T, UPPERCUT_RATE, seatLegs } from "./avatar.js?v=20261130132324";
+import { Rig } from "./rig.js?v=20261130132820";
+import { ACT_RATE } from "./avatar.js?v=20261130132820";
+import * as sfx from "./sound.js?v=20261130132820";
+import { PUSH_HIT_T, UPPERCUT_RATE, seatLegs } from "./avatar.js?v=20261130132820";
 const _ray = new THREE.Ray();
 
 // 속도 (m/s). NPC 가 도망가는 속도는 RUN 보다 항상 느려야 한다 (CLAUDE.md 등장인물 규칙)
@@ -44,7 +44,7 @@ export const EMOTES = {
   2: { name: "bow", label: "90도 인사", dur: 2.2 },
   3: { name: "scratch", label: "머리 긁적긁적", dur: 2.4, upper: true },   // Mixamo 에 없어서 손으로 짠 동작 (윗몸만)
   4: { name: "freeze", label: "프리즈", dur: 3 },   // 2026-11-24 우클릭 네 번째 기술에서 이모션으로 옮김
-  5: { name: "push", label: "밀치기", dur: 1.2 },   // 2026-11-26 사용자: 동작은 Mixamo Uppercut. 맞은 사람은 밀쳐져 비틀거리기만 (도망 X)
+  5: { name: "push", label: "어퍼컷", dur: 1.2 },   // 화면 이름 '어퍼컷' (2026-11-30 사용자)   // 2026-11-26 사용자: 동작은 Mixamo Uppercut. 맞은 사람은 밀쳐져 비틀거리기만 (도망 X)
   6: { name: "ltakeit", label: "L을 가져가" },   // 2026-11-27 사용자: 1번 댄스는 그대로 두고 6번으로. 춤 영상을 DeepMotion 으로 뽑은 동작 + 그 영상 소리 (main.js 가 틀고 끔)
 };
 

@@ -13,9 +13,9 @@
 // 광안대교는 바다 쪽 z ≈ 520 에 보이기만 한다
 import * as THREE from "three";
 import { Sky } from "three/addons/objects/Sky.js";
-import { dressFacades, sunsetBackdrop, sunsetDome } from "./facades.js?v=20261130132324";
-import { makeBridgeLights } from "./bridgeLights.js?v=20261130132324";
-import { makeCityLights } from "./cityLights.js?v=20261130132324";
+import { dressFacades, sunsetBackdrop, sunsetDome } from "./facades.js?v=20261130132820";
+import { makeBridgeLights } from "./bridgeLights.js?v=20261130132820";
+import { makeCityLights } from "./cityLights.js?v=20261130132820";
 
 // 해 방향 (해 쪽을 가리킴). 남서쪽 바다 위로 지는 해, 높이 2.2도
 export const SUN_DIR = new THREE.Vector3(-0.55, Math.sin(THREE.MathUtils.degToRad(2.2)), 0.83).normalize();

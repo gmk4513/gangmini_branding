@@ -8,9 +8,9 @@
 // 경찰이 LOSE_R 밖에 있는 채로 LOSE_S 초 지나면 별이 하나씩 준다. 별이 0 이 되면 경찰은 떠난다(멀리 가면 사라짐).
 import * as THREE from "three";
 import { Capsule } from "three/addons/math/Capsule.js";
-import { Rig } from "./rig.js?v=20261130132324";
-import { makeBody, DOWN_HEAD, CAR_KO, GETUP_S } from "./people.js?v=20261130132324";
-import * as sfx from "./sound.js?v=20261130132324";
+import { Rig } from "./rig.js?v=20261130132820";
+import { makeBody, DOWN_HEAD, CAR_KO, GETUP_S } from "./people.js?v=20261130132820";
+import * as sfx from "./sound.js?v=20261130132820";
 
 // (2026-11-25 사용자: 별이 한번 뜨면 경찰이 계속 와서 NPC 랑 대화할 틈이 없다) → 경찰 두 팀(CLEAR_KO = 4명) 쓰러뜨리면 별 해제,
 // 따돌리는 시간 12 → 8초. 다시 누군가 때리기 전까지 경찰은 안 온다
