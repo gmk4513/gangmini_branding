@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!--
+  GTA in Busan with 정상수(BLASTA) — 비공식 팬 게임 (비영리 · 수익화 없음)
+  정상수(BLASTA)님 및 등장 아티스트와 관계가 없으며 공식 승인을 받지 않았습니다. 권리자가 요청하면 바로 내립니다.
+  NPC 목소리: Fish Audio (https://fish.audio) S2.1 Pro Free
+  소리 출처는 CREDITS.md
+-->
+<meta name="asset-base" content="">
+<meta name="description" content="노을 지는 부산 광안리를 정상수가 누비는 3D 오픈월드 웹게임 · PC 게임 · 비공식 팬 게임 (비영리 · 수익화 없음)">
+<title>GTA in Busan with 정상수(BLASTA) — 비공식 팬 게임</title>
+<!-- 링크 미리보기 (DM · 카톡). 그림은 게임 안 장면을 1200x630 으로 찍고 글자를 얹은 것 (CLAUDE.md '배포').
+     카톡 · 인스타는 미리보기를 저장해 두니 그림을 바꾸면 보내는 링크 끝 ?s= 숫자를 올린다 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gangmini.com/p/ojki0g80/">
+<meta property="og:title" content="GTA in Busan with 정상수(BLASTA)">
+<meta property="og:description" content="노을 지는 광안리에서 차 뺏고, 오토바이로 광안대교 달리고, 경찰 따돌리기 · PC 게임 · 비공식 팬 게임">
+<meta property="og:image" content="https://gangmini.com/p/ojki0g80/assets/ui/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261130125640">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+  /* 휴대폰 · 태블릿(키보드 · 마우스 없음): 게임 파일(약 70MB)을 받지 않고 'PC 에서 해 주세요' 안내만.
+     인스타 DM 링크는 대부분 폰으로 열린다. ?mobile=1 = PC 에서 안내 화면 보기, ?pc=1 = 폰에서도 그냥 열기 */
+  (function () {
+    var ua = navigator.userAgent;
+    var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
+    window.SANGSU_MOBILE = /[?&]mobile=1/.test(location.search) || !/[?&]pc=1/.test(location.search) && (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) || ipad || coarse);
+    if (window.SANGSU_MOBILE) document.documentElement.classList.add("mobile");
+  })();
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="fx"></div>
+<div id="bubbles"></div>
+
+<!-- 시작 화면 (2026-11-30 사용자: 상자 카드가 딱딱해서 POV 술래잡기처럼 — 왼쪽 제목 · 오른쪽 조작법, 뒤로 노을 광안리와 정상수) -->
+<!-- 불러오기 화면 (2026-11-30 사용자: 다 받기 전에 시작 화면을 띄우면 정상수가 임시 인형으로 보임 → 다 받은 뒤 시작 화면) -->
+<section id="loading">
+  <div class="vignette"></div>
+  <div class="ld-box">
+    <p class="tag">비공식 팬 게임</p>
+    <p class="ld-logo">GTA in Busan<span>with 정상수(BLASTA)</span></p>
+    <div class="ld-track"><i id="loadBar"></i></div>
+    <p class="ld-text">광안리 · 정상수 · 차 · 소리를 불러오는 중… <b id="loadPct">0%</b></p>
+    <p class="ld-tip">소리를 켜고 하세요 🔊 · 처음엔 1분쯤 걸릴 수 있어요</p>
+  </div>
+</section>
+
+<!-- 휴대폰 안내 (PC 전용 게임) -->
+<section id="mobile">
+  <div class="vignette"></div>
+  <div class="m-box">
+    <p class="tag">비공식 팬 게임</p>
+    <p class="m-logo">GTA in Busan<span>with 정상수(BLASTA)</span></p>
+    <p class="m-say">노을 지는 광안리에서 차 뺏고,<br>오토바이로 광안대교 달리고, 경찰 따돌리기!</p>
+    <div class="m-pc">💻 <b>PC 전용 게임이에요</b><br>키보드 · 마우스로 하는 3D 게임이라 휴대폰에서는 할 수 없어요.<br>링크를 PC 로 보내서 열어 주세요!</div>
+    <div class="m-btns"><button id="mCopy">링크 복사</button><button id="mShare" class="ghost">공유하기</button></div>
+    <p id="mMsg" class="m-msg"></p>
+    <button id="mAnyway" class="m-anyway">그래도 열어 보기 (키보드 · 마우스가 있으면)</button>
+  </div>
+</section>
+
+<section id="start" class="title" hidden>
+  <div class="vignette"></div>
+  <div class="t-left">
+    <p class="tag tin" style="--d:.1s">비공식 팬 게임</p>
+    <h1 class="logo"><span class="gta">GTA in Busan</span><span class="with">with <span class="word">정상수(BLASTA)</span></span></h1>
+    <p class="sub tin" style="--d:1.9s">노을 지는 광안리를 마음대로 누벼 보세요.<br>차를 뺏고, 오토바이로 광안대교를 달리고, 경찰을 따돌리고.</p>
+    <div class="chips tin" style="--d:2.1s"><span>광안리 해변</span><span>광안대교</span><span>오토바이 · 차 뺏기</span><span>경찰 추격</span><span>라디오 명사수</span></div>
+    <div class="go-row tin" style="--d:2.3s"><button id="go" class="go">클릭해서 시작</button><span class="go-tip">소리를 켜고 하세요 🔊</span></div>
+  </div>
+  <div class="t-right tin-r" style="--d:2s">
+    <h2>조작법</h2>
+    <ul class="keys">
+      <li><b>WASD</b> 이동</li>
+      <li><b>Shift</b> 달리기</li>
+      <li><b>Space</b> 점프</li>
+      <li><b>C</b> 앉기</li>
+      <li><b>마우스</b> 시점</li>
+      <li><b>좌클릭</b> 주먹 (연타)</li>
+      <li><b>우클릭</b> 카포에라 · 비보잉</li>
+      <li><b>1 ~ 6</b> 이모션</li>
+      <li><b>F</b> 차 타기 · 뺏기</li>
+      <li><b>R</b> 차에서 라디오</li>
+    </ul>
+    <label class="sens">마우스 감도 <input type="range" class="sensIn" min="0.2" max="3" step="0.05"> <b class="sensVal"></b></label>
+  </div>
+  <p class="fine">팬이 만든 비공식 게임이며, 정상수(BLASTA)님 및 등장 아티스트와 관계가 없습니다.</p>
+</section>
+
+<section id="pause" hidden>
+  <div class="card small">
+    <p class="tag">비공식 팬 게임</p>
+    <h2>잠깐 멈춤</h2>
+    <label class="sens">마우스 감도 <input type="range" class="sensIn" min="0.2" max="3" step="0.05"> <b class="sensVal"></b></label>
+    <button>클릭해서 계속</button>
+    <button id="restart" class="ghost">처음부터 다시 시작</button>
+  </div>
+</section>
+
+<div id="intro" hidden>
+  <div class="lb top"></div><div class="lb bot"></div>
+  <div class="ttl"><h1>GTA in Busan <small>with 정상수(BLASTA)</small></h1><p>비공식 팬 게임</p></div>
+  <div class="skip">클릭 · 아무 키나 누르면 건너뛰기</div>
+  <div class="fade"></div>
+</div>
+<div id="hud" hidden>
+  <div id="toast"></div>
+  <div id="wanted"></div>
+  <div id="prompt"></div>
+  <div id="zap"></div>
+  <div id="radio" aria-hidden="true">
+    <div class="rd-body">
+      <div class="rd-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="rd-face">
+        <div class="rd-dial"><span class="rd-needle"></span><span class="rd-scale">88 · 92 · 96 · 100 · 104 · 108</span></div>
+        <div class="rd-title"><span>KOREAN SICKO MODE - 정상수</span></div>
+      </div>
+      <div class="rd-knob"></div>
+    </div>
+  </div>
+  <div id="hint">WASD 이동 · Shift 달리기 · Space 점프 · C 앉기 · 좌클릭 주먹 · 우클릭 카포에라(연타) · 1~6 이모션 · F 차 타기 · M 소리 · [ ] 감도 · H 도움말 · Esc 멈춤</div>
+  <div id="fps" hidden></div>
+</div>
+
+<script>
+  /* 휴대폰이면 게임 파일을 아예 받지 않는다. '그래도 열어 보기' · 링크 복사 · 공유 */
+  (function () {
+    var url = location.origin + location.pathname;
+    function msg(t) { document.getElementById("mMsg").textContent = t; }
+    function startGame() {
+      document.documentElement.classList.remove("mobile");
+      var s = document.createElement("script"); s.type = "module"; s.src = "js/main.js?v=20261130125640"; document.body.appendChild(s);
+    }
+    document.getElementById("mCopy").onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { msg("링크를 복사했어요! PC 로 보내서 열어 주세요"); }, function () { msg(url); });
+    };
+    document.getElementById("mShare").onclick = function () {
+      if (navigator.share) navigator.share({ title: "GTA in Busan with 정상수(BLASTA)", text: "PC 로 열어 보세요 (비공식 팬 게임)", url: url }).catch(function () {});
+      else document.getElementById("mCopy").onclick();
+    };
+    document.getElementById("mAnyway").onclick = startGame;
+    if (!window.SANGSU_MOBILE) startGame();
+  })();
+</script>
+</body>
+</html>
