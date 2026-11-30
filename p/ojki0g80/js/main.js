@@ -1,25 +1,25 @@
 // GTA in Busan with 정상수(BLASTA) — 시작 · 입력 · 매 프레임
-import { loadDone } from "./boot.js?v=20261130130724";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
+import { loadDone } from "./boot.js?v=20261130131609";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Octree } from "three/addons/math/Octree.js";
-import { buildWorld } from "./world.js?v=20261130130724";
-import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130130724";
+import { buildWorld } from "./world.js?v=20261130131609";
+import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130131609";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { makeRoad } from "./road.js?v=20261130130724";
-import { Player } from "./player.js?v=20261130130724";
-import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130130724";
-import { Talk } from "./talk.js?v=20261130130724";
-import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130130724";
-import { makePolice } from "./police.js?v=20261130130724";
-import { makeLamps } from "./props.js?v=20261130130724";
-import { loadBodies, makeBody } from "./people.js?v=20261130130724";
-import { loadAvatar } from "./avatar.js?v=20261130130724";
-import * as sfx from "./sound.js?v=20261130130724";
-import { makeIntro } from "./intro.js?v=20261130130724";
+import { makeRoad } from "./road.js?v=20261130131609";
+import { Player } from "./player.js?v=20261130131609";
+import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130131609";
+import { Talk } from "./talk.js?v=20261130131609";
+import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130131609";
+import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261130131609";
+import { makeLamps } from "./props.js?v=20261130131609";
+import { loadBodies, makeBody } from "./people.js?v=20261130131609";
+import { loadAvatar } from "./avatar.js?v=20261130131609";
+import * as sfx from "./sound.js?v=20261130131609";
+import { makeIntro } from "./intro.js?v=20261130131609";
 
 // ?test : 마우스 잠금 없이 바로 시작 (자동 시험용). 콘솔에서 __sangsu
 const TEST = /[?&]test\b/.test(location.search);
@@ -95,7 +95,7 @@ const soundsP = sfx.loadSounds(Object.fromEntries([...PEOPLE.map((p) => p.sound)
 const prog = { avatar: [0, 0], bodies: [0, 0], cars: [0, 0], scenery: [0, 0] };
 let assetsReady = false;
 const track = (k) => (got, total) => { prog[k] = [got, total]; };
-const bodiesP = loadBodies(track("bodies")).then(() => { npcs.attachBodies(); vehicles.attachDrivers(makeBody); }).catch((e) => console.warn("[people]", e));
+const bodiesP = loadBodies(track("bodies")).then(() => { npcs.attachBodies(); vehicles.attachDrivers(makeBody); if (!started) titleCop = makeTitleCop(scene); }).catch((e) => console.warn("[people]", e));
 const carsP = loadVehicleModels(track("cars")).then(() => vehicles.attachModels());
 const avatarP = loadAvatar(track("avatar")).then((av) => player.attachAvatar(av)).catch((e) => console.warn("[avatar] 정상수 모델을 못 불러와서 임시 인형으로", e));
 const sceneryP = loadScenery(scene, map, breakwater, track("scenery")).then((r) => { window.__scenery = r; }).catch((e) => console.warn("[scenery]", e));
@@ -128,6 +128,10 @@ function begin() {
   sfx.setPaused(false);
   if (!TEST) renderer.domElement.requestPointerLock?.();
   const first = !started;
+  if (first) {   // 시작 화면 장면 정리: 쏘던 경찰은 없애고, 맞고 있던 정상수는 바로 일으킴
+    titleCop?.remove(); titleCop = null;
+    if (player.stunned) player.emote = null;
+  }
   started = true; paused = false;
   startEl.hidden = true; pauseEl.hidden = true; hud.hidden = false;
   if (first && INTRO) { if (assetsReady) intro.start(); else allP.then(() => intro.start()); }   // ?test 는 다 받기 전에 시작돼서   // 처음 시작할 때 한 번 인트로 (2026-11-27)
@@ -243,7 +247,43 @@ const HINT_FOOT = hintEl.innerHTML;
 const HINT_CAR = "W 가속 · S 브레이크/후진 · A D 방향 · Space 급브레이크 · <b>F 내리기</b> · <b>R 라디오</b> · 마우스 시점 · Esc 멈춤";
 const clock = new THREE.Clock();
 const fpsEl = document.getElementById("fps");
-let fpsN = 0, fpsT = 0, titleRest = 1;
+let fpsN = 0, fpsT = 0;
+// ── 시작 화면 뒤 장면 (2026-11-30 사용자) ──
+// 경찰이 옆에서 테이저건을 겨눴다가 쏘면 정상수가 부들부들 떨다 쓰러지고 일어남 → 잠깐 쉬고 되풀이.
+// 카메라는 둘 옆에서 좌우로 천천히 흔들림 (한 바퀴 돌면 경찰이 정상수를 가려서). 왼쪽은 제목이 덮어 둘을 화면 가운데~오른쪽에
+// 값은 콘솔 __title 로 바로 고쳐 볼 수 있다: cop = [정상수 오른쪽, 앞(카메라 반대쪽)] m, shift = 카메라를 오른쪽으로 m, sway = 흔들림 라디안
+const TITLE = { cop: [1.9, 1.5], shift: -0.1, sway: 0.2, base: null, t: 0, phase: "rest", pt: 1.0, at: 0 };
+window.__title = TITLE;
+let titleCop = null;
+function titleScene(dt) {
+  const P = player;
+  if (TITLE.base == null) TITLE.base = P.camYaw;
+  TITLE.t += dt;
+  P.camYaw = TITLE.base + Math.sin(TITLE.t * 0.13) * TITLE.sway;
+  const b = TITLE.base, f = P.feet();
+  const right = new THREE.Vector3(Math.cos(b), 0, -Math.sin(b)), fwd = new THREE.Vector3(-Math.sin(b), 0, -Math.cos(b));
+  if (titleCop) {
+    const cp = f.clone().addScaledVector(right, TITLE.cop[0]).addScaledVector(fwd, TITLE.cop[1]);
+    titleCop.place(cp, Math.atan2(f.x - cp.x, f.z - cp.z));
+    P.face = P.faceTo = Math.atan2(cp.x - f.x, cp.z - f.z);   // 경찰을 보고 서 있다가 맞음
+  }
+  if (P.avatar && (titleCop || !TITLE.cop)) {
+    TITLE.pt -= dt;
+    if (TITLE.phase === "rest" && TITLE.pt <= 0 && !P.stunned) { TITLE.phase = "aim"; TITLE.at = 0; }
+    else if (TITLE.phase === "aim") {
+      TITLE.at += dt; titleCop?.aim(Math.min(TITLE.at, TITLE_AIM_S));
+      if (TITLE.at >= TITLE_AIM_S) {
+        titleCop?.shoot(new THREE.Vector3(f.x, f.y + 1.15, f.z));
+        P.stun(4.5);
+        TITLE.phase = "hold"; TITLE.pt = 1.3;
+      }
+    } else if (TITLE.phase === "hold" && TITLE.pt <= 0) { titleCop?.aim(null); TITLE.phase = "down"; }
+    else if (TITLE.phase === "down" && !P.stunned) { TITLE.phase = "rest"; TITLE.pt = 1.4; }
+  }
+  P.update(dt, {});
+  titleCop?.update(dt);
+  camera.position.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), TITLE.shift);
+}
 function frame() {
   requestAnimationFrame(frame);
   let dt = Math.min(0.05, clock.getDelta());
@@ -258,12 +298,7 @@ function frame() {
     }
   } else if (!started) {
     // 시작 화면 뒤: 정상수 둘레를 천천히 도는 카메라
-    player.camYaw += dt * 0.08;
-    // 시작 화면 정상수: 테이저건 맞고 부들부들 → 쓰러짐 → 일어남을 되풀이 (2026-11-30 사용자: 가만히 서 있는 것 말고)
-    if (player.avatar && !player.stunned && (titleRest += dt) > 1.2) { titleRest = 0; player.stun(4.5); }
-    player.update(dt, {});
-    // 왼쪽은 제목이 덮으니 카메라를 왼쪽으로 옮겨 정상수가 화면 오른쪽에 오게 (2026-11-30 새 시작 화면)
-    camera.position.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), -1.25);
+    titleScene(dt);
     world.update(dt, player.feet());
   }
   composer.render();

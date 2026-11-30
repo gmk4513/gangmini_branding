@@ -8,9 +8,9 @@
 // 경찰이 LOSE_R 밖에 있는 채로 LOSE_S 초 지나면 별이 하나씩 준다. 별이 0 이 되면 경찰은 떠난다(멀리 가면 사라짐).
 import * as THREE from "three";
 import { Capsule } from "three/addons/math/Capsule.js";
-import { Rig } from "./rig.js?v=20261130130724";
-import { makeBody, DOWN_HEAD, CAR_KO, GETUP_S } from "./people.js?v=20261130130724";
-import * as sfx from "./sound.js?v=20261130130724";
+import { Rig } from "./rig.js?v=20261130131609";
+import { makeBody, DOWN_HEAD, CAR_KO, GETUP_S } from "./people.js?v=20261130131609";
+import * as sfx from "./sound.js?v=20261130131609";
 
 // (2026-11-25 사용자: 별이 한번 뜨면 경찰이 계속 와서 NPC 랑 대화할 틈이 없다) → 경찰 두 팀(CLEAR_KO = 4명) 쓰러뜨리면 별 해제,
 // 따돌리는 시간 12 → 8초. 다시 누군가 때리기 전까지 경찰은 안 온다
@@ -105,6 +105,54 @@ class Cop {
     }
   }
 }
+
+// 시작 화면: 정상수 옆에서 테이저건을 겨눴다가 쏘는 경찰 한 명 (2026-11-30 사용자: 정상수 혼자 쓰러지는 것처럼 보였다)
+// 길 위 경찰 목록에는 안 넣는 보여주기 전용 (움직임 · 충돌 · AI 없음). 소리도 안 냄 (시작 화면에선 소리 장치가 아직 안 켜짐)
+export function makeTitleCop(scene) {
+  const c = new Cop(scene, null, new THREE.Vector3(), 0);
+  if (!c.body) { scene.remove(c.rig.obj); return null; }
+  const lines = [];
+  return {
+    place(at, face) {
+      c.col.start.set(at.x, at.y + R, at.z); c.col.end.set(at.x, at.y + HEIGHT - R, at.z);
+      c.face = face;
+    },
+    // at = 겨누기 시작부터 지난 초 (null 이면 팔 내림). AIM_S 에서 쏨
+    aim(at) { c.emote = at == null ? null : { name: "aim", t: at, at }; },
+    shoot(to) {
+      const from = c.hand();
+      for (const off of [-0.05, 0.05]) {
+        const pts = [];
+        for (let i = 0; i <= 8; i++) {
+          const t = i / 8, q = from.clone().lerp(to, t);
+          q.x += (Math.random() - 0.5) * 0.08 * Math.sin(Math.PI * t); q.y += off + (Math.random() - 0.5) * 0.08 * Math.sin(Math.PI * t);
+          pts.push(q);
+        }
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: 1 }));
+        scene.add(line);
+        lines.push({ obj: line, t: 1.1 });   // 시작 화면은 줄이 조금 더 오래 보이게
+      }
+    },
+    update(dt) {
+      const at = c.feet();
+      c.rig.update(dt, { mv: "idle", v: 0, emote: c.emote });
+      c.rig.obj.position.copy(at); c.rig.obj.rotation.y = c.face;
+      c.body.obj.position.copy(at); c.body.obj.rotation.y = c.face;
+      c.body.drive(dt, { mv: "idle", v: 0, emote: c.emote }, c.rig);
+      for (let i = lines.length - 1; i >= 0; i--) {
+        const L = lines[i];
+        L.t -= dt; L.obj.material.opacity = Math.max(0, Math.min(1, L.t / 0.4));
+        if (L.t <= 0) { scene.remove(L.obj); L.obj.geometry.dispose(); L.obj.material.dispose(); lines.splice(i, 1); }
+      }
+    },
+    remove() {
+      scene.remove(c.body.obj); scene.remove(c.rig.obj);
+      for (const L of lines) scene.remove(L.obj);
+      lines.length = 0;
+    },
+  };
+}
+export const TITLE_AIM_S = AIM_S;
 
 export function makePolice(scene, octree, vehicles, player, world, ui) {
   // 길 찾기 (2026-11-25): 정상수와 경찰 사이를 건물이 막으면 가장 가까운 시내 골목으로 돌아간다.
