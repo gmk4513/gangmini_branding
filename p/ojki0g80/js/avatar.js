@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
-import { retargetClip } from "./retarget.js?v=20261130125640";
+import { retargetClip } from "./retarget.js?v=20261130130503";
 
 export const HEIGHT = 1.88;           // 게임 속 정상수 키 (m). 2026-11-25 사용자: 사람이 조금 작아 보임 → 1.8 → 1.88
 const RIG_HIP = 0.95, RIG_H = 1.88;   // rig.js 인형의 엉덩이 높이 · 키

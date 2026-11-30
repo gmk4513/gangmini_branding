@@ -1,25 +1,25 @@
 // GTA in Busan with 정상수(BLASTA) — 시작 · 입력 · 매 프레임
-import { loadDone } from "./boot.js?v=20261130125640";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
+import { loadDone } from "./boot.js?v=20261130130503";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Octree } from "three/addons/math/Octree.js";
-import { buildWorld } from "./world.js?v=20261130125640";
-import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130125640";
+import { buildWorld } from "./world.js?v=20261130130503";
+import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130130503";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { makeRoad } from "./road.js?v=20261130125640";
-import { Player } from "./player.js?v=20261130125640";
-import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130125640";
-import { Talk } from "./talk.js?v=20261130125640";
-import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130125640";
-import { makePolice } from "./police.js?v=20261130125640";
-import { makeLamps } from "./props.js?v=20261130125640";
-import { loadBodies, makeBody } from "./people.js?v=20261130125640";
-import { loadAvatar } from "./avatar.js?v=20261130125640";
-import * as sfx from "./sound.js?v=20261130125640";
-import { makeIntro } from "./intro.js?v=20261130125640";
+import { makeRoad } from "./road.js?v=20261130130503";
+import { Player } from "./player.js?v=20261130130503";
+import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130130503";
+import { Talk } from "./talk.js?v=20261130130503";
+import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130130503";
+import { makePolice } from "./police.js?v=20261130130503";
+import { makeLamps } from "./props.js?v=20261130130503";
+import { loadBodies, makeBody } from "./people.js?v=20261130130503";
+import { loadAvatar } from "./avatar.js?v=20261130130503";
+import * as sfx from "./sound.js?v=20261130130503";
+import { makeIntro } from "./intro.js?v=20261130130503";
 
 // ?test : 마우스 잠금 없이 바로 시작 (자동 시험용). 콘솔에서 __sangsu
 const TEST = /[?&]test\b/.test(location.search);

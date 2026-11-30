@@ -3,8 +3,8 @@
 // 게임 엔진 안에서 그대로 그린다 (영상 파일이 아니라서 받는 용량이 안 늘고, 화질이 화면 그대로).
 // 처음 '클릭해서 시작' 을 누르면 한 번 나오고, 클릭 · 아무 키로 건너뜀. ?nointro 면 안 나옴, ?test 는 ?intro 일 때만
 import * as THREE from "three";
-import { makeShowVehicle } from "./vehicles.js?v=20261130125640";
-import * as sfx from "./sound.js?v=20261130125640";
+import { makeShowVehicle } from "./vehicles.js?v=20261130130503";
+import * as sfx from "./sound.js?v=20261130130503";
 
 export const INTRO_T = 24;        // 길이 (초)
 const V = 22;                     // 오토바이 빠르기 (m/s, 시속 약 80km)
