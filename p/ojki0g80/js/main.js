@@ -1,25 +1,25 @@
 // GTA in Busan with 정상수(BLASTA) — 시작 · 입력 · 매 프레임
-import { loadDone } from "./boot.js?v=20261130131609";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
+import { loadDone } from "./boot.js?v=20261130132324";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Octree } from "three/addons/math/Octree.js";
-import { buildWorld } from "./world.js?v=20261130131609";
-import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130131609";
+import { buildWorld } from "./world.js?v=20261130132324";
+import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130132324";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { makeRoad } from "./road.js?v=20261130131609";
-import { Player } from "./player.js?v=20261130131609";
-import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130131609";
-import { Talk } from "./talk.js?v=20261130131609";
-import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130131609";
-import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261130131609";
-import { makeLamps } from "./props.js?v=20261130131609";
-import { loadBodies, makeBody } from "./people.js?v=20261130131609";
-import { loadAvatar } from "./avatar.js?v=20261130131609";
-import * as sfx from "./sound.js?v=20261130131609";
-import { makeIntro } from "./intro.js?v=20261130131609";
+import { makeRoad } from "./road.js?v=20261130132324";
+import { Player } from "./player.js?v=20261130132324";
+import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130132324";
+import { Talk } from "./talk.js?v=20261130132324";
+import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130132324";
+import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261130132324";
+import { makeLamps } from "./props.js?v=20261130132324";
+import { loadBodies, makeBody } from "./people.js?v=20261130132324";
+import { loadAvatar } from "./avatar.js?v=20261130132324";
+import * as sfx from "./sound.js?v=20261130132324";
+import { makeIntro } from "./intro.js?v=20261130132324";
 
 // ?test : 마우스 잠금 없이 바로 시작 (자동 시험용). 콘솔에서 __sangsu
 const TEST = /[?&]test\b/.test(location.search);
@@ -252,7 +252,7 @@ let fpsN = 0, fpsT = 0;
 // 경찰이 옆에서 테이저건을 겨눴다가 쏘면 정상수가 부들부들 떨다 쓰러지고 일어남 → 잠깐 쉬고 되풀이.
 // 카메라는 둘 옆에서 좌우로 천천히 흔들림 (한 바퀴 돌면 경찰이 정상수를 가려서). 왼쪽은 제목이 덮어 둘을 화면 가운데~오른쪽에
 // 값은 콘솔 __title 로 바로 고쳐 볼 수 있다: cop = [정상수 오른쪽, 앞(카메라 반대쪽)] m, shift = 카메라를 오른쪽으로 m, sway = 흔들림 라디안
-const TITLE = { cop: [1.9, 1.5], shift: -0.1, sway: 0.2, base: null, t: 0, phase: "rest", pt: 1.0, at: 0 };
+const TITLE = { cop: [1.9, 1.5], shift: 0.4, sway: 0.2, base: null, t: 0, phase: "rest", pt: 1.0, at: 0 };
 window.__title = TITLE;
 let titleCop = null;
 function titleScene(dt) {

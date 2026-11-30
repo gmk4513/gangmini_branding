@@ -11,8 +11,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
-import { retargetClip } from "./retarget.js?v=20261130131609";
-import { Avatar, HEIGHT as AV_H, fixNeutralBones } from "./avatar.js?v=20261130131609";
+import { retargetClip } from "./retarget.js?v=20261130132324";
+import { Avatar, HEIGHT as AV_H, fixNeutralBones } from "./avatar.js?v=20261130132324";
 
 // 종류별: 파일 · 키(m) · 노인 걷기 여부 · 옷 색 바꿀 곳 (key = 그림 속 옷 색, y = 몸 높이 비율 범위)
 export const KINDS = {

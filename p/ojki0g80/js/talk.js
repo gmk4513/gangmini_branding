@@ -6,7 +6,7 @@
 // 2026-11-24 사용자: 대화 소리는 때리거나 움직여도 끊지 말고 끝까지 → 한번 시작한 대화는 NPC 목소리 · 정상수 대답까지
 // 끝까지 간다 (NPC 가 맞아서 도망가도, 정상수가 멀어져도). 말풍선은 NPC 를 따라다니고, 끝나기 전엔 다른 사람과 대화하지 않는다
 import * as THREE from "three";
-import * as sfx from "./sound.js?v=20261130131609";
+import * as sfx from "./sound.js?v=20261130132324";
 
 export const TALK_R = 1.7, SOUND_DELAY = 1.0, COOL = 25;
 
