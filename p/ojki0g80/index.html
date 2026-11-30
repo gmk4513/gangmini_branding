@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261130132820">
+<link rel="stylesheet" href="css/style.css?v=20261130133507">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -155,7 +155,7 @@
     function msg(t) { document.getElementById("mMsg").textContent = t; }
     function startGame() {
       document.documentElement.classList.remove("mobile");
-      var s = document.createElement("script"); s.type = "module"; s.src = "js/main.js?v=20261130132820"; document.body.appendChild(s);
+      var s = document.createElement("script"); s.type = "module"; s.src = "js/main.js?v=20261130133507"; document.body.appendChild(s);
     }
     document.getElementById("mCopy").onclick = function () {
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { msg("링크를 복사했어요! PC 로 보내서 열어 주세요"); }, function () { msg(url); });

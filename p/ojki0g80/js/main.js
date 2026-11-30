@@ -1,25 +1,25 @@
 // GTA in Busan with 정상수(BLASTA) — 시작 · 입력 · 매 프레임
-import { loadDone } from "./boot.js?v=20261130132820";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
+import { loadDone } from "./boot.js?v=20261130133507";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Octree } from "three/addons/math/Octree.js";
-import { buildWorld } from "./world.js?v=20261130132820";
-import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130132820";
+import { buildWorld } from "./world.js?v=20261130133507";
+import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130133507";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { makeRoad } from "./road.js?v=20261130132820";
-import { Player } from "./player.js?v=20261130132820";
-import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130132820";
-import { Talk } from "./talk.js?v=20261130132820";
-import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130132820";
-import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261130132820";
-import { makeLamps } from "./props.js?v=20261130132820";
-import { loadBodies, makeBody } from "./people.js?v=20261130132820";
-import { loadAvatar } from "./avatar.js?v=20261130132820";
-import * as sfx from "./sound.js?v=20261130132820";
-import { makeIntro } from "./intro.js?v=20261130132820";
+import { makeRoad } from "./road.js?v=20261130133507";
+import { Player } from "./player.js?v=20261130133507";
+import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130133507";
+import { Talk } from "./talk.js?v=20261130133507";
+import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130133507";
+import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261130133507";
+import { makeLamps } from "./props.js?v=20261130133507";
+import { loadBodies, makeBody } from "./people.js?v=20261130133507";
+import { loadAvatar } from "./avatar.js?v=20261130133507";
+import * as sfx from "./sound.js?v=20261130133507";
+import { makeIntro } from "./intro.js?v=20261130133507";
 
 // ?test : 마우스 잠금 없이 바로 시작 (자동 시험용). 콘솔에서 __sangsu
 const TEST = /[?&]test\b/.test(location.search);
@@ -64,14 +64,10 @@ addColliders(world.col, breakwater);
 const octree = new Octree().fromGraphNode(world.col);
 const player = new Player(scene, camera, octree, world.camSolids);
 player.spawn(world.spawn.x, world.spawn.y, world.spawn.z, world.spawn.face);
-const npcs = makeNPCs(scene, world, octree);
-const talk = new Talk(npcs, player, camera);
-const vehicles = makeVehicles(scene, world, octree);
-// 쓰러뜨릴 수 있는 가로등 (새 맵만, 자리는 map.json)
-const lamps = map && map.data.lamps && map.data.lamps[0] && map.data.lamps[0].length >= 3 ? makeLamps(scene, map.data.lamps) : null;
-// 4단계: 수배 별 · 경찰 (js/police.js)
+// 사람 · 차 · 가로등 · 경찰은 한 묶음(sysRoot)에 넣어 둔다 → '처음부터 다시 시작' 때 묶음째 버리고 새로 만든다
+// (2026-11-30 사용자: 다시 시작하면 맵부터 다시 불러와서 오래 걸림 → 맵 · 모델 · 소리는 그대로 두고 바로 시작 화면으로)
 const starsEl = document.getElementById("wanted"), flashEl = document.getElementById("zap");
-const police = makePolice(scene, octree, vehicles, player, world, {
+const policeUI = {
   stars(n, up) {
     starsEl.innerHTML = "★".repeat(n).split("").map((s) => `<i>${s}</i>`).join("") + `<i class="off">${"★".repeat(5 - n)}</i>`;
     starsEl.classList.toggle("on", n > 0);
@@ -80,13 +76,26 @@ const police = makePolice(scene, octree, vehicles, player, world, {
   toast: (t) => toast(t),
   flash: (k) => { flashEl.style.opacity = k; },
   holdFire: () => !!talk.active,   // 2026-11-26 사용자: 대화 소리와 테이저건 비명이 겹쳐서
-});
+};
+let sysRoot, npcs, talk, vehicles, lamps, police;
+function buildSystems() {
+  sysRoot = new THREE.Group();
+  scene.add(sysRoot);
+  npcs = makeNPCs(sysRoot, world, octree);
+  talk = new Talk(npcs, player, camera);
+  vehicles = makeVehicles(sysRoot, world, octree);
+  // 쓰러뜨릴 수 있는 가로등 (새 맵만, 자리는 map.json)
+  lamps = map && map.data.lamps && map.data.lamps[0] && map.data.lamps[0].length >= 3 ? makeLamps(sysRoot, map.data.lamps) : null;
+  // 4단계: 수배 별 · 경찰 (js/police.js)
+  police = makePolice(sysRoot, octree, vehicles, player, world, policeUI);
+  vehicles.others = police.targets;
+  vehicles.listener = () => player.feet();
+  player.vehicles = vehicles;   // 차 지붕 위에 서기 · 차에 올라타는 점프 · 차를 때리면 퍽
+  vehicles.onRunOver = (t) => police.crime(t.isCop ? (t.alive ? "hitCop" : "koCop") : "runover");
+}
+buildSystems();
 player.targets = () => [...npcs.targets(), ...police.targets()];
 player.onStrike = (t) => police.crime(t.isCop ? (t.alive ? "hitCop" : "koCop") : t.alive ? "hit" : "ko");
-vehicles.others = police.targets;
-vehicles.listener = () => player.feet();
-player.vehicles = vehicles;   // 차 지붕 위에 서기 · 차에 올라타는 점프 · 차를 때리면 퍽
-vehicles.onRunOver = (t) => police.crime(t.isCop ? (t.alive ? "hitCop" : "koCop") : "runover");
 // 정상수 대사 · 효과음 (assets/sound/) — 소리 장치에 미리 풀어 둔다
 const soundsP = sfx.loadSounds(Object.fromEntries([...PEOPLE.map((p) => p.sound), ...PEOPLE.map((p) => "npc" + String(p.id).padStart(2, "0")), "sfx_car_enter", "sfx_taser", "step0", "step1", "step2", "step3", "step4", "step5", "hit_body", "hit_hard", "radio_myeongsasu", "emote_ltakeit", "npc15"].map((k) => [k, `assets/sound/${k}.mp3`])));
 
@@ -119,7 +128,7 @@ function toast(text, sec = 1.6) { toastEl.textContent = text; toastEl.classList.
 // ── 입력 ──
 const keys = {};
 const startEl = document.getElementById("start"), pauseEl = document.getElementById("pause"), hud = document.getElementById("hud");
-let started = false, paused = false;
+let started = false, paused = false, introPlayed = false;
 const locked = () => document.pointerLockElement === renderer.domElement;
 
 function begin() {
@@ -134,7 +143,7 @@ function begin() {
   }
   started = true; paused = false;
   startEl.hidden = true; pauseEl.hidden = true; hud.hidden = false;
-  if (first && INTRO) { if (assetsReady) intro.start(); else allP.then(() => intro.start()); }   // ?test 는 다 받기 전에 시작돼서   // 처음 시작할 때 한 번 인트로 (2026-11-27)
+  if (first && INTRO && !introPlayed) { introPlayed = true; if (assetsReady) intro.start(); else allP.then(() => intro.start()); }   // 인트로는 페이지를 연 뒤 한 번만 (다시 시작하면 바로 게임)   // ?test 는 다 받기 전에 시작돼서   // 처음 시작할 때 한 번 인트로 (2026-11-27)
 }
 // 인트로: 광안대교 위 오토바이 + 경찰차 세 대 (js/intro.js). ?nointro 면 안 나옴, ?test 는 ?intro 일 때만
 const INTRO = /[?&]intro\b/.test(location.search) || (!TEST && !/[?&]nointro\b/.test(location.search));
@@ -153,8 +162,34 @@ showSens();
 world.seaGlare.value = 0.45;
 startEl.addEventListener("click", begin);
 pauseEl.addEventListener("click", begin);
-// 멈춤 화면 '처음부터 다시 시작' (2026-11-25 사용자): 새로 불러온다 (멈춤 화면을 누른 걸로 치지 않게)
-document.getElementById("restart").addEventListener("click", (e) => { e.stopPropagation(); location.reload(); });
+// 멈춤 화면 '처음부터 다시 시작' (2026-11-25 사용자, 멈춤 화면을 누른 걸로 치지 않게)
+// 2026-11-30 사용자: 페이지를 새로 불러오면 맵부터 다시 받아서 오래 걸림 → 사람 · 차 · 경찰만 새로 만들고 정상수는 처음 자리, 바로 시작 화면
+document.getElementById("restart").addEventListener("click", (e) => { e.stopPropagation(); restartToTitle(); });
+function restartToTitle() {
+  if (!assetsReady) return location.reload();
+  sfx.radioOff(); sfx.musicOff(); sfx.engineStop(); sfx.stopLine(); sfx.siren(0);
+  musicEmote = null;
+  // 정상수: 차 · 문 여닫기 · 동작을 끊고 처음 자리로 (버릴 차를 건드리지 않게 차부터 뗀다)
+  player.seq = null; player.vehicle = null; player.emote = null; player.act = null; player.queued = null; player.setCrouch(false);
+  player.respawn();
+  // 사람 · 차 · 가로등 · 경찰을 통째로 새로 (대화 말풍선 칸도)
+  talk.el?.remove();
+  scene.remove(sysRoot);
+  buildSystems();
+  npcs.attachBodies(); vehicles.attachDrivers(makeBody); vehicles.attachModels();
+  // 화면 정리
+  policeUI.stars(0); flashEl.style.opacity = 0;
+  radioUI.on = false; radioUI.tune = false; radioEl.classList.remove("on", "tuning");
+  promptHTML = ""; promptEl.innerHTML = ""; promptEl.classList.remove("on");
+  toastT = 0; toastEl.classList.remove("on");
+  for (const k in keys) keys[k] = false;
+  started = false; paused = false;
+  pauseEl.hidden = true; hud.hidden = true; startEl.hidden = false;   // 시작 화면 글자 애니메이션도 처음부터
+  // 시작 화면 뒤 장면 (경찰이 테이저건 쏘기) 다시
+  Object.assign(TITLE, { base: null, t: 0, phase: "rest", pt: 1.0, at: 0 });
+  titleCop = makeTitleCop(scene);
+  sfx.setPaused(true);
+}
 document.addEventListener("pointerlockchange", () => {
   if (!locked() && started && !TEST) { paused = true; pauseEl.hidden = false; for (const k in keys) keys[k] = false; sfx.setPaused(true); }
 });

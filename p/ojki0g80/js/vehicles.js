@@ -9,9 +9,9 @@
 //   안쪽 차선 = NPC 차가 달림 (동쪽 z 0.75, 서쪽 z -2.75), 바깥 차선 = 세워진 차 (z 4.6 · z -6.4)
 // 차의 앞 = 자기 +z (몸 방향 h: 앞쪽 = (sin h, 0, cos h)), 운전석 = 왼쪽 = 자기 +x
 import * as THREE from "three";
-import { seatLegs } from "./avatar.js?v=20261130132820";
+import { seatLegs } from "./avatar.js?v=20261130133507";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import * as sfx from "./sound.js?v=20261130132820";
+import * as sfx from "./sound.js?v=20261130133507";
 
 // ── Tripo 차량 모델 (2026-11-25): 세단 · 택시 · 경찰차 · 배달 스쿠터. 받기 전에는 회색 상자 ──
 // 모델 좌표: 길이(z) 0.978, 바닥 y = 0. 게임에서는 실제 길이로 키운다
