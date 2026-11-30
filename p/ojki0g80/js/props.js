@@ -4,7 +4,7 @@
 //  - 차가 4m/s 넘게 부딪히면: 차가 가던 쪽으로 넘어지며 미끄러짐 (아주 빠르면 붕 떠서 날아감), 차는 조금 느려짐
 //  - 그보다 느리면 벽처럼 막힘. 사람(정상수 · NPC · 경찰)은 서 있는 기둥을 통과 못 함
 import * as THREE from "three";
-import * as sfx from "./sound.js?v=20261130130503";
+import * as sfx from "./sound.js?v=20261130130724";
 
 const POLE_H = 6, POLE_R = 0.12, KNOCK_V = 2.5;   // 2026-11-26: 4 → 2.5 (느리게 닿아도 기둥에 끼지 않게)
 

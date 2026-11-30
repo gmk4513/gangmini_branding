@@ -6,7 +6,7 @@
 ## 소리
 - 정상수 대사 사운드 14개, 차 탈 때 사운드, 테이저건 사운드: 정상수님 방송 · 영상 클립 (사용자 제공)
 - 라디오 노래: 「명사수」 - 정상수 (radio_myeongsasu.mp3, 사용자 제공 음원)
-- 이모션 6 "L을 가져가" 음악 (emote_ltakeit.mp3) · 춤 동작: 유튜브 쇼츠 "L을 가져가 ~ | dance trend" (https://www.youtube.com/shorts/FQKf-ge5eZU) 를 사용자가 화면 녹화한 것의 18.3~31.2초. 동작은 DeepMotion Animate 3D (Freemium — 상업 이용 불가, 이 게임은 수익 없음)로 뽑음. (곡 정보 적을 것)
+- 이모션 6 "L을 가져가" 음악 (emote_ltakeit.mp3) · 춤 동작: 유튜브 쇼츠 "L을 가져가 ~ | dance trend" (https://www.youtube.com/shorts/FQKf-ge5eZU) 를 사용자가 화면 녹화한 것의 18.3~31.2초. 동작은 DeepMotion Animate 3D (Freemium — 상업 이용 불가, 이 게임은 수익 없음)로 뽑음.
 - 발소리 (step0~5): "Footsteps Dirt Gravel" by PotatokingXII — Freesound #352870, CC0 1.0 (퍼블릭 도메인)
   https://freesound.org/people/potatokingxii/sounds/352870/ (숨바꼭질 게임에서 잘라 쓴 것을 그대로 가져옴)
 - 때리는 소리 (hit_body · hit_hard): Mixkit "Body punch quick hit" (#2153) · "Hard and quick punch" (#2143) — Mixkit Sound Effects Free License (무료, 출처 표기 필요 없음)

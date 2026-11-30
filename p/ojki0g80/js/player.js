@@ -1,10 +1,10 @@
 // 정상수 — 캡슐 충돌(three.js FPS 예제 방식) + GTA 식 3인칭 카메라 + 주먹 · 카포에라 연속기 + 이모션
 import * as THREE from "three";
 import { Capsule } from "three/addons/math/Capsule.js";
-import { Rig } from "./rig.js?v=20261130130503";
-import { ACT_RATE } from "./avatar.js?v=20261130130503";
-import * as sfx from "./sound.js?v=20261130130503";
-import { PUSH_HIT_T, UPPERCUT_RATE, seatLegs } from "./avatar.js?v=20261130130503";
+import { Rig } from "./rig.js?v=20261130130724";
+import { ACT_RATE } from "./avatar.js?v=20261130130724";
+import * as sfx from "./sound.js?v=20261130130724";
+import { PUSH_HIT_T, UPPERCUT_RATE, seatLegs } from "./avatar.js?v=20261130130724";
 const _ray = new THREE.Ray();
 
 // 속도 (m/s). NPC 가 도망가는 속도는 RUN 보다 항상 느려야 한다 (CLAUDE.md 등장인물 규칙)

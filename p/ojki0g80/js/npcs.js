@@ -6,9 +6,9 @@
 //        6대 맞으면 엎어져서 다시 못 일어남 (KO_HITS)
 import * as THREE from "three";
 import { Capsule } from "three/addons/math/Capsule.js";
-import { Rig } from "./rig.js?v=20261130130503";
-import { makeBody, KINDS, DOWN_HEAD, CAR_KO, GETUP_S } from "./people.js?v=20261130130503";
-import { makeZone } from "./road.js?v=20261130130503";
+import { Rig } from "./rig.js?v=20261130130724";
+import { makeBody, KINDS, DOWN_HEAD, CAR_KO, GETUP_S } from "./people.js?v=20261130130724";
+import { makeZone } from "./road.js?v=20261130130724";
 
 export const FLEE = 5.0, KO_HITS = 6;
 const R = 0.32, HEIGHT = 1.75, STEPS = 2, G = 20;
