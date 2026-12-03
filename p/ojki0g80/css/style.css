@@ -122,16 +122,23 @@ button {
 #start .go:not(:disabled) { animation: pulse 1.8s infinite; }
 #start .go:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-1px); }
 #start .go-tip { font-size: 13px; color: var(--dim); }
-#start .t-right { position: absolute; right: 4vw; top: 50%; transform: translateY(-50%); width: min(400px, 30vw); padding: 16px 18px 14px; border-radius: 16px;
+#start .t-right { position: absolute; right: 4vw; top: 50%; transform: translateY(-50%); width: min(400px, 30vw); }
+/* 조작법 판 — 시작 화면 · 멈춤 화면 같이 씀 (.ctl) */
+.ctl { box-sizing: border-box; padding: 16px 18px 14px; border-radius: 16px; text-align: left; cursor: default;
   background: #1a0e16c8; border: 1px solid #ffffff1a; box-shadow: 0 20px 50px #0009; backdrop-filter: blur(6px); }
-#start .t-right h2 { margin: 0 0 8px; font-size: 13.5px; color: #ffb066; letter-spacing: .04em; }
+.ctl h2 { margin: 0 0 8px; font-size: 13.5px; color: #ffb066; letter-spacing: .04em; }
 /* 2열로 (2026-11-30 사용자: 박스가 커 보여서 · 이모션 1~6 이름도) */
-#start .t-right .keys { grid-template-columns: 1fr 1fr; gap: 5px 10px; margin: 0 0 12px; font-size: 12.5px; white-space: nowrap; }
-#start .t-right .keys b { min-width: 46px; padding: 1px 5px; margin-right: 6px; border-radius: 5px; background: #ffffff1a; font-size: 11px; text-align: center; }
-#start .t-right .emotes b { min-width: 20px; background: #ff8a4c44; color: #ffd2b0; }
-#start .t-right .emotes { margin-bottom: 6px; }
-#start .emote-tip { margin: 0 0 12px; font-size: 11.5px; line-height: 1.45; color: #fff9; }
-#start .emote-tip b { color: #ffd2b0; font-weight: 700; }
+.ctl .keys { grid-template-columns: 1fr 1fr; gap: 5px 10px; margin: 0 0 12px; font-size: 12.5px; white-space: nowrap; }
+.ctl .keys b { min-width: 46px; padding: 1px 5px; margin-right: 6px; border-radius: 5px; background: #ffffff1a; font-size: 11px; text-align: center; }
+.ctl .emotes b { min-width: 20px; background: #ff8a4c44; color: #ffd2b0; }
+.ctl .emotes { margin-bottom: 6px; }
+.ctl .emote-tip { margin: 0 0 12px; font-size: 11.5px; line-height: 1.45; color: #fff9; }
+.ctl .emote-tip b { color: #ffd2b0; font-weight: 700; }
+/* 멈춤 화면: 왼쪽 멈춤 카드 · 오른쪽 조작법 (2026-12-03 사용자) */
+#pause .p-row { display: flex; align-items: center; gap: 22px; }
+#pause .ctl { width: 400px; }
+#pause .ctl .emote-tip { margin-bottom: 0; }
+#pause .card .sens { white-space: nowrap; }
 #start .t-right .sens { justify-content: flex-start; margin: 0; padding-top: 10px; border-top: 1px solid #ffffff14; font-size: 12.5px; }
 #start .t-right .sens input { width: 130px; }
 #start .fine { position: absolute; right: 5vw; bottom: 3vh; margin: 0; max-width: 46vw; text-align: right; font-size: 12px; color: #fff8; }
@@ -147,7 +154,7 @@ button {
 @keyframes dropIn { from { opacity: 0; transform: translateY(-60px) scale(1.2); } to { opacity: 1; transform: none; } }
 @keyframes neon { 0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; } 20%, 64% { opacity: .6; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 #ff8a4c99; } 70% { box-shadow: 0 0 0 18px #ff8a4c00; } 100% { box-shadow: 0 0 0 0 #ff8a4c00; } }
-@media (max-width: 900px) { #start .t-right { display: none; } #start .t-left { width: 88vw; } }
+@media (max-width: 900px) { #start .t-right, #pause .ctl { display: none; } #start .t-left { width: 88vw; } }
 
 /* 다 받기 전 시작 버튼 */
 #go:disabled { opacity: 0.55; cursor: wait; filter: grayscale(0.6); }

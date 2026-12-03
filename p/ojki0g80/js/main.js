@@ -1,25 +1,25 @@
 // GTA in Busan with 정상수(BLASTA) — 시작 · 입력 · 매 프레임
-import { loadDone } from "./boot.js?v=20261130133507";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
+import { loadDone } from "./boot.js?v=20261203124953";   // 꼭 맨 처음: 게임 파일 받을 곳(jsDelivr) · 받은 용량 세기
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Octree } from "three/addons/math/Octree.js";
-import { buildWorld } from "./world.js?v=20261130133507";
-import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261130133507";
+import { buildWorld } from "./world.js?v=20261203124953";
+import { addColliders, loadScenery, updateScenery } from "./scenery.js?v=20261203124953";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { makeRoad } from "./road.js?v=20261130133507";
-import { Player } from "./player.js?v=20261130133507";
-import { makeNPCs, PEOPLE } from "./npcs.js?v=20261130133507";
-import { Talk } from "./talk.js?v=20261130133507";
-import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261130133507";
-import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261130133507";
-import { makeLamps } from "./props.js?v=20261130133507";
-import { loadBodies, makeBody } from "./people.js?v=20261130133507";
-import { loadAvatar } from "./avatar.js?v=20261130133507";
-import * as sfx from "./sound.js?v=20261130133507";
-import { makeIntro } from "./intro.js?v=20261130133507";
+import { makeRoad } from "./road.js?v=20261203124953";
+import { Player } from "./player.js?v=20261203124953";
+import { makeNPCs, PEOPLE } from "./npcs.js?v=20261203124953";
+import { Talk } from "./talk.js?v=20261203124953";
+import { makeVehicles, loadVehicleModels } from "./vehicles.js?v=20261203124953";
+import { makePolice, makeTitleCop, TITLE_AIM_S } from "./police.js?v=20261203124953";
+import { makeLamps } from "./props.js?v=20261203124953";
+import { loadBodies, makeBody } from "./people.js?v=20261203124953";
+import { loadAvatar } from "./avatar.js?v=20261203124953";
+import * as sfx from "./sound.js?v=20261203124953";
+import { makeIntro } from "./intro.js?v=20261203124953";
 
 // ?test : 마우스 잠금 없이 바로 시작 (자동 시험용). 콘솔에서 __sangsu
 const TEST = /[?&]test\b/.test(location.search);
@@ -129,6 +129,11 @@ function toast(text, sec = 1.6) { toastEl.textContent = text; toastEl.classList.
 const keys = {};
 const startEl = document.getElementById("start"), pauseEl = document.getElementById("pause"), hud = document.getElementById("hud");
 let started = false, paused = false, introPlayed = false;
+// 멈춤 화면에도 시작 화면 조작법 · 이모션 안내를 그대로 (2026-12-03 사용자) — 한 곳만 고치면 둘 다 바뀌게 복사
+{
+  const pk = document.getElementById("pauseKeys");
+  for (const el of startEl.querySelectorAll(".t-right > h2, .t-right > ul, .t-right > .emote-tip")) pk.appendChild(el.cloneNode(true));
+}
 const locked = () => document.pointerLockElement === renderer.domElement;
 
 function begin() {

@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261130133507">
+<link rel="stylesheet" href="css/style.css?v=20261203124953">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -84,7 +84,7 @@
     <div class="chips tin" style="--d:2.1s"><span>광안리 해변</span><span>광안대교</span><span>오토바이 · 차 뺏기</span><span>경찰 추격</span><span>라디오 명사수</span></div>
     <div class="go-row tin" style="--d:2.3s"><button id="go" class="go">클릭해서 시작</button><span class="go-tip">소리를 켜고 하세요 🔊</span></div>
   </div>
-  <div class="t-right tin-r" style="--d:2s">
+  <div class="t-right ctl tin-r" style="--d:2s">
     <h2>조작법</h2>
     <ul class="keys">
       <li><b>WASD</b> 이동</li>
@@ -114,12 +114,16 @@
 </section>
 
 <section id="pause" hidden>
+  <div class="p-row">
   <div class="card small">
     <p class="tag">비공식 팬 게임</p>
     <h2>잠깐 멈춤</h2>
     <label class="sens">마우스 감도 <input type="range" class="sensIn" min="0.2" max="3" step="0.05"> <b class="sensVal"></b></label>
     <button>클릭해서 계속</button>
     <button id="restart" class="ghost">처음부터 다시 시작</button>
+  </div>
+  <!-- 시작 화면 조작법 · 이모션을 main.js 가 그대로 복사해 넣음 (2026-12-03 사용자) -->
+  <div class="ctl" id="pauseKeys"></div>
   </div>
 </section>
 
@@ -155,7 +159,7 @@
     function msg(t) { document.getElementById("mMsg").textContent = t; }
     function startGame() {
       document.documentElement.classList.remove("mobile");
-      var s = document.createElement("script"); s.type = "module"; s.src = "js/main.js?v=20261130133507"; document.body.appendChild(s);
+      var s = document.createElement("script"); s.type = "module"; s.src = "js/main.js?v=20261203124953"; document.body.appendChild(s);
     }
     document.getElementById("mCopy").onclick = function () {
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { msg("링크를 복사했어요! PC 로 보내서 열어 주세요"); }, function () { msg(url); });
