@@ -8,7 +8,7 @@ const OG = /[?&]og(&|=|$)/.test(location.search);
 if (OG) {
   document.body.classList.add("og");
   const p = document.getElementById("titleLoad");
-  p.innerHTML = "태그 교대 3D 대전 격투 <span>· PC 게임</span>";
+  p.innerHTML = "태그 교대 3D 대전 격투<span>· PC 게임</span>";
 }
 
 export class TitleScreen {
