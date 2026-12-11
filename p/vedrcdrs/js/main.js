@@ -1,22 +1,22 @@
 // 시작 → 팀 고르기 → 싸움 → 결과. 카메라 · 화면 그리기
-import { load } from "./boot.js?v=20261211142234";   // 꼭 맨 처음 (게임 파일 받을 곳 · 받은 용량 세기)
+import { load } from "./boot.js?v=20261211142552";   // 꼭 맨 처음 (게임 파일 받을 곳 · 받은 용량 세기)
 import * as THREE from "three";
-import { buildStage } from "./stage.js?v=20261211142234";
-import { Match } from "./match.js?v=20261211142234";
-import { HUD } from "./hud.js?v=20261211142234";
-import { FX } from "./fx.js?v=20261211142234";
-import { sfx, initAudio, startBgm, setPaused, isBgmOn, setBgmOn, bgmTime, loaded as sndLoaded } from "./sound.js?v=20261211142234";
-import { Talk } from "./talk.js?v=20261211142234";
-import { onKey, clearPressed } from "./input.js?v=20261211142234";
-import { CFG, CHARS, HWIMIN, JAYMIN } from "./config.js?v=20261211142234";
-import { Rig, loadModels, giveRig } from "./rig.js?v=20261211142234";
-import { ghostsFor } from "./cine.js?v=20261211142234";
-import { STAND, GAME_CLIPS, TAUNT_CLIP } from "./moves.js?v=20261211142234";
-import { loadAnims, ANIMS } from "./anim.js?v=20261211142234";
-import { loadProps, makeBee, makeRock } from "./props.js?v=20261211142234";
-import { SelectStage } from "./select.js?v=20261211142234";
-import { TitleScreen } from "./title.js?v=20261211142234";
-import { LedScreens } from "./screens.js?v=20261211142234";
+import { buildStage } from "./stage.js?v=20261211142552";
+import { Match } from "./match.js?v=20261211142552";
+import { HUD } from "./hud.js?v=20261211142552";
+import { FX } from "./fx.js?v=20261211142552";
+import { sfx, initAudio, startBgm, setPaused, isBgmOn, setBgmOn, bgmTime, loaded as sndLoaded } from "./sound.js?v=20261211142552";
+import { Talk } from "./talk.js?v=20261211142552";
+import { onKey, clearPressed } from "./input.js?v=20261211142552";
+import { CFG, CHARS, HWIMIN, JAYMIN } from "./config.js?v=20261211142552";
+import { Rig, loadModels, giveRig } from "./rig.js?v=20261211142552";
+import { ghostsFor } from "./cine.js?v=20261211142552";
+import { STAND, GAME_CLIPS, TAUNT_CLIP } from "./moves.js?v=20261211142552";
+import { loadAnims, ANIMS } from "./anim.js?v=20261211142552";
+import { loadProps, makeBee, makeRock } from "./props.js?v=20261211142552";
+import { SelectStage } from "./select.js?v=20261211142552";
+import { TitleScreen } from "./title.js?v=20261211142552";
+import { LedScreens } from "./screens.js?v=20261211142552";
 
 const $ = (s) => document.querySelector(s);
 

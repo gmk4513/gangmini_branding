@@ -1,14 +1,14 @@
 // 한 경기: 팀 둘 · 라운드 · 시간 · 맞았는지 판정 · 교대 · 필살기
 import * as THREE from "three";
 const _shp = new THREE.Vector3();
-import { CFG, CHARS, TEAMS } from "./config.js?v=20261211142234";
-import { Fighter } from "./fighter.js?v=20261211142234";
-import { giveRig } from "./rig.js?v=20261211142234";
-import { AI } from "./ai.js?v=20261211142234";
-import { readPlayer, clearPressed, emptyInput } from "./input.js?v=20261211142234";
-import * as M from "./moves.js?v=20261211142234";
-import { SuperCine } from "./cine.js?v=20261211142234";
-import { playClip, stopClips } from "./sound.js?v=20261211142234";
+import { CFG, CHARS, TEAMS } from "./config.js?v=20261211142552";
+import { Fighter } from "./fighter.js?v=20261211142552";
+import { giveRig } from "./rig.js?v=20261211142552";
+import { AI } from "./ai.js?v=20261211142552";
+import { readPlayer, clearPressed, emptyInput } from "./input.js?v=20261211142552";
+import * as M from "./moves.js?v=20261211142552";
+import { SuperCine } from "./cine.js?v=20261211142552";
+import { playClip, stopClips } from "./sound.js?v=20261211142552";
 
 const STEP = 1 / 60;
 

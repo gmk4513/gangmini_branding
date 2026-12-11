@@ -23,9 +23,18 @@ const tell = (force) => {
 };
 
 const _fetch = window.fetch.bind(window);
+// jsDelivr 가 처음 받는 파일에 잠깐 403(Package size exceeded — 사이트 저장소가 50MB 보다 커서)을 줄 때가 있음
+//   (2026-12-11 첫 배포 때 rock.glb · yarr.mp3 · rest.json 이 403 → 몇 초 뒤엔 200) → 그럴 땐 같은 파일을 gangmini.com 에서 다시 받음
+const fromCdn = (u) => ASSET_BASE && u.startsWith(ASSET_BASE);
 window.fetch = async (input, init) => {
   if (typeof input === "string") input = fix(input);
-  const res = await _fetch(input, init);
+  let res = await _fetch(input, init).catch((e) => ({ ok: false, err: e }));
+  const u0 = typeof input === "string" ? input : input.url;
+  if (!res.ok && fromCdn(u0)) {
+    console.warn("[boot] jsDelivr 실패 → gangmini.com 에서", res.status ?? res.err, u0.slice(ASSET_BASE.length));
+    input = u0.slice(ASSET_BASE.length);
+    res = await _fetch(input, typeof init === "object" ? init : undefined);
+  } else if (res.err) throw res.err;
   const url = typeof input === "string" ? input : input.url;
   if (load.done || !/assets\//.test(url) || /manifest\.json/.test(url) || !res.body || !window.TransformStream) return res;
   const counted = res.body.pipeThrough(new TransformStream({ transform(chunk, ctl) { load.got += chunk.byteLength; tell(); ctl.enqueue(chunk); } }));

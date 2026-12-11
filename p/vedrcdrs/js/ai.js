@@ -1,6 +1,6 @@
 // 컴퓨터 상대. 사람과 같은 입력 모양(왼 · 오 · 위 · 아래 + 누른 버튼)을 만든다
-import { CFG } from "./config.js?v=20261211142234";
-import { emptyInput } from "./input.js?v=20261211142234";
+import { CFG } from "./config.js?v=20261211142552";
+import { emptyInput } from "./input.js?v=20261211142552";
 
 const BTNS = ["A", "S", "Z", "X"];
 const pick = (arr) => arr[(Math.random() * arr.length) | 0];

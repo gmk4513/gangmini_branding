@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
-import { ANIMS, alignBase, sampleQ, sampleHip } from "./anim.js?v=20261211142234";
+import { ANIMS, alignBase, sampleQ, sampleHip } from "./anim.js?v=20261211142552";
 
 // ── 모델 불러오기 ──
 const MODELS = {};

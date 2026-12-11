@@ -1,8 +1,8 @@
 // 싸우는 캐릭터 한 명: 움직임 · 기술 · 맞기 · 교대
-import { CFG } from "./config.js?v=20261211142234";
-import { Rig, P, takeRig } from "./rig.js?v=20261211142234";
-import * as M from "./moves.js?v=20261211142234";
-import { ANIMS } from "./anim.js?v=20261211142234";
+import { CFG } from "./config.js?v=20261211142552";
+import { Rig, P, takeRig } from "./rig.js?v=20261211142552";
+import * as M from "./moves.js?v=20261211142552";
+import { ANIMS } from "./anim.js?v=20261211142552";
 
 const ACT = new Set(["idle", "walkF", "walkB", "runF", "runB", "crouch"]);
 const NO_HIT = new Set(["down", "lying", "getup", "rollBack", "tagOut", "tagIn", "bench", "win", "cine", "cineWait"]);
