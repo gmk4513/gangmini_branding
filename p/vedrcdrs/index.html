@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!--
+  KC대전 — 나우아임영 vs 김하온 (feat. 식케이 · 제이민 · 휘민) — 비공식 팬 게임 (비영리 · 수익화 없음)
+  등장 아티스트 및 KC 레이블과 관계가 없으며 공식 승인을 받지 않았습니다. 권리자가 요청하면 바로 내립니다.
+  소리 · 동작 · 재질 출처는 CREDITS.md
+-->
+<!-- 게임 파일 받을 곳: 배포하면 tools/export_site.py 가 jsDelivr 커밋 고정 주소를 적음 (js/boot.js) -->
+<meta name="asset-base" content="">
+<meta name="description" content="나우아임영 vs 김하온, KC 레이블 멤버들이 태그 교대로 붙는 3D 웹 대전 격투 게임 · PC 게임 · 비공식 팬 게임 (비영리 · 수익화 없음)">
+<title>KC대전 — 나우아임영 vs 김하온 · 비공식 팬 게임</title>
+<!-- 링크 미리보기 (DM · 카톡). 그림은 시작 화면을 1200x630 으로 다시 짠 것 (CLAUDE.md '배포').
+     카톡 · 인스타는 미리보기를 저장해 두니 그림을 바꾸면 보내는 링크 끝 ?s= 숫자를 올린다 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gangmini.com/p/vedrcdrs/">
+<meta property="og:title" content="KC대전 — 나우아임영 vs 김하온">
+<meta property="og:description" content="나우아임영 · 식케이 vs KC 김하온 · 꿀벌 김하온, 태그 교대 3D 대전 격투 · PC 게임 · 비공식 팬 게임">
+<meta property="og:image" content="https://gangmini.com/p/vedrcdrs/assets/ui/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261211142234">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+  /* 휴대폰 · 태블릿(키보드 없음): 'PC 에서 해 주세요' 안내만. ?pc=1 = 폰에서도 그냥 열기 */
+  window.MOBILE = !/[?&]pc=1/.test(location.search) &&
+    (/[?&]mobile=1/.test(location.search) || (matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches));
+</script>
+</head>
+<body>
+<div id="game"></div>
+<div id="flash"></div>
+<!-- 배경음악 켜기 · 끄기 (M 키도, 2026-12-10 사용자) -->
+<button id="bgmBtn" title="배경음악 (M)">♪ 음악 <b>ON</b> <kbd>M</kbd></button>
+
+<!-- 싸우는 화면 -->
+<div id="hud" class="hidden">
+  <div class="top">
+    <div class="side p1" id="p1">
+      <div class="hp"><div class="trail"></div><div class="fill"></div></div>
+      <div class="info"><span class="name"></span><span class="wins"><i></i><i></i></span></div>
+      <div class="mate"><span class="mlabel">교대</span><span class="mname"></span><div class="mhp"><div class="mfill"></div></div></div>
+    </div>
+    <div id="timer">60</div>
+    <div class="side p2" id="p2">
+      <div class="hp"><div class="trail"></div><div class="fill"></div></div>
+      <div class="info"><span class="name"></span><span class="wins"><i></i><i></i></span></div>
+      <div class="mate"><span class="mlabel">교대</span><span class="mname"></span><div class="mhp"><div class="mfill"></div></div></div>
+    </div>
+  </div>
+  <div class="gauge p1" id="g1"><div class="gfill"></div><b>필살기 D</b></div>
+  <div class="gauge p2" id="g2"><div class="gfill"></div><b>필살기</b></div>
+  <div class="combo" id="c1"></div>
+  <div class="combo" id="c2"></div>
+  <div id="announce"></div>
+  <div id="heads"></div>
+</div>
+
+<!-- 시작 화면 (js/title.js) -->
+<div id="title" class="screen">
+  <canvas id="titleBg"></canvas>
+  <img id="titleArt" src="assets/ui/title_art.webp" alt="">
+  <canvas id="titleBolt"></canvas>
+  <div class="logo">
+    <div class="logoMain"><span class="kc">KC</span><span class="dj">대전</span></div>
+    <div class="logoSub">— NOWIMYOUNG VS KIM HAON —</div>
+    <div class="logoKr">나우아임영 vs 김하온 <small>feat. 식케이 · 제이민 · 휘민</small></div>
+  </div>
+  <div id="titleLoad" class="press">LOADING 불러오는 중…</div>
+  <div class="titleFoot">
+    <div class="fan">비공식 팬 게임 · UNOFFICIAL FAN GAME</div>
+    <div class="tkeys"><kbd>← →</kbd> 걷기 · 막기 <kbd>↑</kbd> 점프 <kbd>↓</kbd> 앉기 <kbd>A</kbd><kbd>S</kbd> 주먹 <kbd>Z</kbd><kbd>X</kbd> 발차기 <kbd>D</kbd> 필살기 <kbd>C</kbd> 도발 <kbd>Space</kbd> 교대 <kbd>Esc</kbd> 멈춤</div>
+  </div>
+  <div class="credit">CREDIT(S) 99</div>
+</div>
+
+<!-- 팀 고르기 -->
+<div id="select" class="screen hidden">
+  <h3>팀을 고르세요</h3>
+  <!-- 팀 상자 · 이름은 js/select.js 가 캐릭터 위치에 맞춰 놓음 (캐릭터는 3D 모델) -->
+  <div class="teams">
+    <div class="team" data-team="now">
+      <div class="tname">나우아임영 팀</div>
+      <span class="cname" data-id="nowimyoung">나우아임영</span><i class="swap">⇄</i><span class="cname" data-id="sikk">식케이</span>
+      <div class="note">교대: "사장님!!" · "야! 임영웅!"</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="team" data-team="haon">
+      <div class="tname">김하온 팀</div>
+      <span class="cname" data-id="kcharon">KC 김하온</span><i class="swap">⇄</i><span class="cname" data-id="beeharon">꿀벌 김하온</span>
+      <div class="note">교대: NO Featuring</div>
+    </div>
+  </div>
+  <!-- 난이도 (2026-12-11 사용자: 지금 그대로 NORMAL + 더 어려운 HARD) -->
+  <div class="diff">난이도 <kbd>↑ ↓</kbd> <span data-d="normal">NORMAL</span><span data-d="hard">HARD</span></div>
+  <div class="hint"><kbd>← →</kbd> 고르기 · <kbd>Enter</kbd> 결정 · 상대 팀은 컴퓨터</div>
+</div>
+
+<!-- 멈춤 -->
+<div id="pause" class="screen dim hidden">
+  <h3>멈춤</h3>
+  <button class="big" id="btnResume">계속하기 <kbd>Esc</kbd></button>
+  <button id="btnQuit">처음으로</button>
+  <div class="keys">
+    <div><kbd>← →</kbd> 걷기 · 뒤로 가면 막기 (두 번 누르면 달리기)</div>
+    <div><kbd>↑</kbd> 점프 <kbd>↓</kbd> 앉기</div>
+    <div><kbd>A</kbd><kbd>S</kbd> 주먹 <kbd>Z</kbd><kbd>X</kbd> 발차기</div>
+    <div><kbd>D</kbd> 필살기 <kbd>C</kbd> 도발 <kbd>Space</kbd> 캐릭터 교대 <kbd>M</kbd> 배경음악</div>
+    <div class="dim">서서 · 앉아서 · 뒤로 가며 · 점프하며 누르면 기술이 달라요. 같은 키를 이어 누르면 연타!</div>
+  </div>
+</div>
+
+<!-- 결과 -->
+<!-- 결과: 가운데는 비워 두고(이긴 팀 둘이 세리머니) 글자는 위 · 아래로 (2026-12-10 사용자) -->
+<div id="result" class="screen hidden">
+  <div class="resTop">
+    <div class="badge">비공식 팬 게임</div>
+    <div id="resTitle">YOU WIN</div>
+    <h1 id="resTeam">팀 김하온 WIN</h1>
+  </div>
+  <div class="resBottom">
+    <p id="resSub"></p>
+    <div class="resBtns">
+      <button class="big" id="btnAgain">다시 하기 <kbd>Enter</kbd></button>
+      <button id="btnTeam">팀 다시 고르기 <kbd>Esc</kbd></button>
+    </div>
+  </div>
+</div>
+
+<div id="mobile" class="screen hidden">
+  <div class="badge">비공식 팬 게임</div>
+  <h1>KC대전</h1>
+  <p>키보드로 하는 게임이에요.<br>PC 에서 열어 주세요!</p>
+</div>
+
+<script type="module" src="js/main.js?v=20261211142234"></script>
+</body>
+</html>

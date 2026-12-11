@@ -1,0 +1,30 @@
+{
+ "bytes": 26902148,
+ "files": [
+  "assets/anims/pack.bin",
+  "assets/anims/pack.json",
+  "assets/anims/rest.json",
+  "assets/chars/beeharon.glb",
+  "assets/chars/hwimin.glb",
+  "assets/chars/jaymin.glb",
+  "assets/chars/kcharon.glb",
+  "assets/chars/nowimyoung.glb",
+  "assets/chars/sikk.glb",
+  "assets/props/bee.glb",
+  "assets/props/rock.glb",
+  "assets/sound/bgm_ah.mp3",
+  "assets/sound/eungseok.mp3",
+  "assets/sound/hit_body.mp3",
+  "assets/sound/hit_hard.mp3",
+  "assets/sound/super_bee.mp3",
+  "assets/sound/super_kcharon.mp3",
+  "assets/sound/super_nowimyoung.mp3",
+  "assets/sound/taunt_sikk.mp3",
+  "assets/sound/yarr.mp3",
+  "assets/stage/arena.glb",
+  "assets/stage/arena_light.json",
+  "assets/stage/arena_light.webp",
+  "assets/stage/void.glb",
+  "assets/ui/title_art.webp"
+ ]
+}
