@@ -6,12 +6,12 @@
 //   나우아임영  = 경동맥 키스(도발 동작)를 슬로우모션으로 → 그 뒤에 예전 연타 그대로
 //   식케이      = 예전 연타 그대로 + 맨 끝에 '응석' 돌을 들어 던짐
 import * as THREE from "three";
-import { Rig } from "./rig.js?v=20261211143048";
-import * as M from "./moves.js?v=20261211143048";
-import { CFG } from "./config.js?v=20261211143048";
-import { ANIMS } from "./anim.js?v=20261211143048";
-import { playClip, clipLength } from "./sound.js?v=20261211143048";
-import { makeBee, makeRock, glowDot } from "./props.js?v=20261211143048";
+import { Rig } from "./rig.js?v=20261211143237";
+import * as M from "./moves.js?v=20261211143237";
+import { CFG } from "./config.js?v=20261211143237";
+import { ANIMS } from "./anim.js?v=20261211143237";
+import { playClip, clipLength } from "./sound.js?v=20261211143237";
+import { makeBee, makeRock, glowDot } from "./props.js?v=20261211143237";
 
 // 캐릭터마다 연타 순서 (기술 이름)
 const SEQ = {

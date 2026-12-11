@@ -2,7 +2,7 @@
 // 왼쪽 = 사람 팀(side 0), 오른쪽 = 컴퓨터 팀(side 1) — 싸움 시작 때 캐릭터가 서는 쪽.
 // 평소: 그 팀 이름 · 지금 싸우는 캐릭터 · 흐르는 글자. 김하온 팀 교대: 회색 판 + 빨간 'NO / Featuring' 이 두 번 쾅쾅 (레퍼런스 No_featuring_레퍼런스.jpg)
 import * as THREE from "three";
-import { CHARS, TEAMS } from "./config.js?v=20261211143048";
+import { CHARS, TEAMS } from "./config.js?v=20261211143237";
 
 const CW = 640, CH = 360;           // 그림 크기 (16:9)
 const SW = 3.9, SH = 2.2;           // 전광판 크기 (m)
