@@ -3,7 +3,7 @@
 // height: high(앉으면 피함 · 서서 막기) / mid(서서 막기) / low(앉아 막기)
 // knock: down(넘어뜨림) · launch(띄움)
 // 3단계에서 자세(wind · strike)는 Mixamo 동작 이름으로 바뀌고 숫자는 그대로 쓴다
-import { P } from "./rig.js?v=20261211142552";
+import { P } from "./rig.js?v=20261211142933";
 
 const PI = Math.PI;
 

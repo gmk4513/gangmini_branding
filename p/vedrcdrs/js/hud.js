@@ -1,5 +1,5 @@
 // 화면 위 글자 · 막대 (체력 · 시간 · 라운드 구슬 · 필살기 게이지 · 연타 수 · 진행 멘트)
-import { CFG } from "./config.js?v=20261211142552";
+import { CFG } from "./config.js?v=20261211142933";
 
 const $ = (s, r = document) => r.querySelector(s);
 

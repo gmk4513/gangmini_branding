@@ -4,7 +4,7 @@
 const TAU = Math.PI * 2;
 // ?og = 링크 미리보기 그림 찍기용 (2026-12-11): 1200x630 창에서 시작 화면을 찍는다 — 조작법 · 음악 버튼 · 크레딧은 숨기고
 //   노란 줄은 한 줄 소개로, 번개는 안 침 (tools/make_og.py 가 크롬 헤드리스로 찍음)
-const OG = /[?&]og/.test(location.search);
+const OG = /[?&]og(&|=|$)/.test(location.search);
 if (OG) {
   document.body.classList.add("og");
   const p = document.getElementById("titleLoad");

@@ -2,9 +2,9 @@
 // 경기장 가운데에 네 명을 세우고 카메라를 앞에 고정. 고른 팀은 한 걸음 앞으로 나와 싸움 자세(주먹), 안 고른 팀은 뒤에서 천천히
 // 팀 상자 · 이름 글자는 HTML 이고, 매 순간 캐릭터 위치를 화면에 비춰 그 둘레에 맞춤
 import * as THREE from "three";
-import { Rig } from "./rig.js?v=20261211142552";
-import { CHARS, TEAMS } from "./config.js?v=20261211142552";
-import { STAND, IDLE_CLIP } from "./moves.js?v=20261211142552";
+import { Rig } from "./rig.js?v=20261211142933";
+import { CHARS, TEAMS } from "./config.js?v=20261211142933";
+import { STAND, IDLE_CLIP } from "./moves.js?v=20261211142933";
 
 const SLOT = { now: [-2.55, -1.25], haon: [1.25, 2.55] };   // x (왼쪽 팀 · 오른쪽 팀)
 const TURN = { now: 0.3, haon: -0.3 };                        // 가운데 쪽으로 살짝 틂
