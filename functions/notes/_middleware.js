@@ -14,6 +14,8 @@
 export async function onRequest({ request, env, next }) {
   const secret = env.NOTES_PASSWORD;
   if (!secret) return next();
+  // /learn/ 글들도 이 스타일 파일을 같이 쓴다 — 글 내용이 없으니 잠그지 않는다
+  if (new URL(request.url).pathname === "/notes/note.css") return next();
 
   const auth = request.headers.get("Authorization") || "";
   if (auth.startsWith("Basic ")) {
