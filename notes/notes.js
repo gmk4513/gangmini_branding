@@ -26,6 +26,16 @@ const CATS = [
 const NOTES = [
 
   {
+    slug: "gta-busan",
+    title: "GTA in Busan with 정상수 — 노을 지는 광안리를 누비는 3D 오픈월드",
+    desc: "래퍼 정상수가 노을 진 광안리를 누빈다. Blender 스크립트로 지은 휜 해변과 광안대교, 세 번에 나눠 구운 조명, 문을 떼어 여는 차와 바퀴 네 점 서스펜션, 수배 별과 테이저건, 영상에서 뽑은 춤, 소리 시계로 맞춘 대사, 처음부터 jsDelivr 로 받는 63MB 까지.",
+    date: "2026-12-13",
+    cat: "stack",
+    tags: ["Three.js", "WebGL", "Blender", "조명 굽기", "Tripo", "Mixamo", "DeepMotion", "Fish Audio", "Web Audio API", "차량 물리", "jsDelivr", "Cloudflare Pages", "리틀리"],
+    mine: true,
+  },
+
+  {
     slug: "pov-tag",
     title: "POV 술래잡기 — 3층 건물에 숨은 셋을 잡는 3D 술래잡기",
     desc: "라프산두가 3층 건물에 숨은 제프리화이트·메이슨홈·키드밀리를 잡는다. 글자 설계도 하나로 만든 건물, Blender 로 구운 조명, 방에 들어와야 도망가는 AI, Mixamo 동작 옮겨 붙이기, 지지직 순간이동 버그, 34%에서 멈추던 로딩, 프레임 단위로 찍은 릴스까지.",
