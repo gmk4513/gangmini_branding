@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>KC대전 — 나우아임영 vs 김하온, 태그 교대 3D 대전 격투 · gangmin</title>
+<meta name="description" content="KC 레이블 멤버로 만든 태그 교대 3D 대전 격투 팬 게임. 3면도 한 장에서 Tripo 모델 여섯, 남의 뼈에 맞춰 찍힌 Mixamo 동작을 우리 뼈에 옮기기, 영상에서 뽑은 손가락이 목에 닿게 하기, CPU 로 23분 구운 경기장, 노래 박자에 묶은 춤, NORMAL · HARD 컴퓨터, jsDelivr 403 까지.">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gangmin">
+<meta property="og:title" content="KC대전 — 나우아임영 vs 김하온, 태그 교대 3D 대전 격투">
+<meta property="og:description" content="Tripo 모델 여섯, Mixamo · DeepMotion 동작, 구운 경기장, 필살기 넷을 엿새 동안 만든 기록.">
+<meta property="og:url" content="https://gangmini.com/notes/kc-daejeon/">
+<meta property="og:image" content="https://gangmini.com/notes/kc-daejeon/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E0452B'/></svg>">
+<!-- ?v= 는 캐시 깨기용이다. Cloudflare Pages 는 js·css 에 max-age=14400(4시간) 을
+     붙인다. 고쳐서 배포했으면 이 숫자를 함께 올려야 새 파일을 받아 간다. -->
+<link rel="stylesheet" href="../../style.css?v=20261002b">
+<link rel="stylesheet" href="../note.css?v=20261028">
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="back" href="/notes/">← 기록</a>
+    <p class="eyebrow">STACK</p>
+    <h2 class="masthead__title">KC대전<br>— 나우아임영 vs 김하온, 태그 교대 3D 대전 격투</h2>
+    <div class="doc__meta">
+      <span class="badge-mine">내 프로젝트</span>
+      <span class="tag">스택</span>
+      <span class="tag">Three.js</span>
+      <span class="tag">WebGL</span>
+      <span class="tag">Tripo</span>
+      <span class="tag">Mixamo</span>
+      <span class="tag">DeepMotion</span>
+      <span class="tag">리타게팅</span>
+      <span class="tag">IK</span>
+      <span class="tag">Blender</span>
+      <span class="tag">조명 굽기</span>
+      <span class="tag">meshopt</span>
+      <span class="tag">게임 AI</span>
+      <span class="tag">Web Audio API</span>
+      <span class="tag">jsDelivr</span>
+      <span class="tag">Cloudflare Pages</span>
+      <span class="tag">리틀리</span>
+      <time class="note__date">2026.12.13</time>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <p>
+      KC 레이블 멤버로 만든 대전 격투 게임이다. 팀은 둘. <strong>나우아임영 ↔ 식케이</strong>, <strong>KC 김하온 ↔ 꿀벌 김하온</strong>.
+      팀을 고르면 컴퓨터가 다른 팀을 잡고 3판 2선승으로 붙는다. 스페이스바를 누르면 짝꿍과 교대하는데, 나우아임영이 나갈 땐 머리 위에 "사장님!!", 식케이가 나갈 땐 "야! 임영웅!"이 뜨고,
+      김하온 팀이 교대하면 경기장 전광판에 빨간 <strong>NO Featuring</strong>이 쾅쾅 찍힌다. 게이지가 무지개색이 되면 캐릭터마다 다른 필살기가 나가고 화면이 빛 격자 공간으로 바뀐다.
+      뒤에서는 휘민이 배경음악 박자에 맞춰 춤추고, 제이민이 무대 끄트머리에 걸터앉아 박수를 친다.
+    </p>
+    <p>
+      비공식 팬 게임이다. 12월 6일에 메모 한 장으로 시작해 11일에 배포했고, 커밋은 84개다.
+      <a href="/notes/gta-busan/">GTA in Busan</a>이 "넓은 바깥"이었다면 이번엔 반대로 <strong>좁은 무대 위 두 사람</strong>이다. 맵은 작은데 카메라가 캐릭터에 바짝 붙는다.
+      그래서 이번 일의 대부분은 몸이었다. 허리가 왜 꺾였는지, 손목이 왜 45° 굽었는지, 손가락이 왜 목에 안 닿고 얼굴 속으로 들어갔는지를 적는다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="screens.jpg" width="1640" height="782"
+           alt="네 장. 왼쪽 위는 팀 고르기 화면으로 경기장 가운데 왼쪽에 나우아임영 · 식케이, 오른쪽에 KC 김하온 · 꿀벌 김하온이 서 있고 가운데 VS, 위에 난이도 NORMAL · HARD. 오른쪽 위는 경기 시작, 나우아임영과 KC 김하온이 맞붙고 뒤 무대에서 휘민이 춤추고 제이민이 구경한다. 왼쪽 아래는 식케이와 KC 김하온이 맞선 장면으로 양옆에 팀 이름이 흐르는 전광판. 오른쪽 아래는 결과 화면, 이긴 팀 나우아임영 · 식케이가 헤드뱅잉하고 위에 YOU WIN, 팀 나우아임영X식케이 WIN">
+      <figcaption>
+        팀 고르기(실제 캐릭터가 서 있다), 경기 시작, 전광판이 선 경기장, 이긴 팀 세리머니. 뒤 무대 위 빨간 바지가 휘민, 그 앞에 앉은 게 제이민.
+      </figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h3>한눈에 보는 구조</h3>
+
+    <p>
+      게임은 전부 방문자 브라우저에서 돈다. 캐릭터 움직임, 맞았는지 판정, 컴퓨터, 필살기 연출, 소리까지. 순위표가 없어서 서버가 하는 일은 GTA 때와 같이 둘뿐이다.
+      페이지와 코드를 주는 것(Cloudflare Pages), <strong>무거운 게임 파일 25.7MB 를 주는 것(jsDelivr)</strong>.
+      만드는 쪽엔 도구가 더 늘었다. 사람과 소품은 Tripo, 기술 동작은 Mixamo, 영상 속 춤은 DeepMotion, 경기장과 빛은 Blender, 동작을 우리 뼈에 옮기는 건 직접 짠 스크립트.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 500" role="img" aria-label="위 줄: 인스타 릴스에 댓글 응석, 임영웅, KC 를 달면 리틀리 DM 자동화가 게임 링크와 Tripo 초대 링크 두 버튼을 보내고, 누르면 PC 브라우저가 열린다. 폰이면 PC 전용 안내만 보여 주고 소리 파일도 받지 않는다. 브라우저는 gangmini.com 에서 페이지와 코드를, jsDelivr 에서 캐릭터 · 경기장 · 동작 · 소리 25.7MB 를 받는다. jsDelivr 가 403 을 주면 같은 파일을 gangmini.com 에서 다시 받는다. 아래: Tripo, Mixamo · DeepMotion, Blender, GPT 이미지, 변환 스크립트가 게임 폴더로 들어가고 export_site.py 가 사이트 저장소로 올리면 Pages 와 jsDelivr 가 같은 커밋을 내보낸다">
+          <defs><marker id="ka1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box" x="16" y="20" width="120" height="64" rx="4"/>
+          <text class="d-t" x="76" y="46" text-anchor="middle">인스타 릴스</text>
+          <text class="d-t-s" x="76" y="66" text-anchor="middle">게임 영상</text>
+          <rect class="d-box" x="160" y="20" width="120" height="64" rx="4"/>
+          <text class="d-t" x="220" y="46" text-anchor="middle">댓글 "응석"</text>
+          <text class="d-t-s" x="220" y="66" text-anchor="middle">"임영웅" · "KC" 도</text>
+          <rect class="d-box" x="304" y="20" width="144" height="64" rx="4"/>
+          <text class="d-t" x="376" y="46" text-anchor="middle">리틀리 DM 자동화</text>
+          <text class="d-t-s" x="376" y="66" text-anchor="middle">게임 · Tripo 버튼 둘</text>
+          <path class="d-line" d="M136,52 H158" marker-end="url(#ka1)"/>
+          <path class="d-line" d="M280,52 H302" marker-end="url(#ka1)"/>
+          <path class="d-line" d="M448,52 H478" marker-end="url(#ka1)"/>
+
+          <rect class="d-box-m" x="480" y="20" width="144" height="290" rx="4"/>
+          <text class="d-t" x="552" y="46" text-anchor="middle">PC 브라우저</text>
+          <text class="d-t-s" x="552" y="64" text-anchor="middle">폰이면 'PC 전용' 안내만</text>
+          <text class="d-t-m" x="552" y="96" text-anchor="middle">Three.js · WebGL</text>
+          <text class="d-t-s" x="552" y="114" text-anchor="middle">6명 모델 · 동작 입히기</text>
+          <text class="d-t-s" x="552" y="130" text-anchor="middle">판정 · 교대 · 컴퓨터</text>
+          <text class="d-t-s" x="552" y="146" text-anchor="middle">필살기 연출 · 구운 경기장</text>
+          <text class="d-t-m" x="552" y="176" text-anchor="middle">Web Audio</text>
+          <text class="d-t-s" x="552" y="194" text-anchor="middle">노래 조각 · 타격음</text>
+          <text class="d-t-s" x="552" y="210" text-anchor="middle">배경음악 시간 → 휘민 춤</text>
+          <text class="d-t-m" x="552" y="240" text-anchor="middle">boot.js</text>
+          <text class="d-t-s" x="552" y="258" text-anchor="middle">받은 바이트로 막대</text>
+          <text class="d-t-s" x="552" y="290" text-anchor="middle">(게임 서버 없음)</text>
+
+          <rect class="d-box" x="16" y="110" width="412" height="70" rx="4"/>
+          <text class="d-t" x="30" y="132">Cloudflare Pages · gangmini.com/p/&lt;무작위&gt;/</text>
+          <text class="d-t-s" x="30" y="152">index.html · js 20개 · css · 링크 미리보기 그림</text>
+          <text class="d-t-s" x="30" y="168">noindex · 빌드 없음 · JS 는 ?v= 로 캐시 깨기</text>
+          <path class="d-line" d="M428,146 H478" marker-end="url(#ka1)"/>
+          <text class="d-t-s" x="436" y="138">페이지</text>
+
+          <rect class="d-box-m" x="16" y="196" width="412" height="114" rx="4"/>
+          <text class="d-t" x="30" y="218">jsDelivr · 사이트 저장소의 같은 파일을 커밋 고정으로</text>
+          <text class="d-t-s" x="30" y="238">캐릭터 6명 13.2 · 경기장 5.3 · 빛 지도 1.3 · 동작 묶음 2.0MB</text>
+          <text class="d-t-s" x="30" y="254">소리 9개 · 꿀벌 · 응석 돌 · 필살기 공간 — 25개, 25.7MB</text>
+          <text class="d-t-s" x="30" y="274">403(용량 제한)이 오면 → 같은 경로를 gangmini.com 에서</text>
+          <text class="d-t-s" x="30" y="292">올린 뒤 파일 25개를 200 이 날 때까지 미리 받아 둔다</text>
+          <path class="d-line" d="M428,250 H478" marker-end="url(#ka1)"/>
+          <text class="d-t-s" x="434" y="242">25.7MB</text>
+
+          <text class="d-t" x="16" y="346">만드는 쪽</text>
+          <rect class="d-box" x="16" y="358" width="112" height="62" rx="4"/>
+          <text class="d-t" x="72" y="382" text-anchor="middle">Tripo</text>
+          <text class="d-t-s" x="72" y="400" text-anchor="middle">사람 6 · 소품 5</text>
+          <rect class="d-box" x="138" y="358" width="112" height="62" rx="4"/>
+          <text class="d-t" x="194" y="382" text-anchor="middle">Mixamo</text>
+          <text class="d-t-s" x="194" y="400" text-anchor="middle">DeepMotion</text>
+          <rect class="d-box" x="260" y="358" width="112" height="62" rx="4"/>
+          <text class="d-t" x="316" y="382" text-anchor="middle">Blender</text>
+          <text class="d-t-s" x="316" y="400" text-anchor="middle">경기장 · 빛 굽기</text>
+          <rect class="d-box" x="382" y="358" width="112" height="62" rx="4"/>
+          <text class="d-t" x="438" y="382" text-anchor="middle">GPT 이미지</text>
+          <text class="d-t-s" x="438" y="400" text-anchor="middle">소품 그림 · 머리</text>
+          <rect class="d-box" x="504" y="358" width="120" height="62" rx="4"/>
+          <text class="d-t" x="564" y="382" text-anchor="middle">Python 도구</text>
+          <text class="d-t-s" x="564" y="400" text-anchor="middle">손질 · 압축 · 묶기</text>
+          <path class="d-dash" d="M16,440 H624"/>
+          <text class="d-t-s" x="320" y="462" text-anchor="middle">게임 폴더 (비공개 GitHub) → export_site.py --publish → 사이트 저장소 (공개) → Pages · jsDelivr</text>
+          <text class="d-t-s" x="320" y="482" text-anchor="middle">게임 파일이 바뀌면 커밋 두 번: 파일 먼저 → 그 커밋 번호를 index.html 에</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        위는 링크가 사람에게 가는 길과 게임 파일이 오는 두 갈래, 아래는 재료가 만들어져 올라가는 길. GTA 와 다른 건 jsDelivr 아래 한 줄, 403 이 오면 돌아가는 길이다.
+      </figcaption>
+    </figure>
+
+    <h4>무엇을 왜 골랐나</h4>
+    <ul>
+      <li><strong>three.js, 빌드 없이</strong> — 지금까지 게임이 다 이렇다. 파일만 있는 사이트라 배포가 복사 한 번이고, 코드 20개가 브라우저에서 그대로 돈다.</li>
+      <li><strong>Tripo</strong> — 사람 여섯을 손으로 만들 수는 없다. 3면도를 넣으면 모델 · 사각형 리토폴로지 · 뼈대까지 한 자리에서 나온다. 크레딧은 이번에 1,045 를 썼다.</li>
+      <li><strong>Mixamo + 직접 옮기기</strong> — 격투 동작은 수십 개가 필요하다. Mixamo 엔 다 있지만 자기 마네킹 뼈 기준이라, 우리 모델에 붙이는 코드는 직접 짰다. 이게 이번 일의 절반이었다.</li>
+      <li><strong>DeepMotion</strong> — 경동맥 키스나 휘민 춤처럼 실제 영상 속 움직임은 Mixamo 에 없다. 영상을 넣으면 뼈 움직임이 나온다. 무료 크레딧 39 로 두 개를 뽑았다.</li>
+      <li><strong>물리 엔진 없음</strong> — 격투는 "맞았나"가 전부다. 기술마다 시작 · 판정 · 빈틈 시간과 닿는 거리 · 높이(상단 · 중단 · 하단)를 숫자로 두고 그대로 잰다.</li>
+    </ul>
+
+    <p class="gloss">
+      <b>3면도</b> — 한 사람을 앞 · 옆 · 뒤에서 그린 그림. 팔을 벌린 A자 자세여야 뼈를 넣을 수 있다.<br>
+      <b>리타게팅</b> — 다른 몸(마네킹)에 맞춰 찍힌 동작을 내 모델 뼈에 옮겨 입히는 것. 뼈 이름이 같아도 뼈가 향한 방향이 다르면 몸이 꼬인다.<br>
+      <b>IK(역운동학)</b> — "손끝이 여기 와야 한다"를 먼저 정하고 어깨 · 팔꿈치 각을 거꾸로 계산하는 것.<br>
+      <b>조명 굽기(bake)</b> — 빛과 그림자를 미리 계산해 그림(빛 지도)으로 저장해 두는 것. 게임은 계산 없이 그 그림을 곱한다.<br>
+      <b>판정 프레임</b> — 기술이 실제로 상대를 맞힐 수 있는 짧은 시간. 그 앞은 모으기, 뒤는 빈틈.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>코드는 스무 파일</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 330" role="img" aria-label="main.js 와 boot.js 가 가운데에서 네 묶음을 쓴다. 경기: match.js, fighter.js, moves.js, ai.js, input.js, config.js. 몸: rig.js, anim.js. 연출: cine.js, stage.js, props.js, screens.js, fx.js. 화면 · 소리: title.js, select.js, hud.js, talk.js, sound.js">
+          <rect class="d-box-m" x="180" y="16" width="280" height="62" rx="4"/>
+          <text class="d-t-m" x="320" y="40" text-anchor="middle">main.js 303 · boot.js 44</text>
+          <text class="d-t-s" x="320" y="58" text-anchor="middle">화면 흐름 · 카메라 · 미리 데우기 · 파일 받을 곳</text>
+          <path class="d-line" d="M320,78 V96 M88,96 H552 M88,96 V112 M243,96 V112 M398,96 V112 M552,96 V112"/>
+          <polygon points="88,118 84,111 92,111" fill="#1A1D18"/>
+          <polygon points="243,118 239,111 247,111" fill="#1A1D18"/>
+          <polygon points="398,118 394,111 402,111" fill="#1A1D18"/>
+          <polygon points="552,118 548,111 556,111" fill="#1A1D18"/>
+
+          <rect class="d-box" x="12" y="118" width="152" height="170" rx="4"/>
+          <text class="d-t" x="88" y="140" text-anchor="middle">경기</text>
+          <text class="d-t-m" x="88" y="164" text-anchor="middle">fighter.js 504</text>
+          <text class="d-t-s" x="88" y="180" text-anchor="middle">걷기 · 달리기 · 기술 · 맞기</text>
+          <text class="d-t-m" x="88" y="204" text-anchor="middle">match.js 327</text>
+          <text class="d-t-s" x="88" y="220" text-anchor="middle">라운드 · 판정 · 교대</text>
+          <text class="d-t-m" x="88" y="244" text-anchor="middle">moves.js 315</text>
+          <text class="d-t-m" x="88" y="262" text-anchor="middle">ai.js 154 · config 86</text>
+
+          <rect class="d-box" x="170" y="118" width="146" height="170" rx="4"/>
+          <text class="d-t" x="243" y="140" text-anchor="middle">몸</text>
+          <text class="d-t-m" x="243" y="164" text-anchor="middle">rig.js 712</text>
+          <text class="d-t-s" x="243" y="180" text-anchor="middle">동작 입히기 · 뼈 맞추기</text>
+          <text class="d-t-s" x="243" y="196" text-anchor="middle">주먹 · 손목 · 손가락 IK</text>
+          <text class="d-t-s" x="243" y="212" text-anchor="middle">인형 모아 두기</text>
+          <text class="d-t-m" x="243" y="240" text-anchor="middle">anim.js 79</text>
+          <text class="d-t-s" x="243" y="256" text-anchor="middle">동작 묶음 풀기</text>
+
+          <rect class="d-box" x="322" y="118" width="152" height="170" rx="4"/>
+          <text class="d-t" x="398" y="140" text-anchor="middle">연출</text>
+          <text class="d-t-m" x="398" y="164" text-anchor="middle">cine.js 450</text>
+          <text class="d-t-s" x="398" y="180" text-anchor="middle">필살기 4종 · 카메라</text>
+          <text class="d-t-m" x="398" y="204" text-anchor="middle">stage.js 288</text>
+          <text class="d-t-s" x="398" y="220" text-anchor="middle">경기장 · 빛 격자 공간</text>
+          <text class="d-t-m" x="398" y="244" text-anchor="middle">screens.js 143</text>
+          <text class="d-t-m" x="398" y="262" text-anchor="middle">props 126 · fx 98</text>
+
+          <rect class="d-box" x="480" y="118" width="148" height="170" rx="4"/>
+          <text class="d-t" x="554" y="140" text-anchor="middle">화면 · 소리</text>
+          <text class="d-t-m" x="554" y="164" text-anchor="middle">sound.js 238</text>
+          <text class="d-t-s" x="554" y="180" text-anchor="middle">조각 하나씩 · 타격음</text>
+          <text class="d-t-m" x="554" y="204" text-anchor="middle">title.js 173</text>
+          <text class="d-t-m" x="554" y="222" text-anchor="middle">select.js 99</text>
+          <text class="d-t-m" x="554" y="240" text-anchor="middle">hud.js 71</text>
+          <text class="d-t-m" x="554" y="258" text-anchor="middle">talk.js 54</text>
+          <text class="d-t-s" x="320" y="316" text-anchor="middle">게임 코드 4,297줄 · 도구(Blender 경기장 · 굽기 · 동작 변환 · 모델 손질 · 압축 · 배포) 2,615줄</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        가장 긴 건 rig.js 다. 격투 코드보다 "남의 동작을 우리 몸에 제대로 입히는 코드"가 더 길어졌다.
+      </figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h3>엿새 — 회색 인형에서 구운 경기장까지</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 240" role="img" aria-label="날짜별 커밋 수와 한 일. 12/6 2개 준비 · 회색 상자 대전. 12/7 17개 연출 · 소리 · Tripo 모델 5명 · Mixamo 시작. 12/8 34개 동작 전부 Mixamo · 경동맥 키스 · 경기장 · 필살기 4종. 12/9 1개 손목 · 팀 고르기. 12/10 22개 제이민 · 나우아임영 새 모델 · 시작 화면 · 빛 굽기 · 가볍게. 12/11 6개 난이도 · 배포. 12/13 2개 DM · README">
+          <text class="d-t-s" x="16" y="20">커밋</text>
+          <rect x="40" y="194" width="60" height="6" style="fill:#FFD23F"/>
+          <rect x="125" y="149" width="60" height="51" style="fill:#FFD23F"/>
+          <rect x="210" y="98" width="60" height="102" style="fill:#FFD23F"/>
+          <rect x="295" y="197" width="60" height="3" style="fill:#FFD23F"/>
+          <rect x="380" y="134" width="60" height="66" style="fill:#FFD23F"/>
+          <rect x="465" y="182" width="60" height="18" style="fill:#FFD23F"/>
+          <rect x="550" y="194" width="60" height="6" style="fill:#FFD23F"/>
+          <text class="d-t-m" x="70" y="187" text-anchor="middle">2</text>
+          <text class="d-t-m" x="155" y="142" text-anchor="middle">17</text>
+          <text class="d-t-m" x="240" y="91" text-anchor="middle">34</text>
+          <text class="d-t-m" x="325" y="190" text-anchor="middle">1</text>
+          <text class="d-t-m" x="410" y="127" text-anchor="middle">22</text>
+          <text class="d-t-m" x="495" y="175" text-anchor="middle">6</text>
+          <text class="d-t-m" x="580" y="187" text-anchor="middle">2</text>
+          <path class="d-line" d="M24,200 H624"/>
+          <text class="d-t" x="70" y="218" text-anchor="middle">12/6</text>
+          <text class="d-t" x="155" y="218" text-anchor="middle">12/7</text>
+          <text class="d-t" x="240" y="218" text-anchor="middle">12/8</text>
+          <text class="d-t" x="325" y="218" text-anchor="middle">12/9</text>
+          <text class="d-t" x="410" y="218" text-anchor="middle">12/10</text>
+          <text class="d-t" x="495" y="218" text-anchor="middle">12/11</text>
+          <text class="d-t" x="580" y="218" text-anchor="middle">12/13</text>
+          <text class="d-t-s" x="70" y="140" text-anchor="middle">회색 상자</text>
+          <text class="d-t-s" x="70" y="156" text-anchor="middle">대전</text>
+          <text class="d-t-s" x="155" y="100" text-anchor="middle">연출 · 소리</text>
+          <text class="d-t-s" x="155" y="116" text-anchor="middle">Tripo 5명</text>
+          <text class="d-t-s" x="240" y="30" text-anchor="middle">동작 전부 Mixamo</text>
+          <text class="d-t-s" x="240" y="46" text-anchor="middle">키스 · 경기장</text>
+          <text class="d-t-s" x="240" y="62" text-anchor="middle">필살기 4종</text>
+          <text class="d-t-s" x="325" y="140" text-anchor="middle">손목</text>
+          <text class="d-t-s" x="325" y="156" text-anchor="middle">팀 고르기</text>
+          <text class="d-t-s" x="410" y="70" text-anchor="middle">새 모델 · 시작 화면</text>
+          <text class="d-t-s" x="410" y="86" text-anchor="middle">빛 굽기 · 가볍게</text>
+          <text class="d-t-s" x="495" y="140" text-anchor="middle">난이도</text>
+          <text class="d-t-s" x="495" y="156" text-anchor="middle">배포</text>
+          <text class="d-t-s" x="580" y="140" text-anchor="middle">DM</text>
+          <text class="d-t-s" x="580" y="156" text-anchor="middle">README</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        12/8 이 가장 길었다. 아침에 동작을 전부 Mixamo 로 바꾸고, 낮에 경동맥 키스 손가락과 씨름하고, 밤에 경기장과 필살기 넷을 넣었다.
+      </figcaption>
+    </figure>
+
+    <p>
+      이번엔 처음부터 <strong>단계를 나눠서 한 단계씩만</strong> 하자고 정했다. 0 준비 → 1 회색 상자 대전 → 2 연출 · 소리 → 3 캐릭터 모델 → 4 춤 · 도발 → 5 맵 → 6 필살기 → 7 다듬기 → 8 공개.
+      한 번에 끝까지 달리면 어디가 이상한지 모르는 채로 덩치만 커진다. 1단계 회색 인형으로 기술 16종 · 연타 · 막기 · 교대 · 컴퓨터까지 다 돌아가게 만들고 나서야 모델을 올렸다.
+      회색 인형에서 때리는 맛이 나면, 그다음은 옷 입히기다.
+    </p>
+    <p>
+      캐릭터 규칙은 메모에서 한 명에 하나씩 뽑았다. <strong>나우아임영은 키가 커서 공격이 가장 멀리 닿고, 식케이는 한 방이 가장 세고 조금 느리고, KC 김하온은 키가 작아 가장 빠르다.</strong>
+      꿀벌 김하온은 "가장 가볍다"로 점프를 가장 높게 했다가, 해 보니 김하온 둘만 상대를 너무 쉽게 넘어 다녀서 KC 김하온과 같은 높이로 내렸다.
+      점프 배율 1.25 가 높이로는 제곱인 1.56배라는 걸 그때 알았다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>캐릭터 — 3면도 한 장에서 Tripo 모델 여섯</h3>
+
+    <figure class="fig">
+      <img class="shot" src="sheets.jpg" width="1340" height="300"
+           alt="여섯 명의 A자 정면 그림. 왼쪽부터 검은 폴로셔츠와 흰 반바지의 나우아임영, 가죽 재킷과 선글라스의 식케이, 곱슬머리와 금목걸이 · 아나키 무늬 바지의 KC 김하온, 노랑 검정 줄무늬 셔츠의 꿀벌 김하온, 빨간 모자와 빨간 바지의 휘민, 흰 긴팔 위 검은 반팔의 제이민">
+      <figcaption>
+        Tripo 에 넣은 3면도의 정면 칸. 나우아임영 · 식케이 · KC 김하온 · 꿀벌 김하온 · 휘민 · 제이민. 옆 · 뒤 칸은 스크립트로 잘라 따로 넣었다.
+      </figcaption>
+    </figure>
+
+    <p>
+      Tripo 는 HD 4K 로 뽑고(한 명 70 크레딧) → 사각형 위주 2만 면으로 리토폴로지(10) → Mixamo 뼈 이름으로 리깅(20). 사람마다 100 크레딧이다.
+      처음엔 "관절마다 둘레 선 3줄씩 손으로 넣기"까지 생각했다. 그런데 Tripo 엔 그런 설정이 없어서, 대신 Blender 스크립트로 관절 둘레 선을 세어 보고 모자란 곳만 고치기로 했다.
+      세어 보니 팔꿈치 5~7줄, 무릎 5~6줄로 이미 넉넉했다. 굽혀 봐도 크게 찌그러지지 않았다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="joints.jpg" width="1600" height="533"
+           alt="나우아임영 모델을 주먹 들고 무릎 꿇은 자세로 굽혀 앞과 옆에서 찍은 네 장. 왼쪽 둘은 색을 입힌 모습, 오른쪽 둘은 사각형 선만 보이는 와이어프레임으로 팔꿈치 · 무릎 둘레에 고리 모양 선이 고르게 감겨 있다">
+      <figcaption>
+        관절 검사 그림. 팔꿈치 · 무릎을 크게 굽힌 자세로 Blender 가 찍는다. 오른쪽 선 그림에서 관절 둘레를 고리처럼 감은 선이 보인다.
+      </figcaption>
+    </figure>
+
+    <p>
+      문제는 눈에 안 보이는 데서 나왔다. KC 김하온만 팔을 들면 <strong>뒤통수 머리카락이 막대처럼 늘어났다</strong>. 뼈마다 붙은 점을 세는 스크립트를 돌리니 머리카락 167점이 왼팔 뼈에 붙어 있었다.
+      자동 리깅이 머리카락 끝이 팔에 가깝다고 잘못 붙인 것이다. 고치는 방법을 일반화했다. 뼈마다 "같은 뼈에 붙은 점끼리 이어진 덩어리"를 찾고, 본 덩어리와 떨어진 먼 조각은 둘레 뼈로 옮긴다.
+      다섯 명에게 다 돌렸고 바뀐 건 KC 김하온 뒤통수 193점뿐이었다. 같은 방식으로 나중에 나우아임영 지갑 체인이 엄지 뼈에 붙어 가시처럼 튀는 것도 잡았다.
+    </p>
+    <p>
+      키도 하나 배웠다. 3면도는 사람마다 그림 높이를 꽉 채워 그렸고, Tripo 도 모델마다 키를 1 로 맞춘다. 그래서 <strong>사람끼리의 키 차이는 파일에 안 남는다</strong>.
+      몸 비율은 생성된 그대로 두고 전체 키만 한 배율로 맞췄다. 나우아임영 186 · 식케이 174 · 김하온 163cm. 늘이거나 줄여서 비율을 바꾸진 않았다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>나우아임영 다시 만들기 — 머리를 따로 뽑아 끼우기</h3>
+
+    <figure class="fig">
+      <img class="shot" src="regen.jpg" width="1200" height="1040"
+           alt="나우아임영 모델 세 개를 나란히 비교한 그림. 위는 온몸, 아래는 얼굴 확대. 1번은 예전 게임 모델로 눈 둘레가 뭉개져 있고, 2번은 새로 뽑은 것, 3번은 무료 재시도로 뽑은 것">
+      <figcaption>
+        1 예전 모델 · 2 새로 뽑은 것 · 3 무료 재시도. 같은 3면도인데 얼굴이 매번 다르다. 카메라가 얼굴에 다가가는 필살기가 있어서 이게 거슬렸다.
+      </figcaption>
+    </figure>
+
+    <p>
+      나우아임영 필살기는 카메라가 얼굴 앞까지 간다. 그런데 Tripo 는 온몸을 한 번에 만드니 얼굴에 쓸 수 있는 해상도가 작다. 그래서 <strong>머리만 따로</strong> 만들었다.
+      GPT 이미지로 머리 3면도를 만들어 Tripo 로 머리 하나를 뽑고, 몸은 새로 뽑은 2번을 리깅했다. 그리고 Blender 스크립트로 목이 가장 가는 곳에서 잘라 붙였다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="headswap.jpg" width="900" height="600"
+           alt="위 줄은 나우아임영 머리만 앞 · 옆 · 뒤에서 그린 3면도, 아래 줄은 머리 없는 몸 3면도">
+      <figcaption>
+        머리 3면도와 머리 없는 몸 3면도. 머리 없는 몸은 자동 리깅이 머리 뼈 자리를 못 잡을 수 있어서, 몸은 머리 있는 모델을 쓰고 머리만 바꿔 끼웠다.
+      </figcaption>
+    </figure>
+
+    <p>
+      붙이는 건 생각보다 숫자 놀음이었다. 머리를 0.182배로 줄이고(키 비율과 목 굵기 비율이 거의 같게 나와서 안심했다), 목을 8mm 겹치고, 머리 쪽 목 끝을 몸 목 굵기의 1.02배로 맞췄다.
+      머리 점들의 뼈 가중치는 원래 몸의 머리 · 목 점에서 가까운 4점을 섞어 가져왔다. 뼈대는 몸 것을 그대로 쓰니 게임 설정은 하나도 안 바꿔도 됐다.
+      리토폴로지하고 나서 <strong>인중에 검은 점</strong>이 생긴 건 정면에서 그 자리를 찍어 둘레 피부색으로 메웠다.
+      마지막으로 피부만 골라(색상 0~38°, 채도 0.15~0.65) 22% 밝혔다. 어두운 경기장에서 검은 옷 · 검은 머리가 묻혔기 때문이다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>동작 — 남의 뼈에 맞춰 찍힌 동작을 우리 뼈에</h3>
+
+    <p>
+      Mixamo 동작은 X Bot 이라는 마네킹 기준이다. 그대로 우리 모델에 붙이면 몸이 꼬인다. 뼈 이름은 같아도 <strong>뼈가 향한 방향</strong>이 모델마다 다르기 때문이다.
+      그래서 동작을 "마네킹 T자세에서 이 프레임까지 뼈마다 얼마나 돌았나(델타)"로 바꿔 저장하고, 게임에서는 우리 뼈를 먼저 마네킹 T자세 방향으로 맞춘 뒤 그 델타를 곱한다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 250" role="img" aria-label="왼쪽 위 Mixamo FBX(X Bot, 30fps)와 왼쪽 아래 DeepMotion FBX(영상에서 뽑은 동작)가 Blender 변환 스크립트로 들어가 뼈마다 T자세 기준 델타 회전과 엉덩이 이동으로 바뀐다. 이것이 pack.bin 2.0MB 한 파일로 묶이고, 게임의 rig.js 가 우리 뼈를 마네킹 방향으로 맞춘 뒤 델타를 곱해 6명 모델에 입힌다. 방향 맞추기는 팔 · 다리만, 손은 두 방향으로, 몸통 · 발은 그대로">
+          <defs><marker id="ka2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box" x="12" y="20" width="130" height="62" rx="4"/>
+          <text class="d-t" x="77" y="44" text-anchor="middle">Mixamo FBX</text>
+          <text class="d-t-s" x="77" y="64" text-anchor="middle">X Bot · 30fps · 60여 개</text>
+          <rect class="d-box" x="12" y="104" width="130" height="62" rx="4"/>
+          <text class="d-t" x="77" y="128" text-anchor="middle">DeepMotion FBX</text>
+          <text class="d-t-s" x="77" y="148" text-anchor="middle">영상 → 손가락까지</text>
+          <path class="d-line" d="M142,51 H170 V93 H184" marker-end="url(#ka2)"/>
+          <path class="d-line" d="M142,135 H170 V93"/>
+
+          <rect class="d-box-m" x="186" y="62" width="140" height="62" rx="4"/>
+          <text class="d-t" x="256" y="86" text-anchor="middle">Blender 변환</text>
+          <text class="d-t-s" x="256" y="106" text-anchor="middle">뼈마다 T자세 → 델타</text>
+          <path class="d-line" d="M326,93 H346" marker-end="url(#ka2)"/>
+
+          <rect class="d-box" x="348" y="62" width="110" height="62" rx="4"/>
+          <text class="d-t" x="403" y="86" text-anchor="middle">pack.bin</text>
+          <text class="d-t-s" x="403" y="106" text-anchor="middle">7.4 → 2.0MB</text>
+          <path class="d-line" d="M458,93 H478" marker-end="url(#ka2)"/>
+
+          <rect class="d-box-m" x="480" y="20" width="148" height="146" rx="4"/>
+          <text class="d-t" x="554" y="44" text-anchor="middle">rig.js</text>
+          <text class="d-t-s" x="554" y="66" text-anchor="middle">① 뼈 방향을 마네킹에</text>
+          <text class="d-t-s" x="554" y="82" text-anchor="middle">② 델타를 곱한다</text>
+          <text class="d-t-s" x="554" y="106" text-anchor="middle">+ 주먹 쥐기</text>
+          <text class="d-t-s" x="554" y="122" text-anchor="middle">+ 손가락 끝 IK</text>
+          <text class="d-t-s" x="554" y="138" text-anchor="middle">+ 동작 사이 섞기</text>
+
+          <text class="d-t" x="12" y="200">맞추는 뼈 (ALIGN)</text>
+          <text class="d-t-s" x="12" y="220">팔 · 다리: 첫 자식 뼈 방향으로 · 손: 가운뎃손가락 방향 + 검지 → 새끼 방향 두 개로</text>
+          <text class="d-t-s" x="12" y="238">골반 · 척추 · 목 · 머리 · 발: 맞추지 않고 기본 자세 그대로 (자식이 여럿이라 방향이 정해지지 않는다)</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        동작 파일은 Blender 에서 한 번 바꿔 두고, 게임은 뼈 방향만 맞춰 곱한다. 아래 두 줄이 며칠을 헤맨 끝에 남은 규칙이다.
+      </figcaption>
+    </figure>
+
+    <p>
+      처음 입혔을 때 "허리가 꺾이고 트위스트된 것 같다"고 적었다. 서기 동작을 바꿔 보고, 앞 걷기를 거꾸로 틀어 뒤 걷기로 쓰고, 상체 동작을 골반 기준으로 얹어 봐도 조금씩 나아질 뿐이었다.
+      그다음 한 줄이 "<strong>상체랑 하체가 분리된 것 같다</strong>"였고, 이게 진짜 원인으로 이어졌다.
+      뼈 방향을 맞출 때 각 뼈의 "첫 자식 뼈 쪽"을 방향으로 썼는데, <strong>골반은 자식이 셋</strong>(척추 · 왼다리 · 오른다리)이다. 우리 모델과 마네킹이 서로 다른 자식을 "첫째"로 잡아서 골반을 약 120° 돌려 버리고 있었다.
+      그래서 방향 맞추기는 팔 줄기와 다리만 하고, 몸통은 기본 자세 그대로 두었다. 그러자 앞에서 고생한 비틀림이 대부분 같이 사라졌다.
+    </p>
+    <p>
+      며칠 뒤 같은 병이 손에서 또 나왔다. "손목이 왜 꺾여 있나." 손 뼈의 첫 자식이 모델마다 다른 손가락(엄지 쪽)이라 손이 45° 꺾여 있었다.
+      Blender 로 마네킹 원본을 재 보니 같은 서기 동작에서 마네킹 손목은 5~11°, 우리 모델은 46~52°. 손은 <strong>두 방향으로</strong> 맞췄다.
+      손목에서 가운뎃손가락 뿌리로 가는 방향, 그리고 검지 뿌리에서 새끼 뿌리로 가는 손바닥 방향. 그러자 우리 모델도 5~11° 로 같아졌다.
+      주먹은 Cross Punch 첫 프레임(가장 꽉 쥔 주먹)의 손가락 모양을 떼어 와 싸움 동작 전부에 씌웠다.
+    </p>
+    <p>
+      동작은 결국 60개 넘게 받았다. 고르는 건 내가 했다. 후보를 번호 붙여 나란히 되풀이하는 페이지를 만들어 두고, "서서 A 연타 2번", "뒷구르기 2번"처럼 번호로 골랐다.
+      Mixamo 엔 <strong>낮은 발차기가 없다</strong>(가장 낮은 게 엉덩이 높이). 그래서 차는 다리 허벅지 회전을 40% 만 쓰고 정강이 · 발도 같이 돌려 다리를 통째로 낮췄다.
+      앉아서 치는 주먹도 없어서(474개를 찾아봤다) 낮은 잽 + 몸통 크로스를 다리째 썼다.
+      동작의 "맞는 순간"(손발이 가장 멀리 뻗은 프레임)이 게임 기술의 판정 시간에 오도록 앞뒤 구간을 따로 늘이고 줄였다. 실제로 잽은 주먹이 얼굴에 닿는 순간 멈춰서 확인했다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>경동맥 키스 — 손가락이 목에 닿게</h3>
+
+    <p>
+      나우아임영 도발은 실제 춤 영상(2.6초)을 DeepMotion 에 넣어 뽑았다. 손가락이 핵심이라 손가락 추적까지 켰다. 그런데 DeepMotion 마네킹과 우리 모델은 몸 두께가 달라서,
+      입술을 가리키는 순간 손가락 끝이 <strong>얼굴 속 5~8cm</strong>에 들어가 있었다. 동작을 그대로 쓰면 손이 몸에 파묻힌다.
+    </p>
+    <ol>
+      <li><strong>지점 정하기</strong> — 영상을 0.1초씩 넘겨 보며 순서를 적었다. 0.4~0.6초 목 왼쪽, 0.7~0.9 목 오른쪽, 1.0~1.2 입술 위, 1.4~ 팔 번쩍. 지점은 목 · 머리 뼈 기준으로 둔다(고개가 기울면 같이 따라가게).</li>
+      <li><strong>손가락 끝 IK</strong> — 검지 끝이 그 지점에 오도록 팔꿈치를 굽히고 어깨를 돌린다. 앞뒤 0.1초는 원래 동작과 섞는다.</li>
+      <li><strong>몸 덩어리</strong> — 배 · 가슴 · 목 · 머리를 타원 넷으로 잡고(모델 겉면을 재서), 손가락 마디 · 손목 · 팔뚝이 그 안에 들어가면 팔꿈치를 어깨-손 축으로 돌려 빼고, 그래도 안 빠지면 목표를 밖으로 민다.</li>
+      <li><strong>떨림 잡기</strong> — "팔이 렉 걸린 것처럼 지지직." 팔꿈치 각을 매 순간 따로 골라서 칸칸이 튀었다. 경기 시작 때 1/30초마다 각을 <strong>미리 계산해 표로</strong> 만들고(앞 칸 각에서 가까운 것부터 고르고 앞뒤를 고르게), 틀 때는 표에서 꺼내 IK 를 한 번만 한다. 계산은 0.3초 한 번.</li>
+    </ol>
+    <p>
+      확인은 슬로우 페이지로 했다. 정면 · 게임 각도 · 옆 세 방향을 0.05배속까지 늦추고 한 프레임씩 넘긴다. 내가 "0.25초 손목이 몸 안", "1.29초 손이 얼굴 관통"이라고 시간을 찍어 말하면 그 순간만 고쳤다.
+      마지막엔 1/60초마다 손 · 팔꿈치 · 손끝 흔들림이 원래 영상 동작 수준이고 몸 안으로 6mm 넘게 들어간 곳이 없는 걸 숫자로 봤다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>필살기 넷</h3>
+
+    <figure class="fig">
+      <img class="shot" src="supers.jpg" width="1640" height="782"
+           alt="필살기 네 장면, 모두 보라 · 초록 빛 격자 공간. 왼쪽 위는 나우아임영이 분홍 잔상을 남기며 KC 김하온을 치는 장면. 오른쪽 위는 KC 김하온이 나우아임영에게 연타를 넣고 불꽃이 튀며 5 HITS. 왼쪽 아래는 식케이가 '응석' 이라고 빨갛게 새겨진 거대한 돌을 던져 상대에게 맞히는 장면. 오른쪽 아래는 꿀벌 떼가 식케이 둘레를 날아다니며 12 HITS">
+      <figcaption>
+        나우아임영(경동맥 키스 → 연타, 분홍 잔상), KC 김하온(9연타 → 쓰러지면 yarr), 식케이('응석' 돌), 꿀벌 김하온(꿀벌 떼). 모두 같은 빛 격자 공간에서.
+      </figcaption>
+    </figure>
+
+    <p>
+      필살기는 D 한 번에 달려들어 닿으면 화면이 <strong>빛 격자 공간</strong>으로 바뀐다. 공간은 Blender 로 만들었지만 굽지 않았다. 바닥 격자 · 빛살 · 둘레 벽이 전부 스스로 빛나는 그림이라 계산할 빛이 없다.
+      시간은 노래 조각 길이에 묶었다. KC 김하온 7.0초, 나우아임영 9.1초, 식케이 5.7초. 꿀벌 김하온만 조각이 2초라 너무 짧아서 두 번 이어 틀었다.
+      카메라는 캐릭터 <strong>앞쪽 반원에서만</strong> 돈다. 뒤로 돌면 몸을 뚫고 지나가서다. 나우아임영은 얼굴 퀄리티가 아쉬워 2.8m 밖에서 멈추게 했다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="props.jpg" width="1542" height="512"
+           alt="GPT 이미지로 만든 소품 그림 두 장. 왼쪽은 날개를 편 꿀벌 사진 같은 그림, 오른쪽은 회색 화강암 덩어리에 빨갛게 '응석' 이 새겨진 그림">
+      <figcaption>
+        꿀벌과 응석 돌은 GPT 이미지 한 장 → Tripo. 꿀벌은 4천 삼각형 · 0.46MB 로, 돌은 8천 · 1.0MB 로 줄였다.
+      </figcaption>
+    </figure>
+
+    <p>
+      꿀벌은 처음에 다섯 마리가 화면 가장자리 오각별을 따라 팅팅 튕기게 했다. "너무 정직하게 튕겨서 이상하고 벌이 너무 크다." 그래서 바꿨다.
+      열 마리가 김하온 몸에서 쏟아져 나와 상대 둘레를 제멋대로 날고(목표 점이 0.18~0.53초마다 바뀐다), 0.22초마다 한 마리씩 몸을 꿰뚫고 지나가다, 마지막에 한꺼번에 날아들어 띄운다.
+      Tripo 꿀벌은 날개를 따로 움직일 수 없어서 몸을 빠르게 떠는 걸로 붕붕 느낌을 냈다. 식케이는 다섯째 연타에 상대가 3.3m 밀려나고, 오른손 위에서 돌이 생겨나며 커지다가 포물선으로 날아간다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>경기장 — 스크립트로 짓고, CPU 로 23분 굽기</h3>
+
+    <p>
+      경기장은 KCTAPE Vol.1 표지를 보고 Blender 스크립트로 지었다. 투우장 같은 원형, 모래 바닥, 철창 30기둥, 빨강 · 노랑 관중석 2층.
+      표지 바닥에 그어진 문양은 "그냥 별이 아니라 사진과 똑같이" 하고 싶었다. 사진 속 선마다 점을 찍고, 비스듬히 보여 타원인 큰 원을 원으로 펴서 바닥에 옮겼다. 손으로 그은 듯 살짝 흔들리게.
+      표지의 금색 조각상 자리엔 대신 디제잉 단을 세우고(단 · 스피커 · 턴테이블도 GPT 그림 → Tripo), 그 위에서 휘민이 춤춘다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="lightmap.jpg" width="720" height="720"
+           alt="경기장 빛 지도 그림. 위쪽과 오른쪽에는 관중석 · 벽 · 철창을 펼친 가는 띠들이 촘촘히 쌓여 있고, 왼쪽 아래에는 모래 바닥을 부채꼴로 자른 큰 조각 스물네 개가 흩어져 있다. 조각마다 그어진 문양이 보인다">
+      <figcaption>
+        구운 빛 지도(4096 → 줄인 것). 왼쪽 아래 부채꼴들이 모래 바닥, 나머지 띠가 관중석 · 벽 · 철창이다. 둥근 것을 통째로 펴면 속 빈 고리가 되어 자리를 다 버려서 24조각으로 잘랐다.
+      </figcaption>
+    </figure>
+
+    <p>
+      빛 굽기를 한 이유는 캐릭터 때문이다. 넷 다 검은 옷 · 검은 머리라 어두운 경기장에 묻혔다. 색을 바꾸지 말고 빛으로 풀고 싶었다.
+      경기장은 빛을 구워 조명 계산 없는 재질로 그리고, 캐릭터만 따로 실시간 조명을 받게 했다. 뒤 위에서 차가운 <strong>테두리 빛 4.5</strong>를 세게 줘서 윤곽이 배경에서 떨어져 보이게.
+    </p>
+    <ul>
+      <li><strong>CPU 로만</strong> — 이 노트북은 Blender 가 그래픽 카드를 못 써서 Cycles CPU 로 96샘플 23분. 코어 4개는 남겨 뒀다. 다 쓰면 굽는 동안 브라우저가 멈춘다.</li>
+      <li><strong>"빛만" 굽기</strong> — 색은 빼고 직접 · 간접 빛만 굽는다. 게임에서 바탕 그림 × 빛 지도. 그래서 모래 그림은 3m 마다 반복해도 그림자는 이어진다.</li>
+      <li><strong>자리 나누기</strong> — 모래 2.4 · 벽 1.7 · 관중석 0.4 · 지붕 0.2 가중치. 카메라가 보는 모래에 자리를 몰아줘서 모래는 1.3cm 에 한 점.</li>
+      <li><strong>노이즈</strong> — Blender 안에 든 OpenImageDenoise 를 파이썬에서 직접 불러 지웠다.</li>
+      <li><strong>Tripo 소품은 빼고</strong> — 디제잉 단 · 스피커는 잘게 쪼개진 면이라 펴면 섬이 1만 6천 개가 된다. 이건 실시간 조명으로.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>휘민 춤을 노래 박자에</h3>
+
+    <p>
+      휘민 춤은 실제로 이 배경음악(AH)에 춘 영상이다. 처음엔 춤이 제 시계로 돌아서 노래와 어긋났다. "실제로 이 노래에 춘 춤이니 박자가 맞아야지."
+      영상 소리와 노래를 겹쳐 맞춰 보니(교차상관) 영상은 노래 <strong>45.29초</strong>부터의 후렴이고, 같은 후렴이 100.15초에 또 나온다. 두 후렴 사이가 54.86초 = 128박이니 빠르기는 <strong>140 BPM</strong>.
+      이제 춤 시간은 지금 틀고 있는 배경음악 시간에서 계산한다. 후렴 두 번은 영상 그대로, 나머지 구간은 춤 앞 32박을 마디에 맞춰 되풀이. 소리 출력 지연만큼 빼는 것도 잊지 않았다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>컴퓨터 — NORMAL 과 HARD</h3>
+
+    <p>
+      밸런스는 손대지 않고 컴퓨터 머리만 둘로 나눴다. 지금 상태가 NORMAL, 더 이기기 어려운 게 HARD. 기술 · 데미지는 같다. 숫자를 표 하나에 모았다.
+    </p>
+
+    <table>
+      <tr><th></th><th>NORMAL</th><th>HARD</th></tr>
+      <tr><td>막기</td><td>47.5%</td><td>80%</td></tr>
+      <tr><td>하단 읽기 (앉아 막기)</td><td>55%</td><td>90%</td></tr>
+      <tr><td>반응</td><td>0.08~0.20초</td><td>0.04~0.11초</td></tr>
+      <tr><td>연타 이어 가기</td><td>55%, 최대 2번</td><td>85%, 최대 3번</td></tr>
+      <tr><td>쓰러지면 뒷구르기</td><td>45%</td><td>80%</td></tr>
+      <tr><td>헛친 빈틈에 반격</td><td>안 함</td><td>85%</td></tr>
+    </table>
+
+    <p>
+      HARD 의 핵심은 마지막 줄이다. 내 기술이 빗나가 빈틈이 생긴 순간 바로 때린다. 사람이 진짜 짜증 나는 건 막는 컴퓨터가 아니라 <strong>헛친 걸 벌주는 컴퓨터</strong>다.
+      시험은 컴퓨터끼리 붙였다. 사람 자리에 NORMAL 컴퓨터를 앉히고(가짜 키 입력으로) 상대 난이도만 바꿔 라운드를 돌렸다. 상대가 이긴 라운드 NORMAL 2/10 → HARD 8/12.
+      덤으로 컴퓨터끼리는 나우아임영 팀이 꽤 잘 이긴다는 것도 나왔다. 사람 손으로는 다를 수 있어서 그대로 뒀다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>가볍게 · 멈칫 없애기</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 220" role="img" aria-label="게임이 받는 양. 캐릭터 6명 21.0MB 에서 13.2MB, 동작 7.4MB 에서 2.0MB, 경기장 7.2MB 에서 5.3MB. 전체 약 40MB 에서 25.7MB, 요청 46개에서 25개">
+          <text class="d-t" x="16" y="24">받는 양 (MB) — 회색이 전, 노랑이 후</text>
+          <text class="d-t-s" x="16" y="62">캐릭터 6명</text>
+          <rect x="120" y="48" width="420" height="10" style="fill:#C9C9C2"/>
+          <rect x="120" y="60" width="264" height="10" style="fill:#FFD23F"/>
+          <text class="d-t-s" x="548" y="58">21.0</text>
+          <text class="d-t-s" x="392" y="70">13.2 — meshopt · 법선 그림 줄이기</text>
+          <text class="d-t-s" x="16" y="112">동작</text>
+          <rect x="120" y="98" width="148" height="10" style="fill:#C9C9C2"/>
+          <rect x="120" y="110" width="40" height="10" style="fill:#FFD23F"/>
+          <text class="d-t-s" x="276" y="108">7.4 (JSON 45개)</text>
+          <text class="d-t-s" x="168" y="120">2.0 — pack.bin 한 파일, 사원수 16비트</text>
+          <text class="d-t-s" x="16" y="162">경기장</text>
+          <rect x="120" y="148" width="144" height="10" style="fill:#C9C9C2"/>
+          <rect x="120" y="160" width="106" height="10" style="fill:#FFD23F"/>
+          <text class="d-t-s" x="272" y="158">7.2</text>
+          <text class="d-t-s" x="234" y="170">5.3 — 안 쓰는 법선 · UV 빼기</text>
+          <path class="d-dash" d="M16,190 H624"/>
+          <text class="d-t-s" x="320" y="210" text-anchor="middle">전체 약 40MB → 25.7MB · 요청 46개 → 25개 · 화면은 그대로</text>
+        </svg>
+      </div>
+      <p class="fig__hint">← 옆으로 밀어 보기 →</p>
+      <figcaption>
+        셋 다 "보이는 건 안 바뀐다"가 조건이었다. 메시는 손실 없는 압축, 경기장은 게임이 아예 안 읽는 데이터만 뺐다.
+      </figcaption>
+    </figure>
+
+    <p>
+      경기장 줄이기가 재미있었다. 경기장은 빛을 구워서 조명을 안 받는 재질로 그린다. 그러면 <strong>법선(면이 향한 방향)이 필요 없다</strong>. 법선 그림 · 안 쓰는 UV 까지 빼고, 남은 압축 바이트는 풀지 않고 그대로 옮겼다. 7.19 → 5.29MB, 화면은 같다.
+    </p>
+    <p>
+      렉은 평소 프레임이 아니라 <strong>처음 나오는 순간</strong>에 있었다. 한 프레임 계산 1ms + 그리기 3ms 로 평소엔 60fps 였는데, 팀 고르기 첫 화면 0.43초, 싸움 시작 0.17초, 첫 필살기 0.15초씩 멈칫했다.
+      그림을 그래픽 카드에 처음 올리기, 셰이더 처음 만들기, 인형 새로 만들기(필살기 잔상만 5개), 경동맥 키스 손가락 표 계산이 다 그 순간에 몰려 있었다.
+      그래서 다 받은 뒤 "준비하는 중" 동안 미리 데운다. 셰이더는 비동기로, 그림 · 인형은 한 프레임에 하나씩 나눠서(시작 화면이 안 멈추게). 인형은 모아 두었다 다시 쓴다. 이후 0.034초 넘는 프레임이 없다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>배포 — jsDelivr 가 403 을 줄 때</h3>
+
+    <pre><code>// boot.js — main.js 의 첫 import. 게임 코드는 "assets/..." 를 그대로 쓴다
+fetch = async (input, init) =&gt; {
+  let r = await realFetch(fix(input), init);          // jsDelivr @커밋 주소로
+  if (!r.ok &amp;&amp; fromCdn(input)) r = await realFetch(sameOnGangmini(input), init);  // 403 이면 원래 사이트에서
+  return countBytes(r);                                // 받은 바이트 → 막대
+};</code></pre>
+
+    <p>
+      GTA 처럼 무거운 파일은 처음부터 jsDelivr 로 받게 했다. 그런데 배포하고 보니 일부 파일이 <strong>403 "Package size exceeded the configured limit of 50 MB"</strong>로 떨어지고 로딩이 95% 에서 멈췄다.
+      사이트 저장소에 게임을 계속 쌓다 보니 저장소가 50MB 를 넘었고, jsDelivr 가 처음 받는 파일에 잠깐 거절을 준다. 몇 초 뒤엔 200 이 났다.
+      그래서 두 겹으로 막았다. 게임은 jsDelivr 가 실패하면 같은 경로를 gangmini.com 에서 다시 받고, 배포 스크립트는 올린 뒤 파일 25개를 <strong>200 이 날 때까지 미리 받아 둔다</strong>.
+    </p>
+    <p>
+      불러오기 막대도 고쳤다. 예전엔 캐릭터만 세서 경기장 · 소리를 받는 동안 막대가 멈춘 것처럼 보였다. 이제 fetch 를 감싸 받는 바이트를 다 센다.
+      three.js 의 파일 로더도 속으로 fetch 를 써서 같이 잡힌다. 빛 지도는 이미지 태그로 받던 걸 fetch 를 쓰는 로더로 바꿨다. 전체 크기는 파일 목록(manifest.json)에 미리 적어 둔다.
+      gangmini.com 은 JS 를 4시간 맡겨 두니 올릴 때마다 main.js 와 그 안의 import 에 같은 <code>?v=</code> 를 붙인다.
+    </p>
+    <p>
+      링크 미리보기 그림은 시작 화면을 <code>?og</code> 로 열어(조작법 · 음악 버튼 · 번개 숨김) 헤드리스 크롬으로 1200×630 을 찍었다. 그림을 바꾸면 보내는 링크 끝 <code>?s=</code> 를 올린다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="og.jpg" width="1200" height="630"
+           alt="링크 미리보기 그림. 붉은 폭발 배경에 왼쪽 식케이 · 나우아임영, 오른쪽 KC 김하온 · 꿀벌 김하온이 주먹을 들고 마주 서 있고, 가운데 은색 KC 와 빨간 대전 로고, 아래 노란 줄 '태그 교대 3D 대전 격투 · PC 게임', 비공식 팬 게임 표시">
+      <figcaption>
+        시작 화면 겸 링크 미리보기. 게임 모델을 파란 테두리 빛으로 찍은 그림이다. KC 김하온 얼굴이 원래와 다르다고 해서 고개 든 자세 · 카메라 쪽으로 튼 각도로 두 번 다시 찍었다.
+      </figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h3>홍보 — Tripo 생성 릴스와 댓글 DM</h3>
+    <p>
+      릴스는 두 개를 올린다. 첫 릴스엔 댓글 "응석" · "임영웅", 둘째엔 "응석" · "KC" · "Kc" · "kc"를 걸었다. 리틀리 DM 자동화가 <strong>게임 링크와 Tripo 초대 링크</strong> 두 버튼을 보내고, 댓글엔 노래 가사를 비튼 답글이 랜덤으로 달린다.
+      ("누가 너를 멋없다 말했는데 그게 너의 마음을 괴롭힐때면 나는 DM 보내드렸습니다~")
+      리틀리는 "다음에 올릴 게시물"로 미리 걸어 둘 수 있어서, 올리는 순간부터 바로 돈다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>저작권 · 실존 인물</h3>
+    <p>
+      실존 아티스트가 나오는 비공식 팬 게임이다. 비영리, 수익화는 안 한다. 시작 · 결과 화면에 "비공식 팬 게임"을 늘 띄운다.
+      오락실 대전 격투의 느낌(노란 체력바, 라운드 구슬, 필살기 때 격자 공간)만 빌렸고 다른 게임의 로고 · HUD 그림 · 글꼴 · 캐릭터는 따라 하지 않았다.
+      노래 조각은 내가 미리 잘라 둔 걸 mp3 로만 바꿨고(yarr 하나만 0.5초로 더 잘랐다), 메모에 있던 'ㅂㅅ' 은 화면에서 XX 로 바꿨다. 노래 · 효과음 · 재질 출처는 화면 대신 크레딧 파일에만 적었다. 권리자가 요청하면 바로 내린다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>남은 일</h3>
+    <ul>
+      <li>gangmini.com 목록에 정식으로 올리기 (지금은 숨은 주소)</li>
+      <li>휴대폰 — 지금은 'PC 에서 해 주세요' 안내만. 터치 버튼으로 한 번 해 볼 만하다</li>
+      <li>뒷구르기에서 일어날 때 발이 미끄러지는 것 (발 고정을 아직 안 했다)</li>
+      <li>컴퓨터끼리 붙였을 때 나우아임영 팀이 더 센 것 — 사람이 해 본 결과를 모아서 볼 것</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>정리</h3>
+
+    <table>
+      <tr><th>고른 것</th><th>한 줄 이유</th></tr>
+      <tr><td>단계를 나눠 한 단계씩</td><td>회색 인형에서 재미가 확인돼야 옷을 입힌다</td></tr>
+      <tr><td>Tripo 리토폴로지 그대로</td><td>관절 둘레 선을 세어 보니 이미 넉넉했다</td></tr>
+      <tr><td>잘못 붙은 가중치는 덩어리로 찾기</td><td>한 명 고치는 코드가 여섯 명을 다 검사한다</td></tr>
+      <tr><td>머리만 따로 뽑아 끼우기</td><td>온몸 한 번에는 얼굴에 해상도가 안 간다</td></tr>
+      <tr><td>동작은 델타로, 뼈 방향은 팔 · 다리만</td><td>자식이 여럿인 뼈는 "방향"이 없다</td></tr>
+      <tr><td>손은 두 방향으로 맞추기</td><td>첫 자식 하나로는 손바닥이 어디 보는지 모른다</td></tr>
+      <tr><td>손가락 IK 는 미리 표로</td><td>매 순간 고르면 칸칸이 튄다</td></tr>
+      <tr><td>경기장만 굽고 캐릭터는 실시간 + 테두리 빛</td><td>검은 옷을 색 대신 빛으로 띄운다</td></tr>
+      <tr><td>춤 시간 = 배경음악 시간</td><td>노래에 춘 춤은 노래 시계를 따라야 한다</td></tr>
+      <tr><td>HARD 는 헛친 빈틈을 벌준다</td><td>숫자만 올린 컴퓨터보다 사람이 더 어렵게 느낀다</td></tr>
+      <tr><td>jsDelivr 가 실패하면 원래 사이트로</td><td>무료 CDN 은 언젠가 한 번은 거절한다</td></tr>
+    </table>
+
+    <p>
+      격투 게임은 카메라가 사람에게 붙어 있어서 몸의 작은 어긋남이 다 보인다. 그래서 이번 일주일은 거의 "몸 보는 눈"이었다.
+      내가 한 말은 대부분 한 줄이었다. "허리가 꺾여 보여", "상체랑 하체가 분리된 것 같아", "손목이 왜 꺾여 있어", "팔이 렉 걸린 것처럼 지지직".
+      원인을 찾는 건 AI 가 했고, 무엇이 이상한지 보는 건 내가 했다. 원인이 나오면 늘 생각보다 단순했다. 골반은 자식이 셋이라서, 손은 첫 자식이 엄지라서.
+      그 단순한 한 줄에 닿기까지 서기 동작을 세 번 바꾼 게, 이번에 남은 가장 큰 배움이다.
+    </p>
+
+    <aside class="rel">
+      <p class="rel__head">이어서 적을 것</p>
+      <ul>
+        <li><a href="/notes/gta-busan/">GTA in Busan with 정상수</a> — 바로 앞 게임. 광안리 오픈월드, 조명 굽기와 jsDelivr 를 처음부터 쓴 곳</li>
+        <li><a href="/notes/pov-tag/">POV 술래잡기</a> — Mixamo 동작 옮겨 붙이기와 "34% 멈춤"을 처음 겪은 게임</li>
+        <li>리타게팅 따로 정리 — 뼈 방향 맞추기, 델타, 손 두 방향</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> gangmin</p>
+  </footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

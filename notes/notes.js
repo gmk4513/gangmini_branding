@@ -26,6 +26,16 @@ const CATS = [
 const NOTES = [
 
   {
+    slug: "kc-daejeon",
+    title: "KC대전 — 나우아임영 vs 김하온, 태그 교대 3D 대전 격투",
+    desc: "KC 멤버 넷이 둘씩 태그 교대로 싸운다. 3면도에서 뽑은 Tripo 모델 여섯, 골반이 120° 돌아가던 Mixamo 동작 옮기기, 얼굴 속으로 들어가던 경동맥 키스 손가락, CPU 로 23분 구운 경기장, 노래 박자에 묶은 휘민 춤, NORMAL · HARD 컴퓨터, jsDelivr 403 까지.",
+    date: "2026-12-13",
+    cat: "stack",
+    tags: ["Three.js", "WebGL", "Tripo", "Mixamo", "DeepMotion", "리타게팅", "IK", "Blender", "조명 굽기", "meshopt", "게임 AI", "Web Audio API", "jsDelivr", "Cloudflare Pages", "리틀리"],
+    mine: true,
+  },
+
+  {
     slug: "gta-busan",
     title: "GTA in Busan with 정상수 — 노을 지는 광안리를 누비는 3D 오픈월드",
     desc: "래퍼 정상수가 노을 진 광안리를 누빈다. Blender 스크립트로 지은 휜 해변과 광안대교, 세 번에 나눠 구운 조명, 문을 떼어 여는 차와 바퀴 네 점 서스펜션, 수배 별과 테이저건, 영상에서 뽑은 춤, 소리 시계로 맞춘 대사, 처음부터 jsDelivr 로 받는 63MB 까지.",
