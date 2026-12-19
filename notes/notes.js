@@ -26,6 +26,16 @@ const CATS = [
 const NOTES = [
 
   {
+    slug: "home-alone-winter",
+    title: "나 홀로 집에 · 겨울밤 — 케빈이 되어 도둑 둘을 골탕 먹이는 3D 게임",
+    desc: "크리스마스 밤, 해리와 마브를 함정 · 눈뭉치 · 공기총으로 골탕 먹인다. ChatGPT 로 세운 4.0 을 Claude Code 로 옮겨 렉을 반으로, Mixamo 동작 옮기기, 계단 구멍 순간이동, 꿈틀대던 말리 아저씨, 강체로 넘어지는 사다리, 받은 만큼 차는 로딩 막대, 게임 코드까지 jsDelivr 로.",
+    date: "2026-12-20",
+    cat: "stack",
+    tags: ["Three.js", "WebGL", "ChatGPT", "Claude Code", "Blender", "조명 굽기", "Tripo", "Mixamo", "리타게팅", "IK", "강체 물리", "길찾기", "성능 최적화", "esbuild", "jsDelivr", "Cloudflare Pages", "리틀리"],
+    mine: true,
+  },
+
+  {
     slug: "kc-daejeon",
     title: "KC대전 — 나우아임영 vs 김하온, 태그 교대 3D 대전 격투",
     desc: "KC 멤버 넷이 둘씩 태그 교대로 싸운다. 3면도에서 뽑은 Tripo 모델 여섯, 골반이 120° 돌아가던 Mixamo 동작 옮기기, 얼굴 속으로 들어가던 경동맥 키스 손가락, CPU 로 23분 구운 경기장, 노래 박자에 묶은 휘민 춤, NORMAL · HARD 컴퓨터, jsDelivr 403 까지.",

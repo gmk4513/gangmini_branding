@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>나 홀로 집에 · 겨울밤 — 케빈이 되어 도둑 둘을 골탕 먹이는 3D 게임 · gangmin</title>
+<meta name="description" content="크리스마스 밤, 케빈이 되어 집에 쳐들어온 해리와 마브를 함정 · 눈뭉치 · 공기총으로 골탕 먹이는 3D 팬 게임. ChatGPT 로 만든 4.0 을 Claude Code 로 옮겨 렉을 반으로 줄이고, Mixamo 동작 옮기기, 계단 구멍 순간이동, 꿈틀대던 말리 아저씨, 강체로 넘어지는 사다리, 받은 용량으로 차는 로딩 막대, jsDelivr 배포까지.">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gangmin">
+<meta property="og:title" content="나 홀로 집에 · 겨울밤 — 케빈이 되어 도둑 둘을 골탕 먹이는 3D 게임">
+<meta property="og:description" content="ChatGPT 로 시작해 Claude Code 로 끝낸 일주일. 렉 정리, Mixamo 동작, 함정 15가지, 삽 든 말리 아저씨, 로딩 막대와 배포 기록.">
+<meta property="og:url" content="https://gangmini.com/notes/home-alone-winter/">
+<meta property="og:image" content="https://gangmini.com/notes/home-alone-winter/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E0452B'/></svg>">
+<!-- ?v= 는 캐시 깨기용이다. Cloudflare Pages 는 js·css 에 max-age=14400(4시간) 을
+     붙인다. 고쳐서 배포했으면 이 숫자를 함께 올려야 새 파일을 받아 간다. -->
+<link rel="stylesheet" href="../../style.css?v=20261002b">
+<link rel="stylesheet" href="../note.css?v=20261028">
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="back" href="/notes/">← 기록</a>
+    <p class="eyebrow">STACK</p>
+    <h2 class="masthead__title">나 홀로 집에 · 겨울밤<br>— 케빈이 되어 도둑 둘을 골탕 먹이는 3D 게임</h2>
+    <div class="doc__meta">
+      <span class="badge-mine">내 프로젝트</span>
+      <span class="tag">스택</span>
+      <span class="tag">Three.js</span>
+      <span class="tag">WebGL</span>
+      <span class="tag">ChatGPT</span>
+      <span class="tag">Claude Code</span>
+      <span class="tag">Blender</span>
+      <span class="tag">조명 굽기</span>
+      <span class="tag">Tripo</span>
+      <span class="tag">Mixamo</span>
+      <span class="tag">리타게팅</span>
+      <span class="tag">IK</span>
+      <span class="tag">강체 물리</span>
+      <span class="tag">길찾기</span>
+      <span class="tag">성능 최적화</span>
+      <span class="tag">esbuild</span>
+      <span class="tag">jsDelivr</span>
+      <span class="tag">Cloudflare Pages</span>
+      <span class="tag">리틀리</span>
+      <time class="note__date">2026.12.20</time>
+    </div>
+  </header>
+
+  <main class="doc">
+
+    <p>
+      크리스마스라서 영화 「나 홀로 집에」를 게임으로 만들었다. 내가 케빈이다. 크리스마스 밤에 해리와 마브가 집에 쳐들어오고, 나는 집 안을 뛰어다니며
+      장난감 자동차를 깔고, 현관 계단에 물을 부어 얼리고, 계단 위에서 페인트통을 떨어뜨리고, 공기총을 쏜다.
+      1층 빨간 전화기로 옆집 <strong>말리 아저씨</strong>를 부르면 5분 뒤 삽을 들고 와서 도둑들 등 뒤로 몰래 다가가 한 방에 쓰러뜨린다. 그때까지 잡히지 않고 버티면 이긴다.
+    </p>
+    <p>
+      비공식 팬 게임이다. 12월 14일 월요일에 메모 한 장으로 시작했고 18일에 배포, 20일에 릴스를 올렸다.
+      이번엔 처음으로 <strong>두 AI 를 이어서</strong> 썼다. 앞의 이틀은 ChatGPT(Astra)로 1.0 → 4.0 까지 뼈대를 세웠고,
+      4.0 소스를 받아 저장소를 만든 뒤부터는 Claude Code 로 고쳤다. 그 뒤로 커밋이 52개, 내가 보낸 요청이 스무 번이다.
+      이 글은 어디서 막혔고 어떻게 풀었는지를 적는다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="screens.jpg" width="1640" height="926"
+           alt="네 장. 왼쪽 위는 시작 화면으로 눈 내리는 밤에 전구를 두른 벽돌집, 왼쪽에 초록 Home 빨강 Alone 로고와 게임 시작 버튼. 오른쪽 위는 1층 거실에서 빨간 니트를 입은 케빈이 눈뭉치 세 개를 들고 있다. 왼쪽 아래는 계단 홀에서 검은 코트의 말리 아저씨가 회색 코트 도둑의 등 뒤에서 삽을 내려치는 순간. 오른쪽 아래는 다락방 창문에서 케빈이 집라인 바에 매달려 나무집으로 떠나는 장면">
+      <figcaption>
+        시작 화면, 눈뭉치 든 케빈, 도둑 등 뒤에서 삽을 내려치는 말리 아저씨, 다락방 창문에서 집라인으로 탈출.
+      </figcaption>
+    </figure>
+
+    <!-- ============================================================ -->
+    <h3>한눈에 보는 구조</h3>
+
+    <p>
+      게임은 전부 방문자 브라우저에서 돈다. 도둑 길찾기, 함정 판정, 말리 아저씨, 사다리 물리, 소리까지. 서버가 하는 일은 지난 게임들처럼 둘뿐이다.
+      시작 화면 한 장(index.html 127KB)을 주는 것은 Cloudflare Pages, <strong>게임 코드와 무거운 파일 52.9MB</strong>를 주는 것은 jsDelivr 다.
+      휴대폰으로 열면 게임 파일을 하나도 받지 않고 'PC 전용' 안내만 보여 준다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 660 520" role="img" aria-label="위 줄: 인스타 릴스에 댓글 케빈, 크리스마스, kevin, christmas 를 달면 리틀리 DM 자동화가 게임 링크와 Tripo 초대 링크 두 버튼을 보낸다. 링크를 열면 휴대폰은 PC 전용 안내만 보고 끝나고, PC 브라우저는 gangmini.com 에서 시작 화면 index.html 을, jsDelivr 에서 game.js 와 data 52.9MB 를 받는다. jsDelivr 가 실패하면 같은 파일을 gangmini.com 에서 다시 받는다. 아래: ChatGPT Astra 가 만든 4.0, Claude Code 로 고친 src 31개 파일, Blender, Tripo, Mixamo 가 게임 저장소로 들어가고 build.mjs 와 optimize 가 dist 를 만들면 export_site.py 가 사이트 저장소에 올리고 Pages 와 jsDelivr 가 같은 커밋을 내보낸다">
+          <defs><marker id="ha1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+
+          <rect class="d-box" x="10" y="20" width="112" height="60" rx="4"/>
+          <text class="d-t" x="66" y="45" text-anchor="middle">인스타 릴스</text>
+          <text class="d-t-s" x="66" y="63" text-anchor="middle">플레이 영상</text>
+          <rect class="d-box" x="140" y="20" width="132" height="60" rx="4"/>
+          <text class="d-t" x="206" y="45" text-anchor="middle">댓글 "케빈"</text>
+          <text class="d-t-s" x="206" y="63" text-anchor="middle">크리스마스 · kevin …</text>
+          <rect class="d-box" x="290" y="20" width="140" height="60" rx="4"/>
+          <text class="d-t" x="360" y="45" text-anchor="middle">리틀리 DM 자동화</text>
+          <text class="d-t-s" x="360" y="63" text-anchor="middle">게임 · Tripo 버튼 둘</text>
+          <path class="d-line" d="M122,50 H138" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M272,50 H288" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M430,50 H474" marker-end="url(#ha1)"/>
+
+          <rect class="d-box" x="290" y="104" width="140" height="48" rx="4"/>
+          <text class="d-t" x="360" y="124" text-anchor="middle">휴대폰 · 태블릿</text>
+          <text class="d-t-s" x="360" y="141" text-anchor="middle">'PC 전용' 안내 · 0MB</text>
+          <path class="d-dash" d="M476,96 C450,110 446,120 432,126" marker-end="url(#ha1)"/>
+
+          <rect class="d-box-m" x="476" y="20" width="174" height="290" rx="4"/>
+          <text class="d-t" x="563" y="44" text-anchor="middle">PC 브라우저</text>
+          <text class="d-t-s" x="563" y="62" text-anchor="middle">Chrome · Edge</text>
+          <text class="d-t-m" x="563" y="90" text-anchor="middle">index.html</text>
+          <text class="d-t-s" x="563" y="106" text-anchor="middle">시작 화면 · 로딩 막대 · 글꼴</text>
+          <text class="d-t-m" x="563" y="134" text-anchor="middle">game.js (Three.js)</text>
+          <text class="d-t-s" x="563" y="150" text-anchor="middle">집 · 사람 · 동작 · IK</text>
+          <text class="d-t-s" x="563" y="166" text-anchor="middle">도둑 길찾기 · 함정 판정</text>
+          <text class="d-t-s" x="563" y="182" text-anchor="middle">말리 아저씨 · 사다리 강체</text>
+          <text class="d-t-m" x="563" y="210" text-anchor="middle">Web Audio</text>
+          <text class="d-t-s" x="563" y="226" text-anchor="middle">효과음 · 도둑 목소리 · 브금</text>
+          <text class="d-t-m" x="563" y="254" text-anchor="middle">LOADBAR</text>
+          <text class="d-t-s" x="563" y="270" text-anchor="middle">받은 바이트를 세는 fetch</text>
+          <text class="d-t-s" x="563" y="286" text-anchor="middle">실패하면 원래 사이트로</text>
+
+          <rect class="d-box" x="290" y="180" width="140" height="52" rx="4"/>
+          <text class="d-t" x="360" y="201" text-anchor="middle">gangmini.com</text>
+          <text class="d-t-s" x="360" y="219" text-anchor="middle">Pages · index · og.jpg</text>
+          <rect class="d-box" x="290" y="250" width="140" height="60" rx="4"/>
+          <text class="d-t" x="360" y="272" text-anchor="middle">jsDelivr</text>
+          <text class="d-t-s" x="360" y="290" text-anchor="middle">game.js 3.9MB</text>
+          <text class="d-t-s" x="360" y="304" text-anchor="middle">data 49MB · 커밋 고정</text>
+          <path class="d-line" d="M430,206 H474" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M430,280 H474" marker-end="url(#ha1)"/>
+          <path class="d-dash" d="M360,250 V234"/>
+          <text class="d-t-s" x="372" y="245">403 이면 ↑</text>
+
+          <line class="d-dash" x1="10" y1="336" x2="650" y2="336"/>
+          <text class="d-t-s" x="10" y="356">만드는 쪽 (내 컴퓨터)</text>
+
+          <rect class="d-box" x="10" y="368" width="118" height="56" rx="4"/>
+          <text class="d-t" x="69" y="390" text-anchor="middle">ChatGPT Astra</text>
+          <text class="d-t-s" x="69" y="408" text-anchor="middle">1.0 → 4.0 뼈대</text>
+          <rect class="d-box-m" x="10" y="436" width="118" height="56" rx="4"/>
+          <text class="d-t" x="69" y="458" text-anchor="middle">Claude Code</text>
+          <text class="d-t-s" x="69" y="476" text-anchor="middle">4.1 ~ 배포까지</text>
+          <rect class="d-box" x="146" y="368" width="118" height="124" rx="4"/>
+          <text class="d-t" x="205" y="392" text-anchor="middle">재료</text>
+          <text class="d-t-s" x="205" y="414" text-anchor="middle">Blender · Cycles 굽기</text>
+          <text class="d-t-s" x="205" y="432" text-anchor="middle">Tripo 캐릭터 · 소품</text>
+          <text class="d-t-s" x="205" y="450" text-anchor="middle">Mixamo 동작</text>
+          <text class="d-t-s" x="205" y="468" text-anchor="middle">Mixkit · 목소리 · 브금</text>
+          <rect class="d-box" x="290" y="368" width="140" height="124" rx="4"/>
+          <text class="d-t" x="360" y="392" text-anchor="middle">게임 저장소</text>
+          <text class="d-t-m" x="360" y="414" text-anchor="middle">src/*.js 31개</text>
+          <text class="d-t-m" x="360" y="432" text-anchor="middle">raw/data → dist/data</text>
+          <text class="d-t-m" x="360" y="450" text-anchor="middle">build.mjs (esbuild)</text>
+          <text class="d-t-s" x="360" y="470" text-anchor="middle">npm test 로직 시험 9개</text>
+          <rect class="d-box" x="476" y="400" width="174" height="64" rx="4"/>
+          <text class="d-t-m" x="563" y="424" text-anchor="middle">export_site.py --publish</text>
+          <text class="d-t-s" x="563" y="444" text-anchor="middle">사이트 저장소에 커밋 두 번</text>
+          <path class="d-line" d="M128,396 H144" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M128,464 H144" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M264,430 H288" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M430,430 H474" marker-end="url(#ha1)"/>
+          <path class="d-line" d="M563,400 V312" marker-end="url(#ha1)"/>
+          <text class="d-t-s" x="572" y="360">git push</text>
+        </svg>
+      </div>
+    </figure>
+
+    <ul>
+      <li><strong>Three.js</strong> (0.180) — 빌드 없이 쓰던 지난 게임들과 달리 이번엔 <code>src/*.js</code> 31개를 번호 순으로 이어 붙여 <strong>esbuild</strong> 로 묶는다. ChatGPT 가 넘겨준 구조가 원래 그랬고, 파일들이 한 스코프를 같이 쓴다.</li>
+      <li><strong>Blender</strong> — 집 전체를 짓고 Cycles 로 빛을 3072×3072 한 장에 구웠다. 게임은 이 그림을 두 번째 UV 로 덮는다.</li>
+      <li><strong>Tripo</strong> — 3면도로 사람 여섯, 글로 공기총 · 화염방사기 · 냄비 · 함정 소품 등. <strong>Mixamo</strong> — 걷기 · 달리기 · 점프 · 사다리 · 던지기 · 조준 · 발차기 · 바 잡기 · 대검 걷기 · 대검 내려치기.</li>
+      <li><strong>Python · Node 도구</strong> — 그림 압축(optimize-assets.py), 효과음 · 목소리 자르기(pack-sfx · pack-voice), FBX → GLB(Blender 백그라운드), 동작 옮기기(packMixamo.cjs), 사이트 올리기(export_site.py).</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>일주일 — 기본 도형에서 구운 집까지</h3>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 660 230" role="img" aria-label="12월 14일 월요일부터 20일 일요일까지의 타임라인. 14일 ChatGPT 1.0 기본 도형, 실사로 다시 요청, 2.0 Blender 와 Tripo 소품 10종과 조명 굽기, 3면도 여섯 장. 15일 4.0 을 받아 저장소를 만들고 Claude Code 로 렉 정리 4.1, Mixamo 동작, 무기. 16일 함정과 소리, 도둑 목소리, 순간이동과 깜빡임. 17일 경찰 대신 말리 아저씨, 집라인, 사다리 차기. 18일 강체 사다리, 로딩 막대, 인트로, 배포. 20일 릴스와 리틀리">
+          <line class="d-line" x1="20" y1="70" x2="640" y2="70"/>
+          <g>
+            <circle cx="40" cy="70" r="6" fill="#1A1D18"/>
+            <text class="d-t" x="40" y="50" text-anchor="middle">12.14 월</text>
+            <text class="d-t-s" x="40" y="96" text-anchor="middle">ChatGPT 1.0</text>
+            <text class="d-t-s" x="40" y="112" text-anchor="middle">기본 도형</text>
+            <text class="d-t-s" x="40" y="128" text-anchor="middle">→ 2.0 Blender</text>
+            <text class="d-t-s" x="40" y="144" text-anchor="middle">Tripo · 굽기</text>
+            <text class="d-t-s" x="40" y="160" text-anchor="middle">→ 3면도 6장</text>
+          </g>
+          <g>
+            <circle cx="150" cy="70" r="6" fill="#E0452B"/>
+            <text class="d-t" x="150" y="50" text-anchor="middle">12.15 화</text>
+            <text class="d-t-s" x="150" y="96" text-anchor="middle">4.0 → 저장소</text>
+            <text class="d-t-s" x="150" y="112" text-anchor="middle">Claude Code 시작</text>
+            <text class="d-t-s" x="150" y="128" text-anchor="middle">렉 정리 4.1</text>
+            <text class="d-t-s" x="150" y="144" text-anchor="middle">Mixamo · 무기</text>
+            <text class="d-t-s" x="150" y="160" text-anchor="middle">커밋 18</text>
+          </g>
+          <g>
+            <circle cx="270" cy="70" r="6" fill="#E0452B"/>
+            <text class="d-t" x="270" y="50" text-anchor="middle">12.16 수</text>
+            <text class="d-t-s" x="270" y="96" text-anchor="middle">조준 · 조준경</text>
+            <text class="d-t-s" x="270" y="112" text-anchor="middle">비둘기 · 목소리</text>
+            <text class="d-t-s" x="270" y="128" text-anchor="middle">순간이동 · 깜빡임</text>
+            <text class="d-t-s" x="270" y="144" text-anchor="middle">브금</text>
+            <text class="d-t-s" x="270" y="160" text-anchor="middle">커밋 17</text>
+          </g>
+          <g>
+            <circle cx="390" cy="70" r="6" fill="#E0452B"/>
+            <text class="d-t" x="390" y="50" text-anchor="middle">12.17 목</text>
+            <text class="d-t-s" x="390" y="96" text-anchor="middle">경찰 → 말리</text>
+            <text class="d-t-s" x="390" y="112" text-anchor="middle">집라인 매달리기</text>
+            <text class="d-t-s" x="390" y="128" text-anchor="middle">사다리 차기</text>
+            <text class="d-t-s" x="390" y="144" text-anchor="middle">커밋 4</text>
+          </g>
+          <g>
+            <circle cx="510" cy="70" r="6" fill="#E0452B"/>
+            <text class="d-t" x="510" y="50" text-anchor="middle">12.18 금</text>
+            <text class="d-t-s" x="510" y="96" text-anchor="middle">강체 사다리</text>
+            <text class="d-t-s" x="510" y="112" text-anchor="middle">로딩 막대 · 인트로</text>
+            <text class="d-t-s" x="510" y="128" text-anchor="middle">배포 · 휴대폰 안내</text>
+            <text class="d-t-s" x="510" y="144" text-anchor="middle">리틀리</text>
+            <text class="d-t-s" x="510" y="160" text-anchor="middle">커밋 11</text>
+          </g>
+          <g>
+            <circle cx="620" cy="70" r="6" fill="#1A1D18"/>
+            <text class="d-t" x="620" y="50" text-anchor="middle">12.20</text>
+            <text class="d-t-s" x="620" y="96" text-anchor="middle">릴스</text>
+            <text class="d-t-s" x="620" y="112" text-anchor="middle">README</text>
+            <text class="d-t-s" x="620" y="128" text-anchor="middle">이 글</text>
+          </g>
+          <rect x="20" y="186" width="96" height="10" fill="#1A1D18" opacity="0.75"/>
+          <text class="d-t-s" x="20" y="214">ChatGPT (Astra 6.3)</text>
+          <rect x="116" y="186" width="524" height="10" fill="#E0452B" opacity="0.75"/>
+          <text class="d-t-s" x="260" y="214">Claude Code — 요청 20번, 커밋 52개</text>
+        </svg>
+      </div>
+    </figure>
+
+    <p>
+      시작은 늘 하던 대로 메모였다. "영화 속 집을 사실적으로 똑같이, Blender 와 Tripo 로. 케빈 하나, 도둑 둘, 밖에서 눈 치우는 아저씨.
+      장난감 차 깔기, 유리 장식, 계단에 물, 뜨거운 문손잡이, 거미, 2층 창문에서 나무집까지 집라인, 본드, 줄에 매달린 페인트통, 공기총 3발, 화염방사기.
+      전화기로 신고하면 5분 안에 경찰이 와서 잡아간다." 여기에 영화 장면 사진과 영상을 같이 줬다.
+    </p>
+    <p>
+      첫 결과(1.0)는 기능은 다 있었는데 <strong>전부 기본 도형</strong>이었다. 케빈은 상자를 쌓은 인형이었고 벽지는 코드로 그린 반복 무늬, 그림자는 반투명 판이었다.
+      나는 "영화인지 게임인지 싶을 정도로"를 원했다. 그래서 다시 말했다. 캐릭터는 내가 3면도를 줄 테니 Tripo 로, 맵은 Tripo 로 소품을 만들고 Blender 로 배치하고 조명까지 구워서.
+      ChatGPT 는 처음부터 우선순위를 잘못 잡았다고 인정했다. 실행 성능을 먼저 생각해서 그래픽을 프로토타입 수준으로 타협했다는 것이다.
+      2.0 에서 Tripo 소품 10종, 실물 사진 재질, Blender Cycles 굽기가 들어갔고, 그림자가 뭉개져서 조명 그림을 2048 에서 3072 로 키워 다시 구웠다.
+    </p>
+
+    <figure class="fig">
+      <img class="shot" src="evolve.jpg" width="1128" height="638"
+           alt="네 장. 위 두 장은 ChatGPT 1.0 의 시작 화면과 계단 홀로, 케빈이 단순한 블록 인형이고 바닥 무늬가 반복된다. 아래 두 장은 2.0 에서 Blender 로 구운 거실(트리 · 초록 가죽 소파 · 붉은 벽돌)과 전구를 두른 집 정면 렌더">
+      <figcaption>
+        위: 1.0 (기본 도형 · 상자 케빈). 아래: 2.0 에서 Blender 로 구운 거실과 집 정면. ChatGPT 대화 화면에서 잘라 온 거라 작다.
+      </figcaption>
+    </figure>
+
+    <p>
+      3.0 · 4.0 에서 3면도 여섯 장으로 사람을 바꾸고 점프, 가구 짚고 오르기, 나무집에서 가위로 집라인 줄 끊기, 녹음 효과음이 들어갔다.
+      여기까지가 ChatGPT 다. 결과물은 좋아졌는데 <strong>87MB 에 실내 30fps, 마당 17fps</strong> 였고, 고칠 게 계속 생겼다.
+      4.0 소스를 받아 GitHub 비공개 저장소를 만들고, 그 뒤로는 Claude Code 에서 한 가지씩 고쳤다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>캐릭터 — 3면도 여섯 장</h3>
+
+    <figure class="fig">
+      <img class="shot" src="sheets.jpg" width="1636" height="728"
+           alt="여섯 장의 A자 3면도(정면 · 옆 · 뒤). 위 줄: 빨간 니트와 갈색 바지의 케빈, 털모자와 베이지 패딩에 빨간 목도리를 한 겨울 케빈, 털모자와 회색 코트의 해리. 아래 줄: 긴 갈색 코트의 마브, 검은 코트를 입은 백발의 말리 아저씨, 빨간 망토와 모자를 쓴 비둘기 아줌마">
+      <figcaption>
+        GPT 이미지로 뽑은 A자 3면도. 케빈 둘(숫자 1 · 2 로 갈아입는다), 해리, 마브, 말리 아저씨, 비둘기 아줌마.
+      </figcaption>
+    </figure>
+
+    <p>
+      지난 게임들과 같은 길이다. A자 3면도를 세 각도로 잘라 Tripo 에 넣고, 모델 · 뼈대를 받는다. 케빈은 빨간 니트와 겨울 외투 두 벌이라 숫자 1 · 2 로 갈아입는다.
+      비둘기 아줌마는 원래 배경이었는데, 옆에 모이 봉지를 놓고 도둑에게 던지면 <strong>비둘기 다섯 마리가 날아가 머리 주위를 빙빙 돌다 덮치게</strong> 만들었다. 이 게임에서 제일 웃긴 함정이 됐다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>렉 정리 — 화면은 그대로, 렉만 반으로</h3>
+
+    <p>
+      Claude Code 에게 처음 맡긴 일이 이거였다. 조건은 하나, <strong>디자인은 지금과 똑같이</strong>. 그래서 고치기 전에 둘러보기 시점 30곳을 찍어 두고, 고친 뒤 같은 곳을 다시 찍어 픽셀을 비교했다.
+      원인은 네 가지였다.
+    </p>
+    <ul>
+      <li><strong>샹들리에 유리</strong> — 빛이 통과하는(transmission) 재질 하나 때문에 매 프레임 장면 전체를 한 번 더 그리고 있었다. 같은 모습의 일반 유리로.</li>
+      <li><strong>젖은 도로 반사</strong> — 반사에 비칠 리 없는 집 안 · 지하실까지 반사용으로 또 그렸다. 빼고, 카메라가 거의 안 움직이면 2프레임에 한 번만.</li>
+      <li><strong>메시 1,500개</strong> — 가로수 · 덤불처럼 같은 모양은 구역별로 묶어(인스턴싱) 한 번에, 문 장식 조각은 재질별로 합침. 계단 홀 그리기 횟수 906 → 309.</li>
+      <li><strong>첫 진입 멈춤</strong> — 지하실에 처음 들어가면 2.3초 멈췄다. 조명이 켜진 · 꺼진 두 경우의 셰이더를 로딩 때 미리 컴파일.</li>
+    </ul>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 640 220" role="img" aria-label="Iris Xe 노트북 둘러보기 기준 초당 프레임. 계단 홀 33 에서 54, 2층 복도 30 에서 50, 버즈의 방 34 에서 56, 다락방 38 에서 60. 자료 용량 87MB 에서 44MB">
+          <text class="d-t" x="10" y="20">초당 프레임 (Iris Xe 노트북, 1920×912)</text>
+          <g>
+            <text class="d-t-s" x="10" y="54">계단 홀</text>
+            <rect x="90" y="42" width="165" height="12" fill="#1A1D18" opacity="0.35"/>
+            <rect x="90" y="56" width="270" height="12" fill="#E0452B"/>
+            <text class="d-t-m" x="260" y="52">33</text><text class="d-t-m" x="365" y="66">54</text>
+          </g>
+          <g>
+            <text class="d-t-s" x="10" y="94">2층 복도</text>
+            <rect x="90" y="82" width="150" height="12" fill="#1A1D18" opacity="0.35"/>
+            <rect x="90" y="96" width="250" height="12" fill="#E0452B"/>
+            <text class="d-t-m" x="245" y="92">30</text><text class="d-t-m" x="345" y="106">50</text>
+          </g>
+          <g>
+            <text class="d-t-s" x="10" y="134">버즈의 방</text>
+            <rect x="90" y="122" width="170" height="12" fill="#1A1D18" opacity="0.35"/>
+            <rect x="90" y="136" width="280" height="12" fill="#E0452B"/>
+            <text class="d-t-m" x="265" y="132">34</text><text class="d-t-m" x="375" y="146">56</text>
+          </g>
+          <g>
+            <text class="d-t-s" x="10" y="174">다락방</text>
+            <rect x="90" y="162" width="190" height="12" fill="#1A1D18" opacity="0.35"/>
+            <rect x="90" y="176" width="300" height="12" fill="#E0452B"/>
+            <text class="d-t-m" x="285" y="172">38</text><text class="d-t-m" x="395" y="186">60</text>
+          </g>
+          <rect x="450" y="60" width="12" height="12" fill="#1A1D18" opacity="0.35"/><text class="d-t-s" x="468" y="70">4.0 (ChatGPT)</text>
+          <rect x="450" y="82" width="12" height="12" fill="#E0452B"/><text class="d-t-s" x="468" y="92">4.1 (렉 정리)</text>
+          <text class="d-t-s" x="450" y="126">자료 87MB → 44MB</text>
+          <text class="d-t-s" x="450" y="144">지하실 첫 진입 2.3초 → 0</text>
+          <text class="d-t-s" x="450" y="162">바뀐 픽셀 0.35% 이하</text>
+        </svg>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <img class="shot" src="perf.jpg" width="1640" height="355"
+           alt="계단 홀 세 장. 왼쪽 수정 전, 가운데 수정 후로 눈으로는 똑같다. 오른쪽은 바뀐 픽셀을 빨갛게 6배 강조한 그림으로 카펫 무늬에 점처럼 흩어져 있다. 위에 바뀐 픽셀 0.05%, 그리기 횟수 906 → 309">
+      <figcaption>
+        계단 홀 수정 전 · 후. 바뀐 픽셀 0.05%(오른쪽, 6배 강조), 그리기 횟수 906 → 309. 30곳 모두 이렇게 비교했다.
+      </figcaption>
+    </figure>
+
+    <p>
+      용량은 모양은 그대로 두고 그림만 화질 높은 WebP 로 다시 저장해서 반으로 줄였다. 한 가지 조심한 건,
+      좌표로 빛 위치를 계산하는 샹들리에 · 스탠드는 좌표 압축을 안 했다는 것. 압축하면 불빛이 갓에서 살짝 벗어난다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>동작 — Mixamo 를 케빈 뼈에 옮기기</h3>
+
+    <p>
+      4.0 의 걷기 · 뛰기 · 점프는 Tripo 기본 동작이라 부자연스러웠다. 그래서 Mixamo 에서 후보를 여러 개 받아 비교 페이지를 만들고 내가 골랐다(걷기 W2, 달리기 R9, 점프 J8, 사다리 L1 …).
+      Mixamo 동작은 T자세 X Bot 뼈에 찍혀 있고 케빈은 A자세라서, 그대로 넣으면 팔다리가 엉뚱한 데를 본다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 660 150" role="img" aria-label="Mixamo FBX 를 Blender 백그라운드로 GLB 로 바꾸고, packMixamo.cjs 가 T자세에서 A자세로 뼈 방향을 보정하고 몸 정면을 맞추고 반복 동작은 한 주기 평균 방향으로 맞춰 motion.json 에 넣는다. 게임에서는 14-ensemble.js 가 동작을 재생하고 손을 바 · 손잡이에 IK 로 붙인다">
+          <defs><marker id="ha2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#1A1D18"/></marker></defs>
+          <rect class="d-box" x="8" y="30" width="110" height="64" rx="4"/>
+          <text class="d-t" x="63" y="56" text-anchor="middle">Mixamo</text>
+          <text class="d-t-s" x="63" y="74" text-anchor="middle">FBX · 스킨 없음</text>
+          <rect class="d-box" x="140" y="30" width="110" height="64" rx="4"/>
+          <text class="d-t" x="195" y="56" text-anchor="middle">Blender -b</text>
+          <text class="d-t-m" x="195" y="74" text-anchor="middle">fbx2glb.py</text>
+          <rect class="d-box-m" x="272" y="18" width="200" height="88" rx="4"/>
+          <text class="d-t-m" x="372" y="40" text-anchor="middle">packMixamo.cjs</text>
+          <text class="d-t-s" x="372" y="58" text-anchor="middle">T자세 → A자세 뼈 방향 보정</text>
+          <text class="d-t-s" x="372" y="74" text-anchor="middle">몸 정면 맞추기 (한 주기 평균)</text>
+          <text class="d-t-s" x="372" y="90" text-anchor="middle">손잡이 방향 · 맞는 프레임 표시</text>
+          <rect class="d-box" x="494" y="30" width="158" height="64" rx="4"/>
+          <text class="d-t-m" x="573" y="54" text-anchor="middle">motion.json</text>
+          <text class="d-t-s" x="573" y="72" text-anchor="middle">→ 재생 + 손 IK</text>
+          <path class="d-line" d="M118,62 H138" marker-end="url(#ha2)"/>
+          <path class="d-line" d="M250,62 H270" marker-end="url(#ha2)"/>
+          <path class="d-line" d="M472,62 H492" marker-end="url(#ha2)"/>
+          <text class="d-t-s" x="8" y="134">확인: DIAG=1 node packMixamo.cjs → 동작마다 몸 방향 · 기울기 숫자</text>
+        </svg>
+      </div>
+    </figure>
+
+    <p>옮기는 스크립트는 한 번에 안 됐다. 내가 본 것과 실제 원인을 나란히 적으면:</p>
+    <table>
+      <tr><th>내가 본 것</th><th>원인</th><th>고친 것</th></tr>
+      <tr><td>사다리를 뒤로 올라감</td><td>사다리 동작만 몸이 183° 돌아 있었다</td><td>동작마다 몸 정면을 앞으로 맞춤</td></tr>
+      <tr><td>정면으로 뛰는데 몸이 왼쪽으로 기움</td><td>첫 프레임만 보고 방향을 맞췄다. 평균은 7° 기울고 13° 틀어짐</td><td>반복 동작은 한 주기 평균 방향으로, 허리 위 옆 기울기 제거</td></tr>
+      <tr><td>제자리 점프가 개구리 자세</td><td>"움직이며 점프" 판정이 걷던 속도를 기억했다</td><td>뛰는 순간 이동키를 누를 때만 J8</td></tr>
+      <tr><td>걸을 때 팔이 벌어짐</td><td>X Bot 보다 어깨가 좁아 손이 0.1~0.15m 밖으로</td><td>손이 어깨선 밖 4cm 를 못 넘게 위팔을 모음</td></tr>
+      <tr><td>집라인 탄 뒤 방향키가 반대</td><td>흔들림을 쿼터니언(YXZ)으로 넣었는데 three 가 XYZ 로 다시 풀어 x · z 가 π 로 남음</td><td>매 프레임 <code>rotation.set(0, heading, 0)</code></td></tr>
+    </table>
+
+    <p class="gloss">
+      <b>리타게팅</b> — 다른 뼈대에 찍힌 동작을 내 캐릭터 뼈대에 옮기는 일. 뼈 이름이 같아도 처음 자세(T · A)와 뼈 길이가 다르면 그대로는 안 맞는다.
+      <b>IK</b> — 손 끝을 어디에 둘지 먼저 정하고 팔꿈치 · 어깨 각도를 거꾸로 계산하는 것. 집라인 바, 사다리 발판, 공기총 손잡이에 손을 붙일 때 썼다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>함정과 무기 열다섯 가지</h3>
+
+    <figure class="fig">
+      <img class="shot" src="traps.jpg" width="1636" height="616"
+           alt="여섯 장. 정문 계단에 하얗게 반짝이는 빙판, 실내 계단의 푸른 얼음, 마당에서 눈뭉치 세 개를 든 케빈, 지하실 작업대 앞의 화염방사기 든 케빈, 클로즈업한 빨간 다이얼 전화기, 식탁 위 도자기 화병을 줍는 장면">
+      <figcaption>
+        정문 계단 빙판, 실내 계단 얼음, 눈뭉치, 지하실 화염방사기, 말리 아저씨를 부르는 빨간 전화기, 던질 수 있는 도자기 화병.
+      </figcaption>
+    </figure>
+
+    <p>
+      메모에 있던 장난은 거의 다 넣었고, 하면서 늘었다. 눈 더미 14곳의 눈뭉치, 집 안 소품 던지기(스탠드 · 꽃병 · 시계 · 카세트, 주방 사과 · 양념통, 지하실 호박 · 산타 인형),
+      공기총 두 자루, 화염방사기, 장난감 자동차 · 유리 장식, 접착제, 물 양동이, 페인트통, 문손잡이, 타란툴라, 불꽃 색종이, 비둘기 모이, 지하실 사다리.
+      정리하면서 지킨 원칙 몇 개:
+    </p>
+    <ul>
+      <li><strong>던지기는 조준점으로</strong> — 카메라에서 화면 가운데로 쏜 선이 닿는 곳(바닥 · 도둑, 없으면 30m)을 향해, 중력만큼 위로 보정해서 던진다. 처음엔 몸 앞으로만 날아가서 위층 도둑을 못 맞혔다.</li>
+      <li><strong>공기총을 거꾸로 듦</strong> — Tripo 모델 총구가 +x 인데 몸 쪽(−z)으로 돌려 붙이고 있었다. 모델마다 손잡이 · 앞손 · 총구 위치를 적어 두고(WEAPON_FIT) 두 손을 IK 로 붙였다. 오른쪽 마우스면 1인칭 조준경(화각 30)으로 바뀐다.</li>
+      <li><strong>물은 계단이면 어디든</strong> — 실내 계단 · 현관 · 뒷문 · 바깥 지하실 계단. 처음엔 투명도 0.18 이라 안 보여서, 바깥은 하얗게 0.86 + 반짝이 점(면적 0.1㎡ 마다 하나, 점마다 다른 박자)으로.</li>
+      <li><strong>한 번에 하나</strong> — 소품을 들고 있거나 행동 중이면 다른 F 행동이 안 뜬다. 페인트통도 F 한 번에 하나.</li>
+      <li><strong>안 보이는 건 빛으로</strong> — 바닥색과 비슷한 공기총 · 타란툴라 밑에 은은하게 깜빡이는 빛 동그라미를 깔았다.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>순간이동과 깜빡임</h3>
+
+    <p>
+      <strong>계단 구멍으로 떨어지면 1층으로 순간이동.</strong> 2층에서 계단 구멍 쪽으로 살짝 나가면 바닥을 뚫고 1층 높이로 한 번에 내려갔다. 원인이 셋 겹쳐 있었다.
+      아래층 천장 판정이 위에서 떨어지는 케빈을 천장 밑으로 끌어내렸고, 위가 뚫린 계단 기둥 판정이 계단보다 양옆 5cm 넓어서 그 틈으로 빠졌고,
+      계단 위에서 옆으로 떨어지면 바로 "계단 밑 공간"으로 쳐서 1.2m 끌려 내려갔다.
+      셋을 고친 뒤 계단 구멍 둘레를 <strong>64방향 × 거리 3 × 점프 · 달리기, 1,056가지</strong>로 떨어뜨려 봤고, 한 틱에 0.45m 넘게 내려가는 경우가 0 이 됐다.
+    </p>
+    <p>
+      <strong>바닥 · 벽이 지지직 깜빡임.</strong> 같은 평면에 면이 두 장 겹쳐서 서로 다투는 z-fighting 이었다. 걸레받이와 벽면, 처마와 지붕 눈,
+      그리고 코드로 만든 러그 · 침대가 구운 집 덩어리 안의 같은 러그 · 침대 위에 또 그려져 있었다.
+      겹친 둘 중 작은 쪽을 4mm 띄우고, 구운 쪽과 15% 넘게 겹치는 코드 상자는 숨겼다(구운 쪽이 원래 모습이니까).
+      깊이 범위를 살짝 바꿔 두 번 그려서 바뀌는 픽셀을 세는 식으로 쟀다. 16곳 합계 <strong>5,255 → 695</strong>, 남은 건 대부분 먼 바깥 경치다.
+    </p>
+    <p>
+      2층 안방 책상이 문을 막는다고 두 번 말했는데, 첫 번째엔 부딪힘 상자 · 스탠드 · 선물만 옮겨지고 눈에 보이는 책상은 그대로였다.
+      책상이 구운 집 덩어리 안에 사각형 12개로 박혀 있었기 때문이다. 불러올 때 그 사각형들만 골라 (+1.04, 0, −0.40) 옮겼다. 바닥에 구워진 그림자는 옛 자리에 남았지만 거의 안 보인다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>말리 아저씨 — 경찰 대신, 등 뒤에서 삽으로</h3>
+
+    <figure class="fig">
+      <img class="shot" src="marley.jpg" width="1640" height="300"
+           alt="계단 홀 네 장면. 말리 아저씨가 삽을 대검처럼 두 손으로 들고 회색 코트 도둑 등 뒤로 다가가 머리 위로 들어 올린 뒤 내려친다">
+      <figcaption>
+        Mixamo "Great Sword Walk" 로 다가가 "Great Sword Downward Slash" 로 내려친다. 삽 손잡이가 오른손 주먹 속을 지나고 왼손은 T 손잡이에 붙는다.
+      </figcaption>
+    </figure>
+
+    <p>
+      처음 기획은 경찰이었다. 그런데 경찰차가 와서 잡아가는 건 영화 느낌이 안 났다. 영화에서 결정적인 순간에 나타나는 건 삽 든 옆집 할아버지다.
+      그래서 바꿨다. 전화하면 5분 뒤, 집 앞 가로등 밑에서 눈 치우던 말리 아저씨가 들어와 <strong>가까운 도둑부터 등 뒤로 몰래 다가가</strong> 한 방에 쓰러뜨린다. 둘 다 쓰러지면 성공.
+      나는 그동안 계속 도망 다니며 게임을 한다.
+    </p>
+    <ul>
+      <li><strong>꿈틀꿈틀 걷기</strong> — 걸어오다 자꾸 방향을 틀었다. 길 지도를 0.3초마다 다시 계산하면서 가던 다음 칸을 버리고 가장 가까운 칸(가끔 바로 뒤)으로 휙 돌았다. 17초에 180° 돌기가 72번. 다음 칸을 지키게 하니 0번, 도둑까지 16.7초 → 12.4초.</li>
+      <li><strong>등 뒤로</strong> — 목표를 도둑 자체가 아니라 도둑 등 뒤 1.15m 로. 막혀 있으면 좌우로 돌린 자리. 등 뒤 1.35m 안에 들어오면 휘두르고, 2.5초 넘게 못 돌아가면 그냥 휘두른다. 시험에서 둘 다 정확히 뒤(−1.00)에서 맞았다.</li>
+      <li><strong>삽 쥐는 법</strong> — 직접 만든 삽 동작은 팔이 꺾이고 삽이 몸을 뚫었다. Mixamo 대검 동작으로 바꾸고, 프레임마다 오른손 주먹 속 손잡이 방향을 같이 저장해서 삽이 그 방향을 따르게 했다. 손 오차 3cm 안.</li>
+    </ul>
+    <p>
+      동작을 확인할 땐 5분을 기다릴 수 없어서, 게임을 한 장면씩 돌려 찍는 확인 영상을 만들어 받았다. 도둑 얼굴 앞에서 등 뒤로 다가오는 말리 아저씨가 보이는 도둑 시점까지.
+      녹화용으로 내 컴퓨터에서만 되는 <code>?marley=15</code>(15초 뒤 출동)도 만들어 두었다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>사다리 — 발로 차서 넘어뜨리고, 주워서 무기로</h3>
+
+    <figure class="fig">
+      <img class="shot" src="kick.jpg" width="1640" height="300"
+           alt="지하실 네 장면. 케빈이 접이식 사다리 앞에 서서, 오른발로 차고, 사다리가 기울어 넘어가고, 넘어진 사다리를 두 손으로 들고 서 있다">
+      <figcaption>
+        Mixamo "Zombie Snap Kick" 으로 차면(24프레임에 발이 닿는다) 사다리가 강체로 넘어지고, 멈추면 주워서 앞으로 내지른다.
+      </figcaption>
+    </figure>
+
+    <p>
+      지하실 접이식 사다리를 차서 넘어뜨려 도둑을 맞히는 함정이다. 처음엔 고정 각도로 눕히는 애니메이션이었는데 "모양 그대로 중력으로 자연스럽게"를 원해서 강체로 바꿨다.
+      부품마다 상자 꼭짓점 8개를 닿는 점으로 삼고, 중력 9.8, 바닥 · 벽 · 짐 상자에 튕김 0.22, 마찰 0.6, 한 틱을 10번 나눠 계산한다.
+    </p>
+    <p>
+      문제는 <strong>안 넘어간다</strong>는 것이었다. 밑이 넓은 A자 사다리라 처음 준 1.5rad/s 로는 넘어가는 고비를 못 넘고 제자리로 돌아왔다. 2.7rad/s 로 올렸다.
+      다음엔 벽 쪽으로 넘어가 벽에 기댔다. 넘어질 쪽이 비었는지 ±0.3m 만 봤는데 실제 사다리 폭은 ±0.59 였다. 빠르게(1.2m/s 넘게) 움직이는 꼭짓점이 도둑 몸에 닿으면 6초 쓰러진다.
+      주울 때도 한 번 막혔다. 바깥 기둥을 잡으니 폭 92cm 라 팔이 옆으로 쫙 벌어졌다. 접힌 쪽 다섯 번째 발판을 두 손 ±0.16 으로 잡게 바꿨다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>집라인 — 손이 바에 닿게, 카메라는 창밖으로</h3>
+
+    <figure class="fig">
+      <img class="shot" src="zipcam.jpg" width="1640" height="300"
+           alt="네 장면. 다락방 창가에서 케빈이 무릎을 굽히고 팔을 올려 바를 잡는다. 창밖 앞쪽에서 매달린 케빈의 앞모습을 비춘다. 줄을 타고 집에서 멀어진다. 나무집에 가까워진 뒷모습">
+      <figcaption>
+        Mixamo "Jump To A Braced Hang" 으로 바를 잡고, 카메라는 창밖 케빈 앞에서 앞모습을 비추다가 옆으로 돌아 뒤로 붙는다.
+      </figcaption>
+    </figure>
+
+    <p>
+      4.0 은 매달리는 높이가 바 −1.5m 로 고정이라 팔이 짧은 케빈 손이 <strong>바보다 21cm 아래 허공</strong>에 있었다. 옷마다 팔이 닿는 높이를 재서 바 − 그 높이에 매달고, 두 손을 바 손잡이(±0.311)에 IK 로 붙였다.
+      몸은 손잡이를 축으로 진자처럼 흔들린다. 출발할 때 다리가 뒤로 처졌다가 앞뒤로 ±0.18rad.
+    </p>
+    <p>
+      바를 잡는 순간 카메라가 벽과 창틀만 찍고 케빈이 안 보였다. 케빈 뒤 카메라가 다락방 벽에 막혔기 때문이다.
+      부드럽게 옮기면 지붕 · 벽을 뚫고 지나가는 게 보여서, 창가에 닿는 순간 <strong>창밖 케빈 앞으로 바로 잘라 넘기고</strong>, 집에서 몇 미터 멀어진 뒤 케빈 둘레를 옆으로 돌아 평소 뒤 카메라로 돌아오게 했다.
+      영화 편집처럼 컷 하나가 부드러운 이동보다 나았다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>로딩 — 받은 만큼 차는 막대, 시작 화면 그대로</h3>
+
+    <figure class="fig">
+      <img class="shot" src="loading.jpg" width="1416" height="620"
+           alt="두 장. 왼쪽은 PC 시작 화면으로, 게임 시작 버튼 자리에 사탕 줄무늬 로딩 막대가 '크리스마스 불빛을 켜는 중… 46%'와 '28.3 / 49.2 MB'를 보여 준다. 오른쪽은 아이폰 화면으로 어두운 집 사진 위에 Home Alone 로고, PC 전용 게임이에요 안내, 빨간 링크 복사 버튼, 비공식 팬 게임 · 그래도 열어 보기">
+      <figcaption>
+        왼쪽: "게임 시작" 버튼 자리에 로딩 막대. 뒤 집은 3D 가 준비되기 전까지 같은 시점 사진. 오른쪽: 휴대폰으로 열면 이것만 뜨고 게임 파일은 0MB.
+      </figcaption>
+    </figure>
+
+    <p>
+      로딩은 두 번 만들었다. 처음엔 밤하늘 · 달 · 눈 · SVG 집에 전구 줄이 진행만큼 하나씩 켜지는 고퀄리티 로딩 화면을 따로 만들었다. 예뻤는데, 그 뒤에 또 시작 화면이 나오니 화면이 두 번이었다.
+      그래서 따로 만든 건 지우고 <strong>시작 화면 그대로, "게임 시작" 버튼 자리에 막대만</strong> 두었다. 다 차면 버튼으로 바뀐다.
+    </p>
+
+    <figure class="fig">
+      <div class="fig__scroll">
+        <svg viewBox="0 0 660 170" role="img" aria-label="로딩 막대 = 받은 바이트 82퍼센트 + 준비 단계 18퍼센트. 받은 바이트는 fetch 를 감싸 data 파일마다 센다. 그림도 ImageLoader 를 fetch 로 바꿔 같이 센다. 다 받은 뒤 장식 0.08, 0.25, 벽난로 0.4, 셰이더 준비 0.55 · 0.7 · 0.85, 완료 1">
+          <rect x="10" y="30" width="520" height="22" fill="#E0452B" opacity="0.85"/>
+          <rect x="530" y="30" width="114" height="22" fill="#1A1D18" opacity="0.7"/>
+          <text class="d-t" x="20" y="46" fill="#fff" style="fill:#fff">받은 바이트 82%</text>
+          <text class="d-t" x="540" y="46" style="fill:#fff">준비 18%</text>
+          <text class="d-t-s" x="10" y="76">fetch 를 감싸 data 파일마다 받은 바이트를 센다 · 그림은 ImageLoader 를 fetch → blob 으로 바꿔 같이 셈</text>
+          <text class="d-t-s" x="10" y="94">전체 크기는 빌드 때 dist/data 에서 재서 넣는다 (BOOTSIZES) — 처음에 안 받는 브금 · 목소리 · 인트로는 뺌</text>
+          <text class="d-t-m" x="530" y="118">장식 .08 · .25</text>
+          <text class="d-t-m" x="530" y="134">벽난로 .40</text>
+          <text class="d-t-m" x="530" y="150">셰이더 .55 .70 .85 → 1</text>
+          <text class="d-t-s" x="10" y="124">게임 코드는 &lt;script type="text/plain"&gt; 에 넣어 두고,</text>
+          <text class="d-t-s" x="10" y="140">시작 화면이 한 번 그려진 뒤(rAF 두 번)에 실행 — 그래야 화면이 먼저 뜬다</text>
+        </svg>
+      </div>
+    </figure>
+
+    <ul>
+      <li><strong>시작 화면 사진</strong> — 3D 시작 화면은 다 받기 전엔 못 그린다. 그래서 같은 시점을 실제 게임으로 찍은 사진을 깔아 두고, 준비되면 1.2초에 진짜 화면으로 바꾼다. 카메라가 창 비율마다 달라서 비율별로 9장을 찍고, 창 비율에 맞는 한 장만 받는다.</li>
+      <li><strong>창을 좁히면 집이 안 보임</strong> — 시작 화면 카메라가 창이 좁을수록 뒤로 물러나서(비율 1.0 이면 69m) 길가 나무 뒤 · 이웃집 창틀 뒤까지 갔다. 물러나는 건 비율 1.6 만큼만, 더 좁으면 대신 집 쪽으로 고개를 돌리게.</li>
+      <li><strong>인트로</strong> — 게임 시작을 누르면 15초 인트로 영상(ChatGPT 로 따로 만든 것, 18MB → 6MB), Enter 로 건너뛰기. 끝나면 "클릭하거나 Enter" — 마우스 잠금은 사용자 입력이 있어야 걸리기 때문이다.</li>
+      <li><strong>브금</strong> — 로딩이 끝나면 시작 화면에서 바로, 브라우저가 막으면 첫 클릭에. 인트로 동안 멈췄다가 게임이 시작되면 처음부터.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>배포 — 시작 화면은 gangmini.com, 나머지는 jsDelivr</h3>
+
+    <p>
+      gangmini.com 이 일부 통신사에서 매우 느려서, 지난 게임부터 무거운 파일은 jsDelivr 로 받는다. 이번엔 게임 코드(3.9MB)까지 빼냈다.
+      빌드 결과에서 <code>&lt;script type="text/plain" id="gamecode"&gt;</code> 안을 game.js 로 꺼내고, index.html 엔 시작 화면 · 막대 · 글꼴만 남긴다(127KB). 그래서 첫 화면은 바로 뜬다.
+    </p>
+<pre><code># 게임 폴더에서
+npm run build && python tools/export_site.py --publish
+#  1) 사이트 저장소 p/wwgnmqb3 에 game.js · data/ 커밋  → 커밋 해시 A
+#  2) index.html 의 &lt;meta name="asset-base"&gt; = cdn.jsdelivr.net/gh/…@A/p/wwgnmqb3/  → 다시 커밋
+#  3) 140개 파일을 jsDelivr 에서 200 이 될 때까지 미리 받기 (첫 방문자가 기다리지 않게)</code></pre>
+    <p>
+      커밋을 두 번 하는 건, 파일이 들어간 커밋 해시를 알아야 그 해시로 고정된 주소를 index.html 에 적을 수 있어서다. 커밋 고정 주소는 영원히 같은 파일이라 캐시가 꼬이지 않는다.
+      jsDelivr 가 처음 받는 파일에 가끔 403 을 주는 건 지난번에 겪어서, fetch · 그림 · 브금 · 인트로 모두 실패하면 gangmini.com 의 같은 파일로 한 번 더 받게 했다.
+      첫 방문(jsDelivr 가 처음 받는 중) 60초, 다시 열면 브라우저에 남아 있어 금방이다.
+    </p>
+    <p>
+      휴대폰은 감지(UA 가 Android · iPhone · iPad 이거나 터치만 있는 기기)되면 게임 코드를 아예 실행하지 않는다. 52.9MB 를 데이터로 받게 할 이유가 없다.
+      "링크 복사" 버튼으로 카톡에 붙여 PC 로 보내라고 안내하고, 키보드를 붙인 태블릿을 위해 "그래도 열어 보기"(<code>?pc=1</code>)를 남겨 두었다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>소리</h3>
+    <ul>
+      <li><strong>효과음</strong> — 4.0 의 합성음을 Mixkit 실제 녹음으로 바꿨다. 착지는 후보 C1~C8 을 들어 보고 "바닥 발소리 두 개를 0.045초 차이로"(C4)를 골랐고, 침대 위는 베개 소리(B1). 눈 위 발소리는 매트리스 발소리와 풀밭 발소리를 겹쳐 높은 소리를 깎았다.</li>
+      <li><strong>도둑 목소리</strong> — ChatGPT 로 해리 · 마브 영어 대사와 비명을 만들어 받았다. 쫓아오는 동안 13~22초마다 궁시렁(멀리서 들리듯 작고 먹먹하게), 맞으면 맞은 사람 목소리로 비명. 비명이 나면 궁시렁을 0.06초에 줄여 끊는다. 34개 480KB.</li>
+      <li><strong>브금</strong> — "Somewhere in My Memory" 를 다시 인코딩하지 않고 2:34 부터 끝까지 잘라 반복. 멈춤 · 지도 · 도움말 화면에선 멈춘다.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>홍보 — 릴스 댓글 DM</h3>
+    <p>
+      릴스엔 댓글 "케빈" · "크리스마스" · "kevin" · "christmas" 를 걸었다. 리틀리 DM 자동화가 <strong>게임 링크와 Tripo 초대 링크</strong> 두 버튼을 보낸다.
+      "다음에 올릴 게시물"로 미리 걸어 두었다가 릴스를 올리는 순간부터 돌게 했다. 링크 미리보기 그림은 실제 시작 화면을 1200×630 창으로 띄워 버튼만 숨기고 찍었다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>저작권</h3>
+    <p>
+      영화를 좋아해서 만든 비공식 팬 게임이다. 비영리, 수익화는 안 한다. 시작 · 결과 화면에 "비공식 팬 게임"을 늘 띄운다.
+      영화 장면 사진 · 영상은 참고로만 쓰고 저장소에 올리지 않았다. 브금 · 효과음 · 목소리 출처는 화면 대신 저장소의 licenses 파일에만 적었다. 권리자가 요청하면 바로 내린다.
+    </p>
+
+    <!-- ============================================================ -->
+    <h3>남은 일</h3>
+    <ul>
+      <li>gangmini.com 목록에 정식으로 올리기 (지금은 숨은 주소)</li>
+      <li>바닥에 구워진 안방 책상 그림자가 옛 자리에 남은 것 — 다시 구우면 없어진다</li>
+      <li>남은 깜빡임 695픽셀(먼 바깥 경치 가장자리)</li>
+      <li>노트북 말고 다른 그래픽 카드에서 프레임 재 보기</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h3>정리</h3>
+
+    <table>
+      <tr><th>고른 것</th><th>한 줄 이유</th></tr>
+      <tr><td>뼈대는 ChatGPT, 다듬기는 Claude Code</td><td>한 번에 많이 세우는 것과 한 군데를 파고드는 것은 다른 일이다</td></tr>
+      <tr><td>고치기 전에 30곳 찍어 두기</td><td>"디자인은 그대로"를 눈이 아니라 픽셀로 확인한다</td></tr>
+      <tr><td>동작은 Mixamo 후보를 보고 내가 고르기</td><td>자연스러움은 숫자로 못 정한다</td></tr>
+      <tr><td>반복 동작은 한 주기 평균으로 정면 맞추기</td><td>첫 프레임은 그 동작의 한 순간일 뿐이다</td></tr>
+      <tr><td>버그는 1,056가지로 떨어뜨려 보기</td><td>한 번 안 나면 고친 게 아니다</td></tr>
+      <tr><td>경찰 대신 말리 아저씨</td><td>영화에서 구해 주는 건 삽 든 옆집 할아버지다</td></tr>
+      <tr><td>말리 목표 = 도둑 등 뒤 1.15m</td><td>"뒤통수를 친다"를 길찾기 목표로 바꾼 것</td></tr>
+      <tr><td>집라인 카메라는 컷으로</td><td>부드럽게 옮기면 벽을 뚫는 게 보인다</td></tr>
+      <tr><td>로딩 화면 없이 시작 화면에 막대</td><td>화면이 두 번 나오는 것보다 하나가 낫다</td></tr>
+      <tr><td>게임 코드까지 jsDelivr, 실패하면 원래 사이트</td><td>첫 화면은 가볍게, 무료 CDN 은 언젠가 거절한다</td></tr>
+      <tr><td>휴대폰은 0MB</td><td>못 하는 게임을 데이터 써서 받게 하지 않는다</td></tr>
+    </table>
+
+    <p>
+      이번에 제일 크게 배운 건 "무엇을 원하는지"를 처음부터 분명히 말하는 것이었다. ChatGPT 1.0 이 기본 도형으로 나온 건 내가 "실사"를 말해 놓고도 기준을 보여 주지 않았기 때문이기도 하다.
+      그 뒤로는 레퍼런스 영상을 같이 주고, 후보 페이지를 만들어 달라고 해서 직접 골랐다. 걷기 여덟 개, 착지 소리 여덟 개, 차기 여덟 개, 바 잡기 일곱 개.
+      나는 "손이 허공에 있어", "꿈틀꿈틀 방향을 바꿔", "카메라가 벽만 찍어" 같은 한 줄을 보냈고, 원인을 찾는 건 AI 가 했다.
+      원인은 늘 생각보다 단순했다. 손은 팔 길이를 안 재서, 꿈틀대는 건 다음 칸을 버려서, 벽은 카메라가 케빈 뒤에 있어서.
+      그 한 줄을 정확히 쓰는 눈이, 이번 일주일에 늘었다.
+    </p>
+
+    <aside class="rel">
+      <p class="rel__head">이어서 적을 것</p>
+      <ul>
+        <li><a href="/notes/kc-daejeon/">KC대전</a> — 바로 앞 게임. Mixamo 동작 옮기기와 jsDelivr 403 을 처음 겪은 곳</li>
+        <li><a href="/notes/gta-busan/">GTA in Busan with 정상수</a> — Blender 로 맵을 짓고 조명을 굽기 시작한 게임</li>
+        <li>z-fighting 따로 정리 — 두 번 그려서 다투는 픽셀 세기</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> gangmin</p>
+  </footer>
+
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
