@@ -1,0 +1,19 @@
+언에듀의 dovonxan 등산  |  GANGMINI
+Trail geometry derived from © OpenStreetMap contributors, Open Database License.
+https://www.openstreetmap.org/copyright   https://download.geofabrik.de/asia/south-korea.html
+Elevations based on AWS Terrain Tiles, Skadi N37E127 (SRTM). Game distances and slopes are compressed.
+https://registry.opendata.aws/terrain-tiles/
+Photogrammetric textures and HDR environment from Poly Haven, CC0.
+https://polyhaven.com/a/rocky_trail
+https://polyhaven.com/a/forest_leaves_03
+https://polyhaven.com/a/pine_bark
+https://polyhaven.com/a/lichen_rock
+https://polyhaven.com/a/rock_face_04
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+Character geometry and rigs made with Tripo Studio. Turnarounds, skyline, foliage atlas and lettering generated for this game.
+Animation retargeting uses the Mixamo Xbot motions distributed with the Three.js example.
+https://threejs.org/examples/models/gltf/Xbot.glb
+Three.js MIT (THREE-LICENSE.txt). Meshoptimizer decoder © 2016–2024 Arseny Kapoulkine (same MIT terms).
+Black Han Sans © 2015 The Black Han Sans Project Authors (OFL, fonts/OFL.txt).
+Source vocal performances and reference photos supplied for this project. Synthetic NPC questions.
+This is a fictional game. No endorsement by the artist or the brands is implied.

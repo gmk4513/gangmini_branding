@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>언에듀의 dovonxan 등산 · UNEDUCATED KID | GANGMINI</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- 비공식 팬 게임 (비영리 · 수익화 없음). 아티스트 · 브랜드와 관계가 없으며 승인을 받지 않았습니다. 권리자가 요청하면 바로 내립니다. 출처: credits.txt -->
+<meta name="description" content="몽클레어 입고 도봉산 신선대까지 오르는 3D 웹 게임 · PC 추천 · 비공식 팬 게임 (비영리)">
+<!-- 링크 미리보기 (DM · 카톡). 그림을 바꾸면 보내는 링크 끝 ?s= 숫자를 올린다 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gangmini.com/p/kt5nahll/">
+<meta property="og:title" content="언에듀의 dovonxan 등산 — 비공식 팬 게임">
+<meta property="og:description" content="몽클레어 입고 도봉산 신선대까지! 3D 웹 게임 · PC 추천 · 비공식 팬 게임">
+<meta property="og:image" content="https://gangmini.com/p/kt5nahll/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="asset-base" content="">
+<meta name="theme-color" content="#101717">
+<link rel="icon" href="./icon.svg">
+  <script type="module" crossorigin src="./assets/index-DzGIJJPW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNoWV4CS.css">
+</head>
+<body data-mode="title">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 1 0 0 0"/></filter>
+ <symbol id="summit" viewBox="0 0 44 30"><path fill="currentColor" stroke="none" d="M0 28 18 2l6 9 5-7 15 24H28l-9-14-4 6h4l5 8zm28-11 4 6h3l-6-10z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.6m3.6 0h.6m3.6 0h.6m3.6 0h.6M5 12h.6m3.6 0h.6m3.6 0h.6m3.6 0h.6M8 15.5h8"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</svg>
+<div id="world"></div><div id="shade"></div>
+<header>
+ <div class="brand"><svg><use href="#summit"/></svg>GANGMINI</div>
+ <div id="status" class="playing"><div><svg><use href="#summit"/></svg><span id="area">도봉산</span> <strong id="alt"></strong><small>m</small></div></div>
+ <div class="tools">
+ <button id="audio" aria-label="소리 끄기" title="소리 (M)"><svg><use href="#sound"/></svg></button>
+ <button id="expand" aria-label="전체 화면" title="전체 화면 (F)"><svg><use href="#full"/></svg></button>
+ <button class="playing" id="pauseBtn" aria-label="일시 정지"><svg><use href="#pause"/></svg></button>
+ </div>
+</header>
+<main id="home">
+ <div class="eyebrow"><i></i>UNEDUCATED KID</div>
+ <h1><img src="./tex/title.webp" alt="언에듀의 dovonxan 등산"></h1>
+ <div class="actions"><button class="cta" id="start" disabled><svg><use href="#play"/></svg><span>준비 중</span></button>
+ <button class="sub" id="help"><svg><use href="#keys"/></svg>조작법</button></div>
+ <p class="pc">PC용으로 만든 게임이라 휴대폰에서는 느리거나 어색할 수 있어요. <button class="copy">PC로 할 링크 복사 <em></em></button></p>
+ <p id="fan">비공식 팬 게임</p>
+ <p id="error" hidden></p>
+</main>
+<div id="stamp"><svg><use href="#pin"/></svg><div>도봉산 신선대<small>37°41′55″N &nbsp; 127°00′54″E</small></div></div>
+<section id="hud" class="playing">
+ <div id="goal"><b>신선대</b><span id="left"></span><div><i></i></div></div>
+ <div id="dialog"><b></b><span></span></div>
+ <footer><span>WASD / 방향키</span> 이동 <span>Space</span> 점프 <span>좌클릭</span> 연타 <span>우클릭</span> 백만원 · 천만원 <span>1 · 2</span> 이모션</footer>
+ <div id="touch"><div id="stick"><i></i></div><button id="talk">대화</button><button id="yell">소리</button><button id="hop">점프</button><button id="special">양손</button><button id="jab">공격</button></div>
+</section>
+<p id="view">화면을 누르면 처음으로<small>비공식 팬 게임</small></p>
+<div id="modal" hidden>
+ <div class="panel">
+ <h2></h2>
+ <p id="description"></p>
+ <div class="menu"><button class="copy">PC로 할 링크 복사 <em></em></button><button id="primary"></button><button id="reset">처음으로</button><button id="quality">그래픽 <em>자동</em></button><label id="sense">마우스 감도 <input type="range" min="1" max="10" step="1" value="5"> <em>5</em></label></div>
+ <div id="controls">
+ <p class="keys"><span><b>WASD</b>이동</span><span><b>마우스</b>시점</span><span><b>Space</b>점프</span><span><b>좌클릭</b>연타</span><span><b>우클릭</b>백만원 · 천만원</span><span><b>1</b>대화하기</span><span><b>2</b>소리치기</span><span><b>Esc</b>일시 정지</span></p>
+ <p class="hint">내려오는 등산객을 지나 신선대까지 올라가세요. 시비를 거는 상대는 피하거나 주먹으로 물리칠 수 있어요.</p>
+ <p class="mobile">왼쪽 스틱으로 걷고, 오른쪽 화면을 밀어 시점을 돌리세요.</p>
+ </div>
+ </div>
+ <div id="ridge"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="fill"/><path class="line"/><path class="done"/></svg><div id="places"></div><div id="here"><b></b></div></div>
+</div></body></html>
